@@ -517,10 +517,8 @@ public class Pateint_Portal extends Frontend_Store_Front{
         if(Proceed_To_Checkout_Directly == false){
 
             System.out.println();
-            System.out.println("Patient Intake | Product: " + Product_Name + " | Result: SKIPPED | Reason: Intake already filled in Product_Choose during storefront checkout. | Proceeding to ID Verification.");
-            Report_Listen.log_print_in_report().info("Patient Intake skipped | Product: " + Product_Name + " | Intake already filled during storefront checkout. | Proceeding to ID Verification.");
-
-            Veirfy_Id_form_filling(Patient_Data, Product_Data);
+            System.out.println("Intake Path : Storefront assessment | Checking the treatment card for a pending Intake. A product added after the first one in a multi-product cart gets no storefront assessment.");
+            Report_Listen.log_print_in_report().info("Intake Path: Storefront assessment | Patient: " + Patient_Name + " | Product: " + Product_Name + " | Checking the treatment card for a pending Intake.");
 
         }
 
@@ -530,73 +528,73 @@ public class Pateint_Portal extends Frontend_Store_Front{
             System.out.println("Intake Path : Patient Portal after direct checkout");
             Report_Listen.log_print_in_report().info("Intake Path: Patient Portal after direct checkout | Patient: " + Patient_Name + " | Product: " + Product_Name);
 
-            List<WebElement> Treatment_Cards = List.of();
+        }
 
-            try{
+        List<WebElement> Treatment_Cards = List.of();
 
-                WebElement Active_Section = p.Active_Tab();
-                rp.movetoelement(Active_Section);
-                p.Treatment_Summary_Loader();
-                List<WebElement> Loaded_Treatment_Cards = p.Incomplete_Treatment_Cards();
-                rp.wait_for_text_in_elements(Loaded_Treatment_Cards, "Progress:");
-                List<WebElement> Refreshed_Treatment_Cards = p.Incomplete_Treatment_Cards();
-                Treatment_Cards = List.copyOf(Refreshed_Treatment_Cards);
+        try{
 
-            }
-            catch(TimeoutException Unavailable_Treatments){
+            WebElement Active_Section = p.Active_Tab();
+            rp.movetoelement(Active_Section);
+            p.Treatment_Summary_Loader();
+            List<WebElement> Loaded_Treatment_Cards = p.Incomplete_Treatment_Cards();
+            rp.wait_for_text_in_elements(Loaded_Treatment_Cards, "Progress:");
+            List<WebElement> Refreshed_Treatment_Cards = p.Incomplete_Treatment_Cards();
+            Treatment_Cards = List.copyOf(Refreshed_Treatment_Cards);
 
-                System.out.println();
-                System.out.println("Result : NOT PERFORMED | Reason: Incomplete treatments are unavailable.");
-                Report_Listen.log_print_in_report().info("Patient Intake NOT PERFORMED | Product: " + Product_Name + " | Variant: " + Treatment_Variant + " | Reason: Incomplete treatments are unavailable.");
+        }
+        catch(TimeoutException Unavailable_Treatments){
 
-            }
+            System.out.println();
+            System.out.println("Result : NOT PERFORMED | Reason: Incomplete treatments are unavailable.");
+            Report_Listen.log_print_in_report().info("Patient Intake NOT PERFORMED | Product: " + Product_Name + " | Variant: " + Treatment_Variant + " | Reason: Incomplete treatments are unavailable.");
 
-            Treatment_Card_Loop:
-            for(WebElement Treatment_Card : Treatment_Cards){
+        }
 
-                String Treatment_Details = Treatment_Card.getText().trim();
+        Treatment_Card_Loop:
+        for(WebElement Treatment_Card : Treatment_Cards){
 
-                if(Treatment_Details.contains(Product_Name) && Treatment_Details.contains(Treatment_Variant)){
+            String Treatment_Details = Treatment_Card.getText().trim();
 
-                    List<WebElement> Start_Intake_Buttons = Treatment_Card.findElements(By.xpath(Button_XPath));
+            if(Treatment_Details.contains(Product_Name) && Treatment_Details.contains(Treatment_Variant)){
 
-                    for(WebElement Start_Intake_Button : Start_Intake_Buttons){
+                List<WebElement> Start_Intake_Buttons = Treatment_Card.findElements(By.xpath(Button_XPath));
 
-                        String Button_Text = Start_Intake_Button.getText().trim();
+                for(WebElement Start_Intake_Button : Start_Intake_Buttons){
 
-                        Boolean Start_Intake_Visible = rp.check_element_visibility(Start_Intake_Button, 5);
+                    String Button_Text = Start_Intake_Button.getText().trim();
 
-                        if(Start_Intake_Visible == true && Start_Intake_Button.isEnabled() == true){
+                    Boolean Start_Intake_Visible = rp.check_element_visibility(Start_Intake_Button, 5);
 
-                            if(Button_Text.contains("Intake")){
+                    if(Start_Intake_Visible == true && Start_Intake_Button.isEnabled() == true){
 
-                                rp.movetoelement(Start_Intake_Button);
-                                Start_Intake_Button.click();
+                        if(Button_Text.contains("Intake")){
 
-                                Report_Listen.log_print_in_report().info("Started Intake | Patient: " + Patient_Name + " | Product: " + Product_Name + " | Variant: " + Treatment_Variant);
+                            rp.movetoelement(Start_Intake_Button);
+                            Start_Intake_Button.click();
 
-                                Fill_Five_Page_Intake_Form(Patient_Data, Product_Data, d);
+                            Report_Listen.log_print_in_report().info("Started Intake | Patient: " + Patient_Name + " | Product: " + Product_Name + " | Variant: " + Treatment_Variant);
 
-                                System.out.println();
-                                System.out.println("Patient Intake | Product: " + Product_Name + " | Result: COMPLETED");
-                                Report_Listen.log_print_in_report().pass("Patient Intake completed | Patient: " + Patient_Name + " | Product: " + Product_Name);
-                            
-                                Veirfy_Id_form_filling(Patient_Data, Product_Data);
-                                break Treatment_Card_Loop;
+                            Fill_Five_Page_Intake_Form(Patient_Data, Product_Data, d);
 
-                            }
+                            System.out.println();
+                            System.out.println("Patient Intake | Product: " + Product_Name + " | Result: COMPLETED");
+                            Report_Listen.log_print_in_report().pass("Patient Intake completed | Patient: " + Patient_Name + " | Product: " + Product_Name);
+                        
+                            Veirfy_Id_form_filling(Patient_Data, Product_Data);
+                            break Treatment_Card_Loop;
 
-                            if(Button_Text.contains("Verify Identity")){
+                        }
 
-                                System.out.println();
-                                System.out.println("Patient Intake | Product: " + Product_Name + " | Result: ALREADY COMPLETED | Proceeding to ID Verification.");
-                                Report_Listen.log_print_in_report().info("Patient Intake already completed | Patient: " + Patient_Name + " | Product: " + Product_Name + " | Variant: " + Treatment_Variant + " | Proceeding to ID Verification.");
+                        if(Button_Text.contains("Verify Identity")){
 
-                                Veirfy_Id_form_filling(Patient_Data, Product_Data);
+                            System.out.println();
+                            System.out.println("Patient Intake | Product: " + Product_Name + " | Result: ALREADY COMPLETED | Proceeding to ID Verification.");
+                            Report_Listen.log_print_in_report().info("Patient Intake already completed | Patient: " + Patient_Name + " | Product: " + Product_Name + " | Variant: " + Treatment_Variant + " | Proceeding to ID Verification.");
 
-                                break Treatment_Card_Loop;
+                            Veirfy_Id_form_filling(Patient_Data, Product_Data);
 
-                            }
+                            break Treatment_Card_Loop;
 
                         }
 
@@ -604,13 +602,13 @@ public class Pateint_Portal extends Frontend_Store_Front{
 
                 }
 
-                if(Treatment_Card.equals(Treatment_Cards.get(Treatment_Cards.size() - 1))){
+            }
 
-                    System.out.println();
-                    System.out.println("Result : NOT PERFORMED | Reason: No usable Intake or Verify Identity button matches the requested product and variant.");
-                    Report_Listen.log_print_in_report().info("Patient Intake and ID Verification NOT PERFORMED | Product: " + Product_Name + " | Variant: " + Treatment_Variant + " | Reason: No usable matching Intake or Verify Identity button.");
+            if(Treatment_Card.equals(Treatment_Cards.get(Treatment_Cards.size() - 1))){
 
-                }
+                System.out.println();
+                System.out.println("Result : NOT PERFORMED | Reason: No usable Intake or Verify Identity button matches the requested product and variant.");
+                Report_Listen.log_print_in_report().info("Patient Intake and ID Verification NOT PERFORMED | Product: " + Product_Name + " | Variant: " + Treatment_Variant + " | Reason: No usable matching Intake or Verify Identity button.");
 
             }
 

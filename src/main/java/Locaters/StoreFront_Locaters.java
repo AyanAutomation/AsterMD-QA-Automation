@@ -2,6 +2,7 @@ package Locaters;
 
 import java.util.List;
 
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -131,6 +132,16 @@ public class StoreFront_Locaters extends Repeat {
 	private WebElement View_All_Treatment_Button;
     @FindBy(xpath="//legend[text()='Filters']")
 	public WebElement Landed_in_second_page;
+    @FindBy(xpath="//*[@id='treatments-grid']//article")
+	private List<WebElement> Treatment_Grid_Cards;
+    By Treatment_Card_Name_Locator = By.xpath(".//h2");
+	private WebElement Treatment_Card_Name;
+    By Treatment_Card_Learn_More_Locator = By.xpath(".//a[contains(@class,'inline-flex items-center justify-center gap-2 rounded-sm border border-border')]");
+	private WebElement Treatment_Card_Learn_More;
+    @FindBy(xpath="//p[@data-line]/preceding-sibling::div[contains(@class,'flex-1')]/p[1]")
+	private List<WebElement> Checkout_Line_Item_Names;
+    @FindBy(xpath="//button[@value='assessment']")
+	public WebElement Start_Assessment_Button;
 
   
 
@@ -311,6 +322,20 @@ public class StoreFront_Locaters extends Repeat {
 	public WebElement View_All_Treatment_Button(){
 	wait_for_theElement_to_be_clickable(View_All_Treatment_Button);
 	return View_All_Treatment_Button;}
+	public List<WebElement> Treatment_Grid_Cards(){
+	wait_for_theElement(Treatment_Grid_Cards);
+	return Treatment_Grid_Cards;}
+	public WebElement Treatment_Card_Name(WebElement Card){
+	Treatment_Card_Name = Card.findElement(Treatment_Card_Name_Locator);
+	wait_for_theElement(Treatment_Card_Name);
+	return Treatment_Card_Name;}
+	public WebElement Treatment_Card_Learn_More(WebElement Card){
+	Treatment_Card_Learn_More = Card.findElement(Treatment_Card_Learn_More_Locator);
+	wait_for_theElement(Treatment_Card_Learn_More);
+	return Treatment_Card_Learn_More;}
+	public List<WebElement> Checkout_Line_Item_Names(){
+	check_element_visibility(Checkout_Line_Item_Names,8);
+	return Checkout_Line_Item_Names;}
 
 	
     
