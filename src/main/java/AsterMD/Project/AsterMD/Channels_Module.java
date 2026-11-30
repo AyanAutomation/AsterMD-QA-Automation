@@ -3840,6 +3840,10 @@ public void Channel_Add(TreeMap<String, String> Channel_data) throws Exception{
 	}
 
 	WebElement Form = p.Form();
+	Boolean Form_Visibility = rp.check_element_visibility(Form, 10);
+
+	if(Form_Visibility == true){
+
 	Thread.sleep(880);
     rp.Scroll_Down();
 	WebElement Provider_Section = Form.findElement(By.xpath(".//div[@id='providers']"));
@@ -3847,10 +3851,12 @@ public void Channel_Add(TreeMap<String, String> Channel_data) throws Exception{
 	rp.Scroll_to_element(Provider_Section);
 	Thread.sleep(1500);
 
-	List<WebElement> Dr_Networks = Provider_Section.findElements(By.xpath(".//span[contains(@class,'ant-select-selection-item-content')]"));
+	List<WebElement> Dr_Networks = p.Dr_Network_Chips(Provider_Section);
 	Boolean dr_network_visibilty =rp.check_element_visibility(Dr_Networks, 7);
 	
-	if(dr_network_visibilty) {
+	if(dr_network_visibilty == true) {
+
+	List<String> Selected_Dr_Network_Names = new ArrayList<String>();
 
 	System.out.println();
 	System.out.println("---------------- CURRENT DOCTOR NETWORK SELECTION ----------------");
@@ -3861,167 +3867,205 @@ public void Channel_Add(TreeMap<String, String> Channel_data) throws Exception{
 	for(WebElement Dr_Network : Dr_Networks){
 
 		String Dr_Network_Selected = Dr_Network.getText().trim();
+		Selected_Dr_Network_Names.add(Dr_Network_Selected);
 
 		System.out.println("Selected Network       : " + Dr_Network_Selected);
 
 		Report_Listen.log_print_in_report().info("Current doctor network selection | Channel: " + ChannelName + " | Network: " + Dr_Network_Selected + " | Selected Count: " + Dr_Networks.size());
+	}
 
-		if(Dr_Network_Selected.equalsIgnoreCase("My Beluga") && Dr_Networks.size() == 1){
+	Boolean Beluga_Only = Selected_Dr_Network_Names.size() == 1 && Selected_Dr_Network_Names.get(0).equalsIgnoreCase("My Beluga");
+
+	if(Beluga_Only == true){
+
+		System.out.println();
+		System.out.println("---------------- DOCTOR NETWORK RESULT ----------------");
+		System.out.println("Expected       : My Beluga only");
+		System.out.println("Actual         : " + Selected_Dr_Network_Names.get(0));
+		System.out.println("Selected Count : " + Dr_Networks.size());
+		System.out.println("Action         : Configuration already correct. Save skipped.");
+		System.out.println("Result         : PASS");
+
+		Report_Listen.log_print_in_report().pass("Doctor network configuration already correct | Channel: " + ChannelName + " | Expected: My Beluga only | Actual: " + Selected_Dr_Network_Names.get(0) + " | Selected Count: " + Dr_Networks.size() + " | Save: Skipped | Reason: No changes required.");
+	}
+	else{
+
+		System.out.println();
+		System.out.println("Action : Updating the doctor network selection to My Beluga only.");
+
+		Report_Listen.log_print_in_report().info("Updating doctor network selection | Channel: " + ChannelName + " | Required Selection: My Beluga only");
+
+		WebElement DrNet_Field = Provider_Section.findElement(By.xpath(".//div[contains(@class,'ant-select-multiple')]"));
+		rp.wait_for_theElement(DrNet_Field);
+		rp.movetoelement(DrNet_Field);
+		DrNet_Field.click();
+
+		Boolean List_Presence = rp.check_element_visibility(p.First_Virtual_List_holder, 3);
+
+		if(List_Presence == true){
+
+			WebElement Dr_Network_List = p.First_Virtual_List_holder;
+
+			JS.executeScript("arguments[0].scrollTop = 0;", Dr_Network_List);
+			rp.wait_for_theElement(Dr_Network_List);
+
+			Long Dr_Network_List_Height = (Long) JS.executeScript("return arguments[0].scrollHeight;", Dr_Network_List);
+			Long Dr_Network_View_Height = (Long) JS.executeScript("return arguments[0].clientHeight;", Dr_Network_List);
+			Boolean Beluga_Verified = false;
 
 			System.out.println();
-			System.out.println("---------------- DOCTOR NETWORK RESULT ----------------");
+			System.out.println("---------------- UPDATE DOCTOR NETWORK OPTIONS ----------------");
+
+			for(long Dr_Network_List_Position = 0; Dr_Network_List_Position < Dr_Network_List_Height; Dr_Network_List_Position = Dr_Network_List_Position + Dr_Network_View_Height){
+
+				long Dr_Network_Scroll_Position = Math.min(Dr_Network_List_Position, Dr_Network_List_Height - Dr_Network_View_Height);
+
+				JS.executeScript("arguments[0].scrollTop = arguments[1];", Dr_Network_List, Dr_Network_Scroll_Position);
+				rp.wait_for_virtual_list_position(Dr_Network_List, Dr_Network_Scroll_Position);
+
+				List<WebElement> Beluga_Options = Dr_Network_List.findElements(By.xpath(".//div[@title='My Beluga' and contains(@class,'ant-select-item-option')]"));
+
+				for(WebElement Beluga_Option : Beluga_Options){
+
+					if(Beluga_Verified == false){
+
+						WebElement Beluga_Checkbox = Beluga_Option.findElement(By.xpath(".//input[@type='checkbox']"));
+						Boolean Beluga_Checked = Beluga_Checkbox.isSelected();
+
+						System.out.println();
+						System.out.println("---------------- BELUGA SELECTION ----------------");
+						System.out.println("Doctor Network : My Beluga");
+						System.out.println("Checked        : " + Beluga_Checked);
+
+						if(Beluga_Checked == true){
+
+							System.out.println("Action         : Keeping My Beluga selected.");
+
+							Report_Listen.log_print_in_report().info("Doctor network: My Beluga | Already checked | Action: Keep selected.");
+						}
+						else{
+
+							rp.movetoelement(Beluga_Option);
+							Beluga_Option.click();
+
+							System.out.println("Action         : My Beluga selected.");
+
+							Report_Listen.log_print_in_report().info("Doctor network: My Beluga | Action: Selected.");
+						}
+
+						Beluga_Verified = true;
+					}
+				}
+
+				for(String Current_Dr_Network_Selected : Selected_Dr_Network_Names){
+
+					if(Current_Dr_Network_Selected.equalsIgnoreCase("My Beluga") == false){
+
+						List<WebElement> Current_Dr_Network_Options = Dr_Network_List.findElements(By.xpath(".//div[@title='" + Current_Dr_Network_Selected + "' and contains(@class,'ant-select-item-option')]"));
+
+						for(WebElement Current_Dr_Network_Option : Current_Dr_Network_Options){
+
+							WebElement Current_Dr_Network_Checkbox = Current_Dr_Network_Option.findElement(By.xpath(".//input[@type='checkbox']"));
+							Boolean Current_Dr_Network_Checked = Current_Dr_Network_Checkbox.isSelected();
+
+							if(Current_Dr_Network_Checked == true){
+
+								rp.movetoelement(Current_Dr_Network_Option);
+								Current_Dr_Network_Option.click();
+
+								System.out.println();
+								System.out.println("Selected Network : " + Current_Dr_Network_Selected);
+								System.out.println("Action           : " + Current_Dr_Network_Selected + " deselected.");
+
+								Report_Listen.log_print_in_report().info("Doctor network: " + Current_Dr_Network_Selected + " | Action: Deselected.");
+							}
+						}
+					}
+				}
+			}
+
+			WebElement DrNet_Input = DrNet_Field.findElement(By.xpath(".//input[@role='combobox']"));
+			DrNet_Input.sendKeys(Keys.ESCAPE);
+
+			System.out.println();
+			System.out.println("Action : Doctor network dropdown closed.");
+
+			Report_Listen.log_print_in_report().info("Doctor network dropdown closed after updating the selection.");
+
+			List<WebElement> Selected_Dr_Networks = p.Dr_Network_Chips(Provider_Section);
+
+			Assert_Check.assertEquals(Selected_Dr_Networks.size(), 1, "After updating the selection, only My Beluga should remain selected.");
+
+			String Actual_Dr_Network = Selected_Dr_Networks.get(0).getText().trim();
+
+			Assert_Check.assertEquals(Actual_Dr_Network, "My Beluga", "The remaining selected doctor network should be My Beluga.");
+
+			System.out.println();
+			System.out.println("---------------- VERIFY UPDATED SELECTION ----------------");
 			System.out.println("Expected       : My Beluga only");
-			System.out.println("Actual         : " + Dr_Network_Selected);
-			System.out.println("Selected Count : " + Dr_Networks.size());
-			System.out.println("Action         : Configuration already correct. Save skipped.");
-			System.out.println("Result         : PASS");
+			System.out.println("Actual         : " + Actual_Dr_Network);
+			System.out.println("Selected Count : " + Selected_Dr_Networks.size());
+			System.out.println("Selection Check: PASS");
 
-			Report_Listen.log_print_in_report().pass("Doctor network configuration already correct | Channel: " + ChannelName + " | Expected: My Beluga only | Actual: " + Dr_Network_Selected + " | Selected Count: " + Dr_Networks.size() + " | Save: Skipped | Reason: No changes required.");
+			Report_Listen.log_print_in_report().info("Updated selection verified before saving | Channel: " + ChannelName + " | Expected: My Beluga only | Actual: " + Actual_Dr_Network + " | Selected Count: " + Selected_Dr_Networks.size());
 
-			break;
+			WebElement Save_Button = p.Save_Button();
+			rp.movetoelement(Save_Button);
+			Save_Button.click();
+
+			System.out.println();
+			System.out.println("---------------- SAVE CHANNEL CONFIGURATION ----------------");
+			System.out.println("Action : Save button clicked.");
+
+			Report_Listen.log_print_in_report().info("Save button clicked | Channel: " + ChannelName + " | Doctor Network: " + Actual_Dr_Network);
+
+			WebElement Confirmation_Message = p.Success_Toast();
+			String Confirmation_Message_Text = Confirmation_Message.getText().trim();
+
+			System.out.println("Message : " + Confirmation_Message_Text);
+			System.out.println("Result  : PASS");
+			System.out.println();
+
+			Report_Listen.log_print_in_report().info("Channel configuration confirmation | Message: " + Confirmation_Message_Text);
+			Report_Listen.log_print_in_report().pass("Doctor network configuration saved successfully | Channel: " + ChannelName + " | Doctor Network: " + Actual_Dr_Network + " | Selected Count: " + Selected_Dr_Networks.size() + " | Result: PASS");
 		}
 		else{
 
 			System.out.println();
-			System.out.println("Action : Updating the doctor network selection to My Beluga only.");
+			System.out.println("Expected : Doctor network dropdown options displayed.");
+			System.out.println("Actual   : Doctor network dropdown options are not visible.");
+			System.out.println("Result   : FAIL");
 
-			Report_Listen.log_print_in_report().info("Updating doctor network selection | Channel: " + ChannelName + " | Required Selection: My Beluga only");
+			Report_Listen.log_print_in_report().fail("Doctor network configuration | Channel: " + ChannelName + " | Reason: Doctor network dropdown options are not visible.");
 
-			WebElement DrNet_Field = Provider_Section.findElement(By.xpath(".//div[contains(@class,'ant-select-multiple')]"));
-			rp.wait_for_theElement(DrNet_Field);
-			rp.movetoelement(DrNet_Field);
-			DrNet_Field.click();
-
-			Boolean List_Presence = rp.check_element_visibility(p.First_Virtual_List_holder, 3);
-
-			if(List_Presence){
-
-				WebElement Dr_Network_List = p.First_Virtual_List_holder;
-
-				JS.executeScript("arguments[0].scrollTop = 0;", Dr_Network_List);
-				rp.wait_for_theElement(Dr_Network_List);
-
-				WebElement Beluga_Option = Dr_Network_List.findElement(By.xpath(".//div[@title='My Beluga' and contains(@class,'ant-select-item-option')]"));
-				rp.wait_for_theElement(Beluga_Option);
-
-				WebElement Beluga_Checkbox = Beluga_Option.findElement(By.xpath(".//input[@type='checkbox']"));
-				Boolean Beluga_Checked = Beluga_Checkbox.isSelected();
-
-				System.out.println();
-				System.out.println("---------------- BELUGA SELECTION ----------------");
-				System.out.println("Doctor Network : My Beluga");
-				System.out.println("Checked        : " + Beluga_Checked);
-
-				if(Beluga_Checked){
-
-					System.out.println("Action         : Keeping My Beluga selected.");
-
-					Report_Listen.log_print_in_report().info("Doctor network: My Beluga | Already checked | Action: Keep selected.");
-				}
-				else{
-
-					rp.movetoelement(Beluga_Option);
-					Beluga_Option.click();
-
-					System.out.println("Action         : My Beluga selected.");
-
-					Report_Listen.log_print_in_report().info("Doctor network: My Beluga | Action: Selected.");
-				}
-
-				List<WebElement> Current_Dr_Networks = Provider_Section.findElements(By.xpath(".//span[contains(@class,'ant-select-selection-item-content')]"));
-				rp.wait_for_theElement(Current_Dr_Networks);
-
-				System.out.println();
-				System.out.println("---------------- REMOVE OTHER NETWORK SELECTIONS ----------------");
-
-				for(WebElement Current_Dr_Network : Current_Dr_Networks){
-
-					String Current_Dr_Network_Selected = Current_Dr_Network.getText().trim();
-
-					System.out.println();
-					System.out.println("Selected Network : " + Current_Dr_Network_Selected);
-
-					if(Current_Dr_Network_Selected.equalsIgnoreCase("My Beluga")){
-
-						System.out.println("Action           : Keep My Beluga selected.");
-
-						Report_Listen.log_print_in_report().info("Doctor network: " + Current_Dr_Network_Selected + " | Action: Keep selected.");
-					}
-					else{
-
-						WebElement Remove_Button = Current_Dr_Network.findElement(By.xpath("./..//span[contains(@class,'ant-select-selection-item-remove')]"));
-						rp.wait_for_theElement(Remove_Button);
-						rp.movetoelement(Remove_Button);
-						Remove_Button.click();
-
-						System.out.println("Action           : " + Current_Dr_Network_Selected + " deselected.");
-
-						Report_Listen.log_print_in_report().info("Doctor network: " + Current_Dr_Network_Selected + " | Action: Deselected.");
-					}
-				}
-
-				WebElement DrNet_Input = DrNet_Field.findElement(By.xpath(".//input[@role='combobox']"));
-				DrNet_Input.sendKeys(Keys.ESCAPE);
-
-				System.out.println();
-				System.out.println("Action : Doctor network dropdown closed.");
-
-				Report_Listen.log_print_in_report().info("Doctor network dropdown closed after updating the selection.");
-
-				List<WebElement> Selected_Dr_Networks = Provider_Section.findElements(By.xpath(".//span[contains(@class,'ant-select-selection-item-content')]"));
-
-				Assert_Check.assertEquals(Selected_Dr_Networks.size(), 1, "After updating the selection, only My Beluga should remain selected.");
-
-				String Actual_Dr_Network = Selected_Dr_Networks.get(0).getText().trim();
-
-				Assert_Check.assertEquals(Actual_Dr_Network, "My Beluga", "The remaining selected doctor network should be My Beluga.");
-
-				System.out.println();
-				System.out.println("---------------- VERIFY UPDATED SELECTION ----------------");
-				System.out.println("Expected       : My Beluga only");
-				System.out.println("Actual         : " + Actual_Dr_Network);
-				System.out.println("Selected Count : " + Selected_Dr_Networks.size());
-				System.out.println("Selection Check: PASS");
-
-				Report_Listen.log_print_in_report().info("Updated selection verified before saving | Channel: " + ChannelName + " | Expected: My Beluga only | Actual: " + Actual_Dr_Network + " | Selected Count: " + Selected_Dr_Networks.size());
-
-				WebElement Save_Button = p.Save_Button();
-				rp.movetoelement(Save_Button);
-				Save_Button.click();
-
-				System.out.println();
-				System.out.println("---------------- SAVE CHANNEL CONFIGURATION ----------------");
-				System.out.println("Action : Save button clicked.");
-
-				Report_Listen.log_print_in_report().info("Save button clicked | Channel: " + ChannelName + " | Doctor Network: " + Actual_Dr_Network);
-
-				WebElement Confirmation_Message = p.Success_Toast();
-				String Confirmation_Message_Text = Confirmation_Message.getText().trim();
-
-				System.out.println("Message : " + Confirmation_Message_Text);
-				System.out.println("Result  : PASS");
-				System.out.println();
-
-				Report_Listen.log_print_in_report().info("Channel configuration confirmation | Message: " + Confirmation_Message_Text);
-				Report_Listen.log_print_in_report().pass("Doctor network configuration saved successfully | Channel: " + ChannelName + " | Doctor Network: " + Actual_Dr_Network + " | Selected Count: " + Selected_Dr_Networks.size() + " | Result: PASS");
-
-				break;
-			}
-			else{
-
-				System.out.println();
-				System.out.println("Expected : Doctor network dropdown options displayed.");
-				System.out.println("Actual   : Doctor network dropdown options are not visible.");
-				System.out.println("Result   : FAIL");
-
-				Report_Listen.log_print_in_report().fail("Doctor network configuration | Channel: " + ChannelName + " | Reason: Doctor network dropdown options are not visible.");
-
-				Assert_Check.fail("Doctor network dropdown options are not visible.");
-			}
+			Assert_Check.fail("Doctor network dropdown options are not visible.");
 		}
 	}
+	}
+	else{
+
+		System.out.println();
+		System.out.println("Expected : Doctor network selection displayed.");
+		System.out.println("Actual   : Doctor network selection is not visible.");
+		System.out.println("Result   : FAIL");
+
+		Report_Listen.log_print_in_report().fail("Doctor network configuration | Channel: " + ChannelName + " | Reason: Doctor network selection is not visible.");
+
+		Assert_Check.fail("Doctor network selection is not visible.");
+	}
+	}
+	else{
+
+		System.out.println();
+		System.out.println("Expected : Channel configuration form displayed.");
+		System.out.println("Actual   : Channel configuration form is not visible.");
+		System.out.println("Result   : FAIL");
+
+		Report_Listen.log_print_in_report().fail("Doctor network configuration | Channel: " + ChannelName + " | Reason: Channel configuration form is not visible.");
+
+		Assert_Check.fail("Channel configuration form is not visible.");
+	}
 	
-     }
 } 
      
      @Test

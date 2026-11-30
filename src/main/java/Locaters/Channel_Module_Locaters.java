@@ -98,9 +98,9 @@ public class Channel_Module_Locaters extends Repeat{
     @FindBy(id="security")
 	private WebElement Security_Section; 
     @FindBy(xpath="//*[text()='Two-Factor Authentication']/../..//div[contains(@class,'ant-select ant-select-outlined ant-select-in-form-item')]")
-	private WebElement Two_Factor_Authentication_Field; /*
-    @FindBy(xpath="")
-	private WebElement ; 
+	private WebElement Two_Factor_Authentication_Field; 
+    By Dr_Network_Chips_Locator = By.xpath(".//div[contains(@class,'ant-select-multiple') and .//input[@id='doctors_network']]//span[contains(@class,'ant-select-selection-item') and @title]/span[contains(@class,'ant-select-selection-item-content')]");
+	private List<WebElement> Dr_Network_Chips; /*
     @FindBy(xpath="")
 	private WebElement ; 
     @FindBy(xpath="")
@@ -428,7 +428,12 @@ public class Channel_Module_Locaters extends Repeat{
 	return Security_Section;} 
 	public WebElement Two_Factor_Authentication_Field(){
 	wait_for_theElement(Two_Factor_Authentication_Field);
-	return Two_Factor_Authentication_Field;} /*
+	return Two_Factor_Authentication_Field;} 
+	public List<WebElement> Dr_Network_Chips(WebElement Provider_Section){
+	wait_for_presence_of_theElement(Dr_Network_Chips_Locator);
+	Dr_Network_Chips = Provider_Section.findElements(Dr_Network_Chips_Locator);
+	wait_for_theElement(Dr_Network_Chips);
+	return Dr_Network_Chips;} /*
 	public WebElement (){
 	wait_for_theElement();
 	return ;} public WebElement (){
