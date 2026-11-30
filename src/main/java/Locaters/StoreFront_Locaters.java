@@ -141,7 +141,7 @@ public class StoreFront_Locaters extends Repeat {
     @FindBy(xpath="//p[@data-line]/preceding-sibling::div[contains(@class,'flex-1')]/p[1]")
 	private List<WebElement> Checkout_Line_Item_Names;
     @FindBy(xpath="//button[@value='assessment']")
-	public WebElement Start_Assessment_Button;
+	private WebElement Start_Assessment_Button;
 
   
 
@@ -336,6 +336,10 @@ public class StoreFront_Locaters extends Repeat {
 	public List<WebElement> Checkout_Line_Item_Names(){
 	check_element_visibility(Checkout_Line_Item_Names,8);
 	return Checkout_Line_Item_Names;}
+	public WebElement Start_Assessment_Button(){
+	return Start_Assessment_Button;}
+	public WebElement Landed_in_second_page(){
+	return Landed_in_second_page;}
 
 	
     

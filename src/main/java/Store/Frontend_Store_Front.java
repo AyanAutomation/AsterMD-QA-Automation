@@ -1102,57 +1102,57 @@ public class Frontend_Store_Front extends Patient_Module {
 	Patient_50.put("SSN", "1234");
 	Patient_50.put("ID Verification Image", "ID_Verification_data10.png");
 
-	return new Object[][] {
-		{ Patient_1 }, { Patient_1 },
-		{ Patient_2 }, { Patient_2 },
-		{ Patient_3 }, { Patient_3 }, /*
-		{ Patient_4 }, { Patient_4 },
-		{ Patient_5 }, { Patient_5 },
-		{ Patient_6 }, { Patient_6 },
-		{ Patient_7 }, { Patient_7 },
-		{ Patient_8 }, { Patient_8 },
-		{ Patient_9 }, { Patient_9 },
-		{ Patient_10 }, { Patient_10 },
-		{ Patient_11 }, { Patient_11 },
-		{ Patient_12 }, { Patient_12 },
-		{ Patient_13 }, { Patient_13 },
-		{ Patient_14 }, { Patient_14 },
-		{ Patient_15 }, { Patient_15 },
-		{ Patient_16 }, { Patient_16 },
-		{ Patient_17 }, { Patient_17 },
-		{ Patient_18 }, { Patient_18 },
-		{ Patient_19 }, { Patient_19 },
-		{ Patient_20 }, { Patient_20 },
-		{ Patient_21 }, { Patient_21 },
-		{ Patient_22 }, { Patient_22 },
-		{ Patient_23 }, { Patient_23 },
-		{ Patient_24 }, { Patient_24 },
-		{ Patient_25 }, { Patient_25 },
-		{ Patient_26 }, { Patient_26 },
-		{ Patient_27 }, { Patient_27 },
-		{ Patient_28 }, { Patient_28 },
-		{ Patient_29 }, { Patient_29 },
-		{ Patient_30 }, { Patient_30 },
-		{ Patient_31 }, { Patient_31 },
-		{ Patient_32 }, { Patient_32 },
-		{ Patient_33 }, { Patient_33 },
-		{ Patient_34 }, { Patient_34 },
-		{ Patient_35 }, { Patient_35 },
-		{ Patient_36 }, { Patient_36 },
-		{ Patient_37 }, { Patient_37 },
-		{ Patient_38 }, { Patient_38 },
-		{ Patient_39 }, { Patient_39 },
-		{ Patient_40 }, { Patient_40 },
-		{ Patient_41 }, { Patient_41 },
-		{ Patient_42 }, { Patient_42 },
-		{ Patient_43 }, { Patient_43 },
-		{ Patient_44 }, { Patient_44 },
-		{ Patient_45 }, { Patient_45 },
-		{ Patient_46 }, { Patient_46 },
-		{ Patient_47 }, { Patient_47 },
-		{ Patient_48 }, { Patient_48 },
-		{ Patient_49 }, { Patient_49 },
-		{ Patient_50 }, { Patient_50 }, */
+	return new Object[][] { /*
+		{ Patient_1 },
+		{ Patient_2 },
+		{ Patient_3 }, */
+		{ Patient_4 }, /*
+		{ Patient_5 },
+		{ Patient_6 },
+		{ Patient_7 },
+		{ Patient_8 },
+		{ Patient_9 },
+		{ Patient_10 },
+		{ Patient_11 },
+		{ Patient_12 },
+		{ Patient_13 },
+		{ Patient_14 },
+		{ Patient_15 },
+		{ Patient_16 },
+		{ Patient_17 },
+		{ Patient_18 },
+		{ Patient_19 },
+		{ Patient_20 },
+		{ Patient_21 },
+		{ Patient_22 },
+		{ Patient_23 },
+		{ Patient_24 },
+		{ Patient_25 },
+		{ Patient_26 },
+		{ Patient_27 },
+		{ Patient_28 },
+		{ Patient_29 },
+		{ Patient_30 },
+		{ Patient_31 },
+		{ Patient_32 },
+		{ Patient_33 },
+		{ Patient_34 },
+		{ Patient_35 },
+		{ Patient_36 },
+		{ Patient_37 },
+		{ Patient_38 },
+		{ Patient_39 },
+		{ Patient_40 },
+		{ Patient_41 },
+		{ Patient_42 },
+		{ Patient_43 },
+		{ Patient_44 },
+		{ Patient_45 },
+		{ Patient_46 },
+		{ Patient_47 },
+		{ Patient_48 },
+		{ Patient_49 },
+		{ Patient_50 }, */
 	};
 
 }
@@ -1564,7 +1564,7 @@ public class Frontend_Store_Front extends Patient_Module {
 	Product_25.put("Proceed to Checkout Directly", "true");
 	Product_25.put("Checkout Only", "true");
 
-	return new Object[][] { /*
+	return new Object[][] {
 		
 		{ Product_1 },
 		{ Product_2 },
@@ -1588,15 +1588,15 @@ public class Frontend_Store_Front extends Patient_Module {
 		{ Product_23 }, 
 		{ Product_24 },
 		
-		{ Product_25 },    */
-		
-		{ Product_21 }, { Product_8 },
-		{ Product_1 }, { Product_15 },
-		{ Product_9 }, { Product_2 },
+		{ Product_25 },
 	};
 
 }
 	
+// true  : Multiple product suite. Storefront_Product_Data gives Steps 2-4 one row per patient and product, grouped by Storefront_Multiple_Product_Data.
+// false : Single product suite. Patient row N is paired with product row N.
+Boolean Multiple_Product_Order = true;
+
 @DataProvider
 @SuppressWarnings("unchecked")
 public Object[][] Storefront_Product_Data(){
@@ -1616,6 +1616,50 @@ public Object[][] Storefront_Product_Data(){
 
     }
 
+    if(Multiple_Product_Order == true){
+
+        Object[][] Order_Datas = Storefront_Multiple_Product_Data();
+        int Order_Count = Order_Datas.length;
+        int Row_Count = 0;
+        int Order_Index = 0;
+
+        while(Order_Index < Order_Count){
+
+            Object Order_Product_Object = Order_Datas[Order_Index][1];
+            List<TreeMap<String,String>> Order_Product_Datas = (List<TreeMap<String,String>>) Order_Product_Object;
+            int Order_Product_Count = Order_Product_Datas.size();
+            Row_Count = Row_Count + Order_Product_Count;
+            Order_Index++;
+
+        }
+
+        combined_data = new Object[Row_Count][2];
+        int Row_Index = 0;
+        Order_Index = 0;
+
+        while(Order_Index < Order_Count){
+
+            Object Order_Patient_Object = Order_Datas[Order_Index][0];
+            TreeMap<String,String> Order_Patient_Data = (TreeMap<String,String>) Order_Patient_Object;
+            Object Order_Product_Object = Order_Datas[Order_Index][1];
+            List<TreeMap<String,String>> Order_Product_Datas = (List<TreeMap<String,String>>) Order_Product_Object;
+
+            for(TreeMap<String,String> Order_Product_Data : Order_Product_Datas){
+
+                TreeMap<String,String> Row_Patient_Data = new TreeMap<String,String>(Order_Patient_Data);
+                TreeMap<String,String> Row_Product_Data = new TreeMap<String,String>(Order_Product_Data);
+                combined_data[Row_Index][0] = Row_Patient_Data;
+                combined_data[Row_Index][1] = Row_Product_Data;
+                Row_Index++;
+
+            }
+
+            Order_Index++;
+
+        }
+
+    }
+
     return combined_data;
 
 }
@@ -1629,34 +1673,86 @@ public Object[][] Storefront_Multiple_Product_Data(){
     Object[][] Patient_Datas = Storefront_Patient_Details_Data();
     Object[][] Product_Intake_Datas = Storefront_Product_Variant_And_Intake_Data();
 
+    int Patient_Count = Patient_Datas.length;
+    int Product_Count = Product_Intake_Datas.length;
+    Object[][] combined_data = new Object[Patient_Count][2];
     int Products_Per_Patient = 2;
-    
-    int n = Math.min(Patient_Datas.length, Product_Intake_Datas.length) / Products_Per_Patient;
-    Object[][] combined_data = new Object[n][2];
+    int Next_Product = 0;
     int i = 0;
 
-    while(i < n){
+    while(i < Patient_Count){
 
+        Object Patient_Object = Patient_Datas[i][0];
+        TreeMap<String,String> Patient_Record = (TreeMap<String,String>) Patient_Object;
+        TreeMap<String,String> Patient_Data = new TreeMap<String,String>(Patient_Record);
         List<TreeMap<String,String>> Product_Datas = new ArrayList<TreeMap<String,String>>();
+        Boolean Assessment_Product_Added = false;
+        int Start_Product = Next_Product;
         int j = 0;
 
-        while(j < Products_Per_Patient){
+        while(j < Product_Count){
 
-            TreeMap<String,String> Product_Data = new TreeMap<String,String>((TreeMap<String,String>) Product_Intake_Datas[i * Products_Per_Patient + j][0]);
-            Boolean Proceed_To_Checkout_Directly = Boolean.parseBoolean(Product_Data.get("Proceed to Checkout Directly"));
+            int Product_Row = Start_Product + j;
 
-            if(Proceed_To_Checkout_Directly == false){
-                Product_Datas.add(0, Product_Data);
+            if(Product_Row >= Product_Count){
+                Product_Row = Product_Row - Product_Count;
             }
-            else{
-                Product_Datas.add(Product_Data);
+
+            Object Product_Object = Product_Intake_Datas[Product_Row][0];
+            TreeMap<String,String> Product_Record = (TreeMap<String,String>) Product_Object;
+            TreeMap<String,String> Product_Data = new TreeMap<String,String>(Product_Record);
+            String Product_Name = Product_Data.get("Product Name");
+            String Proceed_To_Checkout_Value = Product_Data.get("Proceed to Checkout Directly");
+            Boolean Proceed_To_Checkout_Directly = Boolean.parseBoolean(Proceed_To_Checkout_Value);
+            int Chosen_Product_Count = Product_Datas.size();
+            Boolean Products_Per_Patient_Reached = Chosen_Product_Count >= Products_Per_Patient;
+            Boolean Product_Already_Chosen = false;
+
+            for(TreeMap<String,String> Chosen_Product_Data : Product_Datas){
+
+                String Chosen_Product_Name = Chosen_Product_Data.get("Product Name");
+                Boolean Same_Product = Chosen_Product_Name.equalsIgnoreCase(Product_Name);
+
+                if(Same_Product == true){
+                    Product_Already_Chosen = true;
+                }
+
+            }
+
+            if(Products_Per_Patient_Reached == false){
+
+                if(Product_Already_Chosen == false){
+
+                    if(Proceed_To_Checkout_Directly == false){
+
+                        if(Assessment_Product_Added == false){
+                            Product_Datas.add(0, Product_Data);
+                            Assessment_Product_Added = true;
+                            Next_Product = Product_Row + 1;
+                        }
+
+                    }
+                    else{
+                        Product_Datas.add(Product_Data);
+                        Next_Product = Product_Row + 1;
+                    }
+
+                }
+
             }
             j++;
 
         }
 
-        combined_data[i][0] = new TreeMap<String,String>((TreeMap<String,String>) Patient_Datas[i * Products_Per_Patient][0]);
+        combined_data[i][0] = Patient_Data;
         combined_data[i][1] = Product_Datas;
+
+        if(Products_Per_Patient == 2){
+            Products_Per_Patient = 3;
+        }
+        else{
+            Products_Per_Patient = 2;
+        }
         i++;
 
     }
@@ -1949,21 +2045,25 @@ public Object[][] Patient_Profile_Edit_Data(){
 	StoreFront_Locaters p = new StoreFront_Locaters(d);
 	Repeat rp = new Repeat(d);
 
-	String Patient_Name = Patient_Data.get("First Name") + " " + Patient_Data.get("Last Name");
+	String First_Name = Patient_Data.get("First Name");
+	String Last_Name = Patient_Data.get("Last Name");
+	String Patient_Name = First_Name + " " + Last_Name;
+	int Product_Count = Product_Datas.size();
 
 	System.out.println();
 	System.out.println("============================================================");
 	System.out.println("              STOREFRONT MULTIPLE PRODUCT ORDER");
 	System.out.println("============================================================");
 	System.out.println("Patient           : " + Patient_Name);
-	System.out.println("Expected Products : " + Product_Datas.size());
+	System.out.println("Expected Products : " + Product_Count);
 
-	Report_Listen.log_print_in_report().info("Storefront Multiple Product Order | Patient: " + Patient_Name + " | Products: " + Product_Datas.size());
+	Report_Listen.log_print_in_report().info("Storefront Multiple Product Order | Patient: " + Patient_Name + " | Products: " + Product_Count);
 
 	for(TreeMap<String,String> Product_Data : Product_Datas){
 
 		String Product_Name = Product_Data.get("Product Name");
-		Boolean Proceed_To_Checkout_Directly = Boolean.parseBoolean(Product_Data.get("Proceed to Checkout Directly"));
+		String Proceed_To_Checkout_Value = Product_Data.get("Proceed to Checkout Directly");
+		Boolean Proceed_To_Checkout_Directly = Boolean.parseBoolean(Proceed_To_Checkout_Value);
 
 		System.out.println();
 		System.out.println("---------------- ADD PRODUCT TO CART ----------------");
@@ -1979,7 +2079,8 @@ public Object[][] Patient_Profile_Edit_Data(){
 		rp.movetoelement(View_All);
 		View_All.click();
 		rp.wait_for_invisibilty_of_theElement(View_All);
-		Boolean Second_Page_Visibilty = rp.check_element_visibility(p.Landed_in_second_page, 3);
+		WebElement Second_Page = p.Landed_in_second_page();
+		Boolean Second_Page_Visibilty = rp.check_element_visibility(Second_Page, 3);
 		WebElement Second_Treatment_List = p.Optional_Second_Treatment_List();
 		Boolean Treatment_Grid = rp.check_element_visibility(Second_Treatment_List, 3);
 
@@ -1988,14 +2089,17 @@ public Object[][] Patient_Profile_Edit_Data(){
 			rp.movetoelement(Second_Treatment_List);
 
 			List<WebElement> Medicine_Cards = p.Treatment_Grid_Cards();
-			WebElement Last_Medicine_Card = Medicine_Cards.get(Medicine_Cards.size() - 1);
+			int Medicine_Card_Count = Medicine_Cards.size();
+			int Last_Medicine_Card_Index = Medicine_Card_Count - 1;
+			WebElement Last_Medicine_Card = Medicine_Cards.get(Last_Medicine_Card_Index);
 
 			for(WebElement Medicine_Card : Medicine_Cards){
 
 				WebElement Medicine_Name_Heading = p.Treatment_Card_Name(Medicine_Card);
 				String Medicine_Name = Medicine_Name_Heading.getText().trim();
+				Boolean Product_Match = Medicine_Name.equalsIgnoreCase(Product_Name);
 
-				if(Medicine_Name.equalsIgnoreCase(Product_Name) == true){
+				if(Product_Match == true){
 
 					rp.movetoelement(Medicine_Card);
 					WebElement Learn_More_Button = p.Treatment_Card_Learn_More(Medicine_Card);
@@ -2022,7 +2126,8 @@ public Object[][] Patient_Profile_Edit_Data(){
 
 					if(Proceed_To_Checkout_Directly == false){
 
-						Boolean Start_Assessment_Visibility = rp.check_element_visibility(p.Start_Assessment_Button, 5);
+						WebElement Start_Assessment_Button = p.Start_Assessment_Button();
+						Boolean Start_Assessment_Visibility = rp.check_element_visibility(Start_Assessment_Button, 5);
 
 						if(Start_Assessment_Visibility == true){
 
@@ -2057,7 +2162,9 @@ public Object[][] Patient_Profile_Edit_Data(){
 					break;
 				}
 
-				if(Medicine_Card.equals(Last_Medicine_Card) == true){
+				Boolean Last_Card_Reached = Medicine_Card.equals(Last_Medicine_Card);
+
+				if(Last_Card_Reached == true){
 
 					System.out.println();
 					System.out.println("Result : FAIL");
@@ -2120,29 +2227,32 @@ public Object[][] Patient_Profile_Edit_Data(){
 		}
 	}
 
-	TreeMap<String,String> Last_Product_Data = Product_Datas.get(Product_Datas.size() - 1);
+	int Last_Product_Index = Product_Count - 1;
+	TreeMap<String,String> Last_Product_Data = Product_Datas.get(Last_Product_Index);
 
 	System.out.println();
 	System.out.println("---------------- CHECKOUT ----------------");
 	System.out.println("Action : Enter Contact, Delivery and Payment Details");
 
-	Report_Listen.log_print_in_report().info("Starting Storefront Checkout | Products: " + Product_Datas.size());
+	Report_Listen.log_print_in_report().info("Starting Storefront Checkout | Products: " + Product_Count);
 
 	Checkout_Manager(Patient_Data, Last_Product_Data);
 
 	TreeMap<String,String> Actual_Order_Details = Order_Details_Collector();
+	String Order_Number = Actual_Order_Details.get("Order Number");
+	String Order_Total = Actual_Order_Details.get("Total");
 
 	System.out.println();
 	System.out.println("============================================================");
 	System.out.println("          STOREFRONT MULTIPLE PRODUCT FLOW COMPLETED");
 	System.out.println("============================================================");
 	System.out.println("Patient  : " + Patient_Name);
-	System.out.println("Products : " + Product_Datas.size());
-	System.out.println("Order    : " + Actual_Order_Details.get("Order Number"));
-	System.out.println("Total    : " + Actual_Order_Details.get("Total"));
+	System.out.println("Products : " + Product_Count);
+	System.out.println("Order    : " + Order_Number);
+	System.out.println("Total    : " + Order_Total);
 	System.out.println("Result   : PASS");
 
-	Report_Listen.log_print_in_report().pass("Storefront multiple product flow completed | Patient: " + Patient_Name + " | Products: " + Product_Datas.size() + " | Order: " + Actual_Order_Details.get("Order Number"));
+	Report_Listen.log_print_in_report().pass("Storefront multiple product flow completed | Patient: " + Patient_Name + " | Products: " + Product_Count + " | Order: " + Order_Number);
 
 }
 
