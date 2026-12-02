@@ -121,6 +121,8 @@ public class Treatment_Module extends Product_Module{
 	}
 }
 
+  
+  
    @Test(dataProvider="Storefront_Product_Data", dataProviderClass=Frontend_Store_Front.class)
    public void Treatment_Patient_Details_Check(TreeMap<String,String> Patient_Data, TreeMap<String,String> Product_Data) throws Exception{
 
@@ -168,12 +170,13 @@ public class Treatment_Module extends Product_Module{
         for(WebElement Row : Rows){
 
             List<WebElement> Text_Cells = pp.Treatment_Row_Text_Cells(Row);
+            String Row_Text = Row.getText().replaceAll("\\s+", " ").trim();
 
             for(WebElement Text_Cell : Text_Cells){
 
                 String Cell_Text = Text_Cell.getText().replaceAll("\\s+", " ").trim();
 
-                if(Cell_Text.equalsIgnoreCase(Patient_Name)){
+                if(Cell_Text.equalsIgnoreCase(Patient_Name) && Row_Text.contains(Product_Name)){
 
                     WebElement View_Button = pp.Row_View_Button(Row);
                     rp.movetoelement(View_Button);
@@ -196,12 +199,13 @@ public class Treatment_Module extends Product_Module{
                     for(WebElement Filtered_Row : Filtered_Rows){
 
                         List<WebElement> Filtered_Text_Cells = pp.Treatment_Row_Text_Cells(Filtered_Row);
+                        String Filtered_Row_Text = Filtered_Row.getText().replaceAll("\\s+", " ").trim();
 
                         for(WebElement Filtered_Text_Cell : Filtered_Text_Cells){
 
                             String Filtered_Cell_Text = Filtered_Text_Cell.getText().replaceAll("\\s+", " ").trim();
 
-                            if(Filtered_Cell_Text.equalsIgnoreCase(Patient_Name)){
+                            if(Filtered_Cell_Text.equalsIgnoreCase(Patient_Name) && Filtered_Row_Text.contains(Product_Name)){
 
                                 WebElement View_Button = pp.Row_View_Button(Filtered_Row);
                                 rp.movetoelement(View_Button);
@@ -268,10 +272,13 @@ public class Treatment_Module extends Product_Module{
 				for(WebElement Row : Rows){
 
 					List<WebElement> Text_Cells = p.Treatment_Row_Text_Cells(Row);
+					String Row_Text = Row.getText().replaceAll("\\s+", " ").trim();
 
 					for(WebElement Text_Cell : Text_Cells){
 
-						if(Text_Cell.getText().replaceAll("\\s+", " ").trim().equalsIgnoreCase(Patient_Name)){
+						String Cell_Text = Text_Cell.getText().replaceAll("\\s+", " ").trim();
+
+						if(Cell_Text.equalsIgnoreCase(Patient_Name) && Row_Text.contains(Product_Name)){
 
 							WebElement View_Button = p.Row_View_Button(Row);
 							rp.movetoelement(View_Button);
@@ -318,6 +325,10 @@ public class Treatment_Module extends Product_Module{
 		WebElement Details_Title = p.Admin_Patient_Details_Title();
 		String Actual_Details_Title = Details_Title.getText().trim();
 		Assert.assertEquals(Actual_Details_Title, "Patient Details", "Admin Patient Details section not found.");
+
+		List<WebElement> Loaded_Patient_Details_Rows = p.Admin_Patient_Details_Rows();
+		Boolean Patient_Details_Rows_Visibilty = rp.check_element_visibility(Loaded_Patient_Details_Rows, 10);
+		Assert.assertTrue(Patient_Details_Rows_Visibilty == true, "Patient Details rows did not load.");
 
 		String Treatment_Details_URL = d.getCurrentUrl();
 		List<WebElement> Treatment_Details_Cards = p.Treatment_Details_cards();

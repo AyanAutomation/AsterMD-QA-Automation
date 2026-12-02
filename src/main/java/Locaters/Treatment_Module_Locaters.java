@@ -16,7 +16,7 @@ public class Treatment_Module_Locaters extends Repeat{
 	private static final By Treatment_Row_Text_Cells_Locator = By.xpath(".//td//span[contains(@class,'text-dark')]");
 	private static final By Row_View_Button_Locator = By.xpath(".//span[@class='ant-btn-icon']/..");
 	private static final By Admin_Patient_Details_Rows_Locator = By.xpath(".//div[contains(@class,'ant-row css')]//div[contains(@class,'mb-20 ant-flex css') and contains(@style,'gap: ')]");
-	private static final By Admin_Patient_Details_Label_Locator = By.xpath(".//span[contains(@class,'text-muted font-') and contains(@style,'min-width:')]");
+	private static final By Admin_Patient_Details_Label_Locator = By.xpath(".//span[contains(@class,'text-muted font-') and contains(@class,'__detailLabel')]");
 	
 	
 	

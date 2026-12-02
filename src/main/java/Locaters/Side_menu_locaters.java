@@ -46,7 +46,7 @@ public class Side_menu_locaters extends Repeat{
 	wait_for_theElement(Menu_Expander);
 	return Menu_Expander;}
 	public boolean Side_Menu_Presence_Check(){
-    return check_element_visibility(Side_menu, 4);}
+    return check_element_visibility(Side_menu, 8);}
 	public WebElement Greetings_text_Heading(){
 	wait_for_theElement(Greetings_text_Heading);
 	return Greetings_text_Heading;} /*

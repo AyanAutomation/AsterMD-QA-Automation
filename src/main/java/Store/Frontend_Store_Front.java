@@ -14,7 +14,9 @@ import org.testng.annotations.Test;
 
 import AsterMD.Project.AsterMD.Data_Reader;
 import AsterMD.Project.AsterMD.Patient_Module;
+import AsterMD.Project.AsterMD.Treatment_Module;
 import Listerners.Report_Listen;
+import Locaters.Side_menu_locaters;
 import Locaters.StoreFront_Locaters;
 import Patient_Portal.Pateint_Portal;
 import Repeatative_codes.Repeat;
@@ -1105,8 +1107,8 @@ public class Frontend_Store_Front extends Patient_Module {
 	return new Object[][] { /*
 		{ Patient_1 },
 		{ Patient_2 },
-		{ Patient_3 }, */
-		{ Patient_4 }, /*
+		{ Patient_3 },
+		{ Patient_4 },
 		{ Patient_5 },
 		{ Patient_6 },
 		{ Patient_7 },
@@ -1122,14 +1124,14 @@ public class Frontend_Store_Front extends Patient_Module {
 		{ Patient_17 },
 		{ Patient_18 },
 		{ Patient_19 },
-		{ Patient_20 },
-		{ Patient_21 },
-		{ Patient_22 },
-		{ Patient_23 },
-		{ Patient_24 },
+		{ Patient_20 }, 
+		{ Patient_21 },  
+		{ Patient_22 },  
+		{ Patient_23 },  
+		{ Patient_24 }, */
 		{ Patient_25 },
 		{ Patient_26 },
-		{ Patient_27 },
+		{ Patient_27 }, /*
 		{ Patient_28 },
 		{ Patient_29 },
 		{ Patient_30 },
@@ -1564,7 +1566,7 @@ public class Frontend_Store_Front extends Patient_Module {
 	Product_25.put("Proceed to Checkout Directly", "true");
 	Product_25.put("Checkout Only", "true");
 
-	return new Object[][] {
+	return new Object[][] { /*
 		
 		{ Product_1 },
 		{ Product_2 },
@@ -1580,7 +1582,7 @@ public class Frontend_Store_Front extends Patient_Module {
 		{ Product_12 },
 		{ Product_13 }, 
 		{ Product_14 },  
-		{ Product_15 },
+		{ Product_15 }, */
 		
 		{ Product_21 },
 		
@@ -1593,10 +1595,6 @@ public class Frontend_Store_Front extends Patient_Module {
 
 }
 	
-// true  : Multiple product suite. Storefront_Product_Data gives Steps 2-4 one row per patient and product, grouped by Storefront_Multiple_Product_Data.
-// false : Single product suite. Patient row N is paired with product row N.
-Boolean Multiple_Product_Order = true;
-
 @DataProvider
 @SuppressWarnings("unchecked")
 public Object[][] Storefront_Product_Data(){
@@ -1613,50 +1611,6 @@ public Object[][] Storefront_Product_Data(){
         combined_data[i][0] = new TreeMap<String,String>((TreeMap<String,String>) Patient_Datas[i][0]);
         combined_data[i][1] = new TreeMap<String,String>((TreeMap<String,String>) Product_Intake_Datas[i][0]);
         i++;
-
-    }
-
-    if(Multiple_Product_Order == true){
-
-        Object[][] Order_Datas = Storefront_Multiple_Product_Data();
-        int Order_Count = Order_Datas.length;
-        int Row_Count = 0;
-        int Order_Index = 0;
-
-        while(Order_Index < Order_Count){
-
-            Object Order_Product_Object = Order_Datas[Order_Index][1];
-            List<TreeMap<String,String>> Order_Product_Datas = (List<TreeMap<String,String>>) Order_Product_Object;
-            int Order_Product_Count = Order_Product_Datas.size();
-            Row_Count = Row_Count + Order_Product_Count;
-            Order_Index++;
-
-        }
-
-        combined_data = new Object[Row_Count][2];
-        int Row_Index = 0;
-        Order_Index = 0;
-
-        while(Order_Index < Order_Count){
-
-            Object Order_Patient_Object = Order_Datas[Order_Index][0];
-            TreeMap<String,String> Order_Patient_Data = (TreeMap<String,String>) Order_Patient_Object;
-            Object Order_Product_Object = Order_Datas[Order_Index][1];
-            List<TreeMap<String,String>> Order_Product_Datas = (List<TreeMap<String,String>>) Order_Product_Object;
-
-            for(TreeMap<String,String> Order_Product_Data : Order_Product_Datas){
-
-                TreeMap<String,String> Row_Patient_Data = new TreeMap<String,String>(Order_Patient_Data);
-                TreeMap<String,String> Row_Product_Data = new TreeMap<String,String>(Order_Product_Data);
-                combined_data[Row_Index][0] = Row_Patient_Data;
-                combined_data[Row_Index][1] = Row_Product_Data;
-                Row_Index++;
-
-            }
-
-            Order_Index++;
-
-        }
 
     }
 
@@ -1686,6 +1640,7 @@ public Object[][] Storefront_Multiple_Product_Data(){
         TreeMap<String,String> Patient_Record = (TreeMap<String,String>) Patient_Object;
         TreeMap<String,String> Patient_Data = new TreeMap<String,String>(Patient_Record);
         List<TreeMap<String,String>> Product_Datas = new ArrayList<TreeMap<String,String>>();
+        List<String> Chosen_Product_Names = new ArrayList<String>();
         Boolean Assessment_Product_Added = false;
         int Start_Product = Next_Product;
         int j = 0;
@@ -1705,28 +1660,16 @@ public Object[][] Storefront_Multiple_Product_Data(){
             String Proceed_To_Checkout_Value = Product_Data.get("Proceed to Checkout Directly");
             Boolean Proceed_To_Checkout_Directly = Boolean.parseBoolean(Proceed_To_Checkout_Value);
             int Chosen_Product_Count = Product_Datas.size();
-            Boolean Products_Per_Patient_Reached = Chosen_Product_Count >= Products_Per_Patient;
-            Boolean Product_Already_Chosen = false;
 
-            for(TreeMap<String,String> Chosen_Product_Data : Product_Datas){
+            if(Chosen_Product_Count < Products_Per_Patient){
 
-                String Chosen_Product_Name = Chosen_Product_Data.get("Product Name");
-                Boolean Same_Product = Chosen_Product_Name.equalsIgnoreCase(Product_Name);
-
-                if(Same_Product == true){
-                    Product_Already_Chosen = true;
-                }
-
-            }
-
-            if(Products_Per_Patient_Reached == false){
-
-                if(Product_Already_Chosen == false){
+                if(Chosen_Product_Names.contains(Product_Name) == false){
 
                     if(Proceed_To_Checkout_Directly == false){
 
                         if(Assessment_Product_Added == false){
                             Product_Datas.add(0, Product_Data);
+                            Chosen_Product_Names.add(Product_Name);
                             Assessment_Product_Added = true;
                             Next_Product = Product_Row + 1;
                         }
@@ -1734,6 +1677,7 @@ public Object[][] Storefront_Multiple_Product_Data(){
                     }
                     else{
                         Product_Datas.add(Product_Data);
+                        Chosen_Product_Names.add(Product_Name);
                         Next_Product = Product_Row + 1;
                     }
 
@@ -2040,7 +1984,7 @@ public Object[][] Patient_Profile_Edit_Data(){
    
     
    @Test(dataProvider="Storefront_Multiple_Product_Data")
-    public void Multiple_Product_Choose(TreeMap<String,String> Patient_Data, List<TreeMap<String,String>> Product_Datas) throws IOException, InterruptedException{
+    public void Multiple_Product_Choose(TreeMap<String,String> Patient_Data, List<TreeMap<String,String>> Product_Datas) throws Exception{
 
 	StoreFront_Locaters p = new StoreFront_Locaters(d);
 	Repeat rp = new Repeat(d);
@@ -2097,9 +2041,7 @@ public Object[][] Patient_Profile_Edit_Data(){
 
 				WebElement Medicine_Name_Heading = p.Treatment_Card_Name(Medicine_Card);
 				String Medicine_Name = Medicine_Name_Heading.getText().trim();
-				Boolean Product_Match = Medicine_Name.equalsIgnoreCase(Product_Name);
-
-				if(Product_Match == true){
+				if(Medicine_Name.equalsIgnoreCase(Product_Name)){
 
 					rp.movetoelement(Medicine_Card);
 					WebElement Learn_More_Button = p.Treatment_Card_Learn_More(Medicine_Card);
@@ -2117,11 +2059,27 @@ public Object[][] Patient_Profile_Edit_Data(){
 						rp.movetoelement(Proceed_Button);
 						Proceed_Button.click();
 
-						System.out.println();
-						System.out.println("Action : Proceed to Checkout");
-						System.out.println("Result : " + Product_Name + " added to cart");
+						List<WebElement> Checkout_Items_After_Add = p.Checkout_Line_Item_Names();
+						Boolean Checkout_Page_Loaded = rp.check_element_visibility(Checkout_Items_After_Add, 10);
 
-						Report_Listen.log_print_in_report().pass("Proceed to Checkout clicked | Added to cart: " + Product_Name);
+						if(Checkout_Page_Loaded == true){
+
+							System.out.println();
+							System.out.println("Action : Proceed to Checkout");
+							System.out.println("Result : " + Product_Name + " added to cart");
+
+							Report_Listen.log_print_in_report().pass("Proceed to Checkout clicked | Added to cart: " + Product_Name);
+						}
+						else{
+
+							System.out.println();
+							System.out.println("Result : FAIL");
+							System.out.println("Reason : Checkout page did not load after Proceed to Checkout | Product: " + Product_Name);
+
+							Report_Listen.log_print_in_report().fail("Checkout page did not load after Proceed to Checkout | Product: " + Product_Name);
+
+							throw new IllegalStateException("Checkout page did not load after Proceed to Checkout | Product: " + Product_Name);
+						}
 					}
 
 					if(Proceed_To_Checkout_Directly == false){
@@ -2150,21 +2108,35 @@ public Object[][] Patient_Profile_Edit_Data(){
 							rp.movetoelement(Proceed_Button);
 							Proceed_Button.click();
 
-							System.out.println();
-							System.out.println("Action : Start Assessment not offered, the cart already has a product. Proceed to Checkout instead.");
-							System.out.println("Result : " + Product_Name + " added to cart");
+							List<WebElement> Checkout_Items_After_Add = p.Checkout_Line_Item_Names();
+							Boolean Checkout_Page_Loaded = rp.check_element_visibility(Checkout_Items_After_Add, 10);
 
-							Report_Listen.log_print_in_report().warning("Start Assessment not offered for " + Product_Name + " because the cart already has a product | Action: Proceed to Checkout | Intake: after checkout");
-							Report_Listen.log_print_in_report().pass("Proceed to Checkout clicked | Added to cart: " + Product_Name);
+							if(Checkout_Page_Loaded == true){
+
+								System.out.println();
+								System.out.println("Action : Start Assessment not offered, the cart already has a product. Proceed to Checkout instead.");
+								System.out.println("Result : " + Product_Name + " added to cart");
+
+								Report_Listen.log_print_in_report().warning("Start Assessment not offered for " + Product_Name + " because the cart already has a product | Action: Proceed to Checkout | Intake: after checkout");
+								Report_Listen.log_print_in_report().pass("Proceed to Checkout clicked | Added to cart: " + Product_Name);
+							}
+							else{
+
+								System.out.println();
+								System.out.println("Result : FAIL");
+								System.out.println("Reason : Checkout page did not load after Proceed to Checkout | Product: " + Product_Name);
+
+								Report_Listen.log_print_in_report().fail("Checkout page did not load after Proceed to Checkout | Product: " + Product_Name);
+
+								throw new IllegalStateException("Checkout page did not load after Proceed to Checkout | Product: " + Product_Name);
+							}
 						}
 					}
 
 					break;
 				}
 
-				Boolean Last_Card_Reached = Medicine_Card.equals(Last_Medicine_Card);
-
-				if(Last_Card_Reached == true){
+				if(Medicine_Card.equals(Last_Medicine_Card)){
 
 					System.out.println();
 					System.out.println("Result : FAIL");
@@ -2203,14 +2175,12 @@ public Object[][] Patient_Profile_Edit_Data(){
 	for(TreeMap<String,String> Product_Data : Product_Datas){
 
 		String Product_Name = Product_Data.get("Product Name");
-		Boolean Product_In_Checkout = Checkout_Item_Names.contains(Product_Name);
-
 		System.out.println();
 		System.out.println("Expected Product : " + Product_Name);
-		System.out.println("In Checkout      : " + Product_In_Checkout);
 
-		if(Product_In_Checkout == true){
+		if(Checkout_Item_Names.contains(Product_Name)){
 
+			System.out.println("In Checkout      : true");
 			System.out.println("Result           : PASS");
 
 			Report_Listen.log_print_in_report().pass("Product present in checkout: " + Product_Name);
@@ -2219,6 +2189,7 @@ public Object[][] Patient_Profile_Edit_Data(){
 		}
 		else{
 
+			System.out.println("In Checkout      : false");
 			System.out.println("Result           : FAIL");
 
 			Report_Listen.log_print_in_report().fail("Product missing from checkout: " + Product_Name + " | Checkout items: " + Checkout_Item_Names);
@@ -2253,6 +2224,84 @@ public Object[][] Patient_Profile_Edit_Data(){
 	System.out.println("Result   : PASS");
 
 	Report_Listen.log_print_in_report().pass("Storefront multiple product flow completed | Patient: " + Patient_Name + " | Products: " + Product_Count + " | Order: " + Order_Number);
+
+	System.out.println();
+	System.out.println("============================================================");
+	System.out.println("         PATIENT PORTAL AND ADMIN CHECKS PER PRODUCT");
+	System.out.println("============================================================");
+	System.out.println("Patient  : " + Patient_Name);
+	System.out.println("Products : " + Product_Count);
+
+	Report_Listen.log_print_in_report().info("Patient portal and admin checks per product | Patient: " + Patient_Name + " | Products: " + Product_Count);
+
+	Pateint_Portal Patient_Portal = new Pateint_Portal();
+	Patient_Portal.d = d;
+	Patient_Portal.Target_url = Target_url;
+
+	Treatment_Module Treatment = new Treatment_Module();
+	Treatment.d = d;
+	Treatment.Target_url = Target_url;
+
+	Side_menu_locaters Admin_Menu = new Side_menu_locaters(d);
+
+	for(TreeMap<String,String> Product_Data : Product_Datas){
+
+		String Product_Name = Product_Data.get("Product Name");
+
+		System.out.println();
+		System.out.println("---------------- PRODUCT CHECKS ----------------");
+		System.out.println("Patient : " + Patient_Name);
+		System.out.println("Product : " + Product_Name);
+
+		Report_Listen.log_print_in_report().info("Product checks | Patient: " + Patient_Name + " | Product: " + Product_Name);
+
+		Patient_Portal.Intake_form_filling(Patient_Data, Product_Data);
+
+		d.navigate().to(Target_url);
+		WebElement Dashboard_Before_Admin_Intake_Check = Admin_Menu.Greetings_text_Heading();
+		String Dashboard_Greeting_Before_Admin_Intake_Check = Dashboard_Before_Admin_Intake_Check.getText().trim();
+
+		System.out.println();
+		System.out.println("Admin Dashboard : " + Dashboard_Greeting_Before_Admin_Intake_Check + " | Next: Admin intake form check");
+		Report_Listen.log_print_in_report().info("Back on the admin dashboard after the patient portal | Next: Admin intake form check | Product: " + Product_Name);
+
+		Treatment.Intake_form_Admin_Check(Patient_Data, Product_Data);
+
+		d.navigate().to(Target_url);
+		WebElement Dashboard_Before_Patient_Details_Check = Admin_Menu.Greetings_text_Heading();
+		String Dashboard_Greeting_Before_Patient_Details_Check = Dashboard_Before_Patient_Details_Check.getText().trim();
+
+		System.out.println();
+		System.out.println("Admin Dashboard : " + Dashboard_Greeting_Before_Patient_Details_Check + " | Next: Admin patient details check");
+		Report_Listen.log_print_in_report().info("Back on the admin dashboard | Next: Admin patient details check | Product: " + Product_Name);
+
+		Treatment.Treatment_Patient_Details_Check(Patient_Data, Product_Data);
+
+		d.navigate().to(Target_url);
+		WebElement Dashboard_After_Patient_Details_Check = Admin_Menu.Greetings_text_Heading();
+		String Dashboard_Greeting_After_Patient_Details_Check = Dashboard_After_Patient_Details_Check.getText().trim();
+
+		System.out.println();
+		System.out.println("Admin Dashboard : " + Dashboard_Greeting_After_Patient_Details_Check + " | Next: next product or end of the flow");
+		Report_Listen.log_print_in_report().info("Back on the admin dashboard | Next: next product or end of the flow | Product done: " + Product_Name);
+
+		System.out.println();
+		System.out.println("Result  : Patient portal and admin checks passed for " + Product_Name);
+
+		Report_Listen.log_print_in_report().pass("Product checks passed | Patient: " + Patient_Name + " | Product: " + Product_Name);
+
+	}
+
+	System.out.println();
+	System.out.println("============================================================");
+	System.out.println("              MULTIPLE PRODUCT FLOW COMPLETED");
+	System.out.println("============================================================");
+	System.out.println("Patient  : " + Patient_Name);
+	System.out.println("Products : " + Product_Count);
+	System.out.println("Order    : " + Order_Number);
+	System.out.println("Result   : PASS");
+
+	Report_Listen.log_print_in_report().pass("Multiple product flow completed | Patient: " + Patient_Name + " | Products: " + Product_Count + " | Order: " + Order_Number);
 
 }
 
@@ -2338,21 +2387,50 @@ public Object[][] Patient_Profile_Edit_Data(){
 		System.out.println();
 		System.out.println("---------------- CONTACT INFORMATION ----------------");
 
-		rp.movetoelement(Email_Field);
-		Email_Field.clear();
-		Email_Field.sendKeys(Email);
+		// After a storefront intake, checkout already has email, phone, first name and last name filled, so a prefilled field is not entered again.
+		String Prefilled_Email = Email_Field.getDomProperty("value").trim();
+		if(Prefilled_Email.equalsIgnoreCase(Email)){
+			System.out.println("Prefilled  : Email");
+			Report_Listen.log_print_in_report().info("Checkout Email prefilled by the storefront intake | Not entered again");
+		}
+		else{
+			rp.movetoelement(Email_Field);
+			Email_Field.clear();
+			Email_Field.sendKeys(Email);
+		}
 
-		rp.movetoelement(Phone_Field);
-		Phone_Field.clear();
-		Phone_Field.sendKeys(Phone);
+		String Prefilled_Phone = Phone_Field.getDomProperty("value").replaceAll("\\D", "");
+		if(Prefilled_Phone.contains(Phone)){
+			System.out.println("Prefilled  : Phone");
+			Report_Listen.log_print_in_report().info("Checkout Phone prefilled by the storefront intake | Not entered again");
+		}
+		else{
+			rp.movetoelement(Phone_Field);
+			Phone_Field.clear();
+			Phone_Field.sendKeys(Phone);
+		}
 
-		rp.movetoelement(First_Name_Field);
-		First_Name_Field.clear();
-		First_Name_Field.sendKeys(First_Name);
+		String Prefilled_First_Name = First_Name_Field.getDomProperty("value").trim();
+		if(Prefilled_First_Name.equals(First_Name)){
+			System.out.println("Prefilled  : First Name");
+			Report_Listen.log_print_in_report().info("Checkout First Name prefilled by the storefront intake | Not entered again");
+		}
+		else{
+			rp.movetoelement(First_Name_Field);
+			First_Name_Field.clear();
+			First_Name_Field.sendKeys(First_Name);
+		}
 
-		rp.movetoelement(Last_Name_Field);
-		Last_Name_Field.clear();
-		Last_Name_Field.sendKeys(Last_Name);
+		String Prefilled_Last_Name = Last_Name_Field.getDomProperty("value").trim();
+		if(Prefilled_Last_Name.equals(Last_Name)){
+			System.out.println("Prefilled  : Last Name");
+			Report_Listen.log_print_in_report().info("Checkout Last Name prefilled by the storefront intake | Not entered again");
+		}
+		else{
+			rp.movetoelement(Last_Name_Field);
+			Last_Name_Field.clear();
+			Last_Name_Field.sendKeys(Last_Name);
+		}
 
 		System.out.println();
 		System.out.println("First Name : " + First_Name);

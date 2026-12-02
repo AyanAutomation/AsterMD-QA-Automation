@@ -570,6 +570,21 @@ public class Pateint_Portal extends Frontend_Store_Front{
 
                         if(Button_Text.contains("Intake")){
 
+                            if(Proceed_To_Checkout_Directly == false){
+
+                                String Intake_Not_Reflected = "Storefront intake not reflected on the portal card | Patient: " + Patient_Name + " | Product: " + Product_Name + " | Variant: " + Treatment_Variant + " | The intake was filled on the storefront, but the card still shows Intake as pending.";
+
+                                System.out.println();
+                                System.out.println("Expected : Verify Identity (intake already filled on the storefront)");
+                                System.out.println("Actual   : " + Button_Text + " (intake still pending)");
+                                System.out.println("Result   : FAIL");
+
+                                Report_Listen.log_print_in_report().fail(Intake_Not_Reflected);
+
+                                Assert.fail(Intake_Not_Reflected);
+
+                            }
+
                             rp.movetoelement(Start_Intake_Button);
                             Start_Intake_Button.click();
 
@@ -865,8 +880,9 @@ public class Pateint_Portal extends Frontend_Store_Front{
 
 	WebElement Intake_Form = p.Teleform_Main();
 	WebElement Submit_Button = p.Teleform_Submit_Button();
-	rp.movetoelement(Submit_Button); 
-	Submit_Button.click();
+	rp.movetoelement(Submit_Button);
+	// The storefront page scrolls smoothly after Continue, so a mouse click can land before the button stops moving and do nothing.
+	rp.Javascript_Click(Submit_Button);
 
 	if(Proceed_To_Checkout_Directly == true){
 
@@ -1258,8 +1274,6 @@ public class Pateint_Portal extends Frontend_Store_Front{
 	String Patient_Name = Patient_Data.get("First Name") + " " + Patient_Data.get("Last Name");
 	String Button_XPath = ".//div[contains(@class,'desktopIncomplete')]//button";
 	String ID_Verification_Type = Patient_Data.get("ID Verification Type");
-	Boolean Enter_SSN = ID_Verification_Type.equals("Image Only") == false;
-	Boolean Upload_ID_Image = ID_Verification_Type.equals("SSN Only") == false;
 
 
 
@@ -1311,7 +1325,7 @@ public class Pateint_Portal extends Frontend_Store_Front{
 								Report_Listen.log_print_in_report().info("ID Verification form opened | Patient: " + Patient_Name + " | Product: " + Product_Name + " | Variant: " + Treatment_Variant);
                                
 								// SSN
-								if(Enter_SSN == true){
+								if(ID_Verification_Type.equals("Image Only") == false){
 
 									String SSN = Patient_Data.get("SSN");
 									WebElement SSN_Field = p.ID_Verification_SSN();
@@ -1331,7 +1345,7 @@ public class Pateint_Portal extends Frontend_Store_Front{
 
 								}
 
-								if(Enter_SSN == false){
+								if(ID_Verification_Type.equals("Image Only")){
 
 									System.out.println();
 									System.out.println("---------------- SSN ENTRY ----------------");
@@ -1341,7 +1355,7 @@ public class Pateint_Portal extends Frontend_Store_Front{
 								}
 
 								// ID Verification Image
-								if(Upload_ID_Image == true){
+								if(ID_Verification_Type.equals("SSN Only") == false){
 
 									String ID_Verification_Image = Patient_Data.get("ID Verification Image");
 									File ID_Verification_File = new File(ID_Verification_Folder, ID_Verification_Image);
@@ -1366,7 +1380,7 @@ public class Pateint_Portal extends Frontend_Store_Front{
 
 								}
 
-								if(Upload_ID_Image == false){
+								if(ID_Verification_Type.equals("SSN Only")){
 
 									System.out.println();
 									System.out.println("---------------- ID DOCUMENT SELECTION ----------------");
@@ -1378,7 +1392,7 @@ public class Pateint_Portal extends Frontend_Store_Front{
 								// Submit
 								WebElement Submit_Button = p.ID_Verification_Submit_Button();
 								rp.Scroll_to_element(Submit_Button);
-								rp.movetoelement(Submit_Button);
+								rp.movetoelement(Submit_Button); 
 								Submit_Button.click();
 
 								System.out.println();
@@ -1410,9 +1424,9 @@ public class Pateint_Portal extends Frontend_Store_Front{
 
 									Assert_Check.fail("ID Verification submission failed: expected Action Successful | Submitted successfully.");
 
-								}
+								} 
 
-							}
+							} 
 
 						}
 

@@ -3874,9 +3874,7 @@ public void Channel_Add(TreeMap<String, String> Channel_data) throws Exception{
 		Report_Listen.log_print_in_report().info("Current doctor network selection | Channel: " + ChannelName + " | Network: " + Dr_Network_Selected + " | Selected Count: " + Dr_Networks.size());
 	}
 
-	Boolean Beluga_Only = Selected_Dr_Network_Names.size() == 1 && Selected_Dr_Network_Names.get(0).equalsIgnoreCase("My Beluga");
-
-	if(Beluga_Only == true){
+	if(Selected_Dr_Network_Names.size() == 1 && Selected_Dr_Network_Names.contains("My Beluga")){
 
 		System.out.println();
 		System.out.println("---------------- DOCTOR NETWORK RESULT ----------------");
