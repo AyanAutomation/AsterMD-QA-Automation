@@ -30,6 +30,21 @@ public class Login_Locaters extends Repeat {
 	@FindBy(id="code")
 	private WebElement Authentication_Code_Page;
 
+	@FindBy(xpath = "//div[text()='Sign in with Google']/..")
+	public WebElement Sign_in_with_Google_Button;
+
+	@FindBy(xpath = "//input[@type='text' and @name='identifier']")
+	private WebElement Google_Email_input_box;
+
+	@FindBy(xpath = "//*[text()='Next']/..")
+	private WebElement Google_Next_Button;
+
+	@FindBy(xpath = "//input[@type='password']")
+	private WebElement Google_Password_field;
+
+	@FindBy(xpath = "//*[text()='Continue']/..")
+	public WebElement Google_Continue_Button;
+
 	public Login_Locaters(WebDriver d) {
 		super(d);
 		PageFactory.initElements(d, this);
@@ -68,5 +83,30 @@ public class Login_Locaters extends Repeat {
 	public WebElement Authentication_Code_Page() {
 		wait_for_theElement(Authentication_Code_Page);
 		return Authentication_Code_Page;
+	}
+
+	public WebElement Sign_in_with_Google_Button() {
+		wait_for_theElement(Sign_in_with_Google_Button);
+		return Sign_in_with_Google_Button;
+	}
+
+	public WebElement Google_Email_input_box() {
+		wait_for_theElement(Google_Email_input_box);
+		return Google_Email_input_box;
+	}
+
+	public WebElement Google_Next_Button() {
+		wait_for_theElement(Google_Next_Button);
+		return Google_Next_Button;
+	}
+
+	public WebElement Google_Password_field() {
+		wait_for_theElement(Google_Password_field);
+		return Google_Password_field;
+	}
+
+	public WebElement Google_Continue_Button() {
+		wait_for_theElement(Google_Continue_Button);
+		return Google_Continue_Button;
 	}
 }

@@ -343,7 +343,7 @@ public class Treatment_Module extends Product_Module{
 			WebElement Patient_Details_Label = p.Admin_Patient_Details_Label(Patient_Details_Row);
 			String Label_text = Patient_Details_Label.getText().trim();
 
-			if(Label_text.equals("Case ID")){
+			if(Label_text.equals("Master ID / Patient ID")){
 
 				WebElement Value = p.Admin_Patient_Details_Value(Patient_Details_Row);
 				Case_ID = Value.getText().trim();
@@ -381,6 +381,9 @@ public class Treatment_Module extends Product_Module{
 					Case_ID = Full_Case_ID;
 
 				}
+
+				// The field shows "<Master ID> / <Patient ID>", and the webhook needs only the Master ID before " / ".
+				Case_ID = Case_ID.replaceFirst("\\s*/.*$", "").trim();
 
 				break;
 
@@ -556,11 +559,8 @@ public class Treatment_Module extends Product_Module{
 
 		}
 
-		List<WebElement> Sections = p.Treatment_Details_cards();
-		int Section_Count = Sections.size();
-		Assert.assertTrue(Section_Count > 4, "Admin Intake Forms section was not found.");
-
-		WebElement Intake_Section = Sections.get(4);
+		// The Intake Forms card is found by its title, because the number of cards before it differs per order.
+		WebElement Intake_Section = p.Intake_Forms_Card();
 		rp.movetoelement(Intake_Section);
 		List<WebElement> Intake_Form_Rows = Intake_Section.findElements(By.xpath(".//tr[contains(@class,'ant-table-row ant-table-row-level-0')]"));
 		Boolean Intake_Form_Rows_Visible = rp.check_element_visibility(Intake_Form_Rows, 6);
@@ -583,7 +583,7 @@ public class Treatment_Module extends Product_Module{
 			for(WebElement Intake_Popup_Row : Intake_Popup_Rows){
 
 				List<WebElement> Labels = Intake_Popup_Row.findElements(By.xpath(".//span[contains(@class,'flex-grow-')]"));
-				List<WebElement> Values = Intake_Popup_Row.findElements(By.xpath(".//span[@class='font-14 text-dark']"));
+				List<WebElement> Values = p.Intake_Popup_Values(Intake_Popup_Row);
 
 				if(Labels.size() == Values.size()){
 

@@ -190,6 +190,7 @@ public class Repeat {
 		try {
 
 			WebDriverWait w = new WebDriverWait(d, Duration.ofSeconds(Wait_Time));
+			w.ignoring(StaleElementReferenceException.class);
 			w.until(ExpectedConditions.visibilityOfAllElements(elements));
 
 			return true;

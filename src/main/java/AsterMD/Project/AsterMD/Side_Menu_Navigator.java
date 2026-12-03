@@ -3,10 +3,13 @@ package AsterMD.Project.AsterMD;
 import java.util.List;
 
 import org.openqa.selenium.WebElement;
+import org.testng.Assert;
 import com.aventstack.extentreports.ExtentTest;
 
 import Listerners.Report_Listen;
+import Locaters.Login_Locaters;
 import Locaters.Side_menu_locaters;
+import Repeatative_codes.Repeat;
 
 public class Side_Menu_Navigator extends Login{
 	
@@ -14,7 +17,13 @@ public class Side_Menu_Navigator extends Login{
 public void Side_Menu_Navigation(String menu_option) throws Exception {
 
 	Side_menu_locaters p = new Side_menu_locaters(d);
-
+	Data_Reader f = new Data_Reader();
+	Login_Locaters lg = new Login_Locaters(d);
+	Repeat rp = new Repeat(d);
+	
+	String Login_id = f.Data_Fetcher("Login_id");
+	String Pass = f.Data_Fetcher("G_pass");
+	
 	try {
 
 		Report_Listen.log_print_in_report().info("──────────────────── 🧭 SIDE MENU NAVIGATION ────────────────────");
@@ -48,7 +57,29 @@ public void Side_Menu_Navigation(String menu_option) throws Exception {
 			System.out.println("🔹 Side Menu was not detected. Executing Login flow.");
 			System.out.println();
 
-			login();
+			// login();
+			
+			
+			d.navigate().to(Target_url);
+			WebElement Sign_in_Google_Button = lg.Sign_in_with_Google_Button;
+			Boolean Sign_in_Google_Button_Visibility = rp.check_element_visibility(Sign_in_Google_Button, 10);
+
+			if(Sign_in_Google_Button_Visibility == true){
+
+				Google_Login(Target_url, Sign_in_Google_Button, Login_id, Pass, d);
+
+			}
+			else{
+
+				System.out.println();
+				System.out.println("Expected : 'Sign in with Google' button displayed on the admin login page.");
+				System.out.println("Actual   : 'Sign in with Google' button is not visible.");
+				System.out.println("Result   : FAIL");
+
+				Report_Listen.log_print_in_report().fail("Admin login | Page: " + Target_url + " | Reason: 'Sign in with Google' button is not visible.");
+
+				Assert.fail("'Sign in with Google' button is not visible on " + Target_url);
+			}
 
 			Report_Listen.log_print_in_report().pass("✅ Login flow completed successfully.");
 			System.out.println("✅ Login flow completed successfully.");

@@ -53,45 +53,15 @@ public class Doctor_network extends Frontend_Store_Front{
         Report_Listen.log_print_in_report().pass("Simulator sign-in page opened. 'Sign in with Google' button is visible.");
 
         System.out.println();
-        System.out.println("Step 2 : Clicking 'Sign in with Google'.");
-        Report_Listen.log_print_in_report().info("<b>Step 2:</b> Click 'Sign in with Google'.");
-        rp.movetoelement(Sign_in_Google_Button);
-        Sign_in_Google_Button.click();
-        
-        WebElement Email_input=p.Email_input_box();
-
-        System.out.println();
-        System.out.println("Step 3 : Google sign-in page displayed. Entering the configured Google account email.");
-        Report_Listen.log_print_in_report().info("<b>Step 3:</b> Google sign-in page displayed. Enter the configured Google account email.");
-        Email_input.sendKeys(Login_id);
-        WebElement NExt_Button=p.Next_Button();
-        rp.movetoelement(NExt_Button);
-        NExt_Button.click();
-
-        System.out.println();
-        System.out.println("Result : Email entered and 'Next' clicked.");
-        Report_Listen.log_print_in_report().pass("Google account email entered and 'Next' clicked. The credential value is not logged.");
-
-        WebElement Password_input=p.Password_field();
-
-        System.out.println();
-        System.out.println("Step 4 : Password page displayed. Entering the configured Google account password.");
-        Report_Listen.log_print_in_report().info("<b>Step 4:</b> Password page displayed. Enter the configured Google account password.");
-        rp.movetoelement(Password_input);
-        Password_input.sendKeys(Password);
-        WebElement New_NExt_Button=p.Next_Button();
-        rp.movetoelement(New_NExt_Button);
-        New_NExt_Button.click();
-
-        System.out.println();
-        System.out.println("Result : Password entered and 'Next' clicked.");
-        Report_Listen.log_print_in_report().pass("Google account password entered and 'Next' clicked. The credential value is not logged.");
+        System.out.println("Step 2 : Signing in with the configured Google account.");
+        Report_Listen.log_print_in_report().info("<b>Step 2:</b> Sign in with the configured Google account.");
+        Google_Login(url, Sign_in_Google_Button, Login_id, Password, d);
         
         
         
 		System.out.println();
-		System.out.println("Step 5 : Verifying the Doctor Network Simulator dashboard after Google sign-in.");
-		Report_Listen.log_print_in_report().info("<b>Step 5:</b> Verify the Doctor Network Simulator dashboard after Google sign-in.");
+		System.out.println("Step 3 : Verifying the Doctor Network Simulator dashboard after Google sign-in.");
+		Report_Listen.log_print_in_report().info("<b>Step 3:</b> Verify the Doctor Network Simulator dashboard after Google sign-in.");
 		p.Landed_in_Simulator();
 		
 		

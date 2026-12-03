@@ -1663,7 +1663,7 @@ public Object[][] Storefront_Multiple_Product_Data(){
 
             if(Chosen_Product_Count < Products_Per_Patient){
 
-                if(Chosen_Product_Names.contains(Product_Name) == false){
+                if(!Chosen_Product_Names.contains(Product_Name)){
 
                     if(Proceed_To_Checkout_Directly == false){
 

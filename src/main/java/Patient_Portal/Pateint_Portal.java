@@ -1325,7 +1325,7 @@ public class Pateint_Portal extends Frontend_Store_Front{
 								Report_Listen.log_print_in_report().info("ID Verification form opened | Patient: " + Patient_Name + " | Product: " + Product_Name + " | Variant: " + Treatment_Variant);
                                
 								// SSN
-								if(ID_Verification_Type.equals("Image Only") == false){
+								if(!ID_Verification_Type.equals("Image Only")){
 
 									String SSN = Patient_Data.get("SSN");
 									WebElement SSN_Field = p.ID_Verification_SSN();
@@ -1355,7 +1355,7 @@ public class Pateint_Portal extends Frontend_Store_Front{
 								}
 
 								// ID Verification Image
-								if(ID_Verification_Type.equals("SSN Only") == false){
+								if(!ID_Verification_Type.equals("SSN Only")){
 
 									String ID_Verification_Image = Patient_Data.get("ID Verification Image");
 									File ID_Verification_File = new File(ID_Verification_Folder, ID_Verification_Image);

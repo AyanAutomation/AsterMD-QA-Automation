@@ -3812,8 +3812,11 @@ public void Channel_Add(TreeMap<String, String> Channel_data) throws Exception{
 	Report_Listen.log_print_in_report().info("Verifying doctor network configuration | Channel: " + ChannelName + " | Expected: My Beluga only");
 
 	Channel_Module_Accessor();
-	Thread.sleep(880);
-	rp.Scroll_Down();
+	WebElement search_field=p.Search();
+	rp.movetoelement(search_field);
+	search_field.sendKeys(ChannelName);
+	Thread.sleep(1990);
+	
 	List<WebElement> Cards = p.All_Channel_Cards();
 
 	for(WebElement Card : Cards){

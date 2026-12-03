@@ -3,6 +3,7 @@ package AsterMD.Project.AsterMD;
 import java.io.IOException;
 import java.time.Duration;
 import java.util.NoSuchElementException;
+import java.util.Set;
 
 import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebDriver;
@@ -204,5 +205,92 @@ public void login() throws IOException, InterruptedException {
 
 		throw e;
 	}
+}
+
+
+
+
+
+public void Google_Login(String Url, WebElement Sign_In_With_Google_Button, String Google_Email, String Google_Password, WebDriver d) throws IOException, InterruptedException {
+
+	// Generic Google sign-in. The caller passes the sign-in page URL, its own "Sign in with Google" button (the locator-class field) and the Google account.
+
+	Login_Locaters lg = new Login_Locaters(d);
+	Repeat rp = new Repeat(d);
+
+	System.out.println();
+	System.out.println("---------------- GOOGLE SIGN-IN ----------------");
+	Report_Listen.log_print_in_report().info("──────────────────── GOOGLE SIGN-IN ────────────────────");
+
+	d.navigate().to(Url);
+	rp.wait_for_theElement(Sign_In_With_Google_Button);
+
+	Set<String> Windows_Before_Click = d.getWindowHandles();
+	String App_Window = d.getWindowHandle();
+
+	rp.movetoelement(Sign_In_With_Google_Button);
+	Sign_In_With_Google_Button.click();
+
+	// The AsterMD admin opens Google in a popup window; the Doctor Network Simulator opens it in the same tab.
+	Set<String> Windows_After_Click = d.getWindowHandles();
+
+	for(String Window : Windows_After_Click){
+
+		if(!Windows_Before_Click.contains(Window)){
+
+			d.switchTo().window(Window);
+
+		}
+
+	}
+
+	WebElement Email_input = lg.Google_Email_input_box();
+
+	System.out.println();
+	System.out.println("Action : Google sign-in page displayed. Entering the Google account email.");
+	Report_Listen.log_print_in_report().info("Google sign-in page displayed. Enter the Google account email.");
+	rp.movetoelement(Email_input);
+	Email_input.sendKeys(Google_Email);
+	WebElement NExt_Button = lg.Google_Next_Button();
+	rp.movetoelement(NExt_Button);
+	NExt_Button.click();
+
+	System.out.println();
+	System.out.println("Result : Email entered and 'Next' clicked.");
+	Report_Listen.log_print_in_report().pass("Google account email entered and 'Next' clicked. The credential value is not logged.");
+
+	WebElement Password_input = lg.Google_Password_field();
+
+	System.out.println();
+	System.out.println("Action : Password page displayed. Entering the Google account password.");
+	Report_Listen.log_print_in_report().info("Password page displayed. Enter the Google account password.");
+	rp.movetoelement(Password_input);
+	Password_input.sendKeys(Google_Password);
+	WebElement New_NExt_Button = lg.Google_Next_Button();
+	rp.Scroll_to_element(New_NExt_Button);	
+	rp.movetoelement(New_NExt_Button);
+	New_NExt_Button.click();
+
+	System.out.println();
+	System.out.println("Result : Password entered and 'Next' clicked.");
+	Report_Listen.log_print_in_report().pass("Google account password entered and 'Next' clicked. The credential value is not logged.");
+
+	// Only the AsterMD admin shows the "Continue" consent screen after the password; the Doctor Network Simulator does not.
+	Boolean Consent_Page_Visible = rp.check_element_visibility(lg.Google_Continue_Button, 5);
+
+	if(Consent_Page_Visible){
+
+		WebElement Continue_Button = lg.Google_Continue_Button();
+		rp.movetoelement(Continue_Button);
+		Continue_Button.click();
+
+		System.out.println();
+		System.out.println("Result : Consent screen shown. 'Continue' clicked.");
+		Report_Listen.log_print_in_report().pass("Google consent screen shown | 'Continue' clicked.");
+
+	}
+
+	d.switchTo().window(App_Window);
+
 }
 }

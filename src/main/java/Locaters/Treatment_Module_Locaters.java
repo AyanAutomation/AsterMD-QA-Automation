@@ -59,11 +59,11 @@ public class Treatment_Module_Locaters extends Repeat{
     @FindBy(xpath="//div[@role='tooltip' and contains(@class,'ant-tooltip-container') and not(ancestor::div[contains(@class,'ant-tooltip-hidden')])]")
 	private WebElement Admin_Case_ID_Tooltip;
     @FindBy(xpath="//span[text()='Intake Form']/../../../..")
-	private WebElement Intake_popup_form; /*
-    @FindBy(xpath="")
-	private WebElement ; 
-    @FindBy(xpath="")
-	private WebElement ; 
+	private WebElement Intake_popup_form;
+    @FindBy(xpath="//h2[normalize-space(text())='Intake Forms']/ancestor::div[@class='ant-card-body'][1]")
+	private WebElement Intake_Forms_Card;
+    By Intake_Popup_Values_Locator = By.xpath(".//span[contains(@class,'text-break')]");
+	private List<WebElement> Intake_Popup_Values; /*
     @FindBy(xpath="")
 	private WebElement ; 
     @FindBy(xpath="")
@@ -361,12 +361,13 @@ public class Treatment_Module_Locaters extends Repeat{
 	return Intake_popup_form;}
 	public WebElement Admin_Case_ID_Tooltip(){
 	wait_for_theElement(Admin_Case_ID_Tooltip);
-	return Admin_Case_ID_Tooltip;} /*
-	public WebElement (){
-	wait_for_theElement();
-	return ;} public WebElement (){
-	wait_for_theElement();
-	return ;}
+	return Admin_Case_ID_Tooltip;}
+	public WebElement Intake_Forms_Card(){
+	wait_for_theElement(Intake_Forms_Card);
+	return Intake_Forms_Card;}
+	public List<WebElement> Intake_Popup_Values(WebElement Intake_Popup_Row){
+	Intake_Popup_Values = Intake_Popup_Row.findElements(Intake_Popup_Values_Locator);
+	return Intake_Popup_Values;} /*
 	public WebElement (){
 	wait_for_theElement();
 	return ;}
