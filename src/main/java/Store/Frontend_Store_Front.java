@@ -1128,13 +1128,13 @@ public class Frontend_Store_Front extends Patient_Module {
 		{ Patient_21 },  
 		{ Patient_22 },  
 		{ Patient_23 },  
-		{ Patient_24 }, */
+		{ Patient_24 },
 		{ Patient_25 },
 		{ Patient_26 },
-		{ Patient_27 }, /*
+		{ Patient_27 }, */
 		{ Patient_28 },
 		{ Patient_29 },
-		{ Patient_30 },
+		{ Patient_30 }, /*
 		{ Patient_31 },
 		{ Patient_32 },
 		{ Patient_33 },
