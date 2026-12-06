@@ -1424,7 +1424,7 @@ public class Pateint_Portal extends Frontend_Store_Front{
 
 									Assert_Check.fail("ID Verification submission failed: expected Action Successful | Submitted successfully.");
 
-								} 
+								}  
 
 							} 
 

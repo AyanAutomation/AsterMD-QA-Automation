@@ -81,7 +81,7 @@ public class Base {
 		if (d != null) {
    
 	 
-       d.quit(); // Commented out so the browser stays open after the test.
+      d.quit(); // Commented out so the browser stays open after the test.
 			
 		}
 	}

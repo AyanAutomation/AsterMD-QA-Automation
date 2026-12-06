@@ -1131,15 +1131,15 @@ public class Frontend_Store_Front extends Patient_Module {
 		{ Patient_24 },
 		{ Patient_25 },
 		{ Patient_26 },
-		{ Patient_27 }, */
+		{ Patient_27 }, 
 		{ Patient_28 },
 		{ Patient_29 },
-		{ Patient_30 }, /*
-		{ Patient_31 },
-		{ Patient_32 },
+		{ Patient_30 }, 
+		{ Patient_31 },  
+		{ Patient_32 },  */
 		{ Patient_33 },
-		{ Patient_34 },
-		{ Patient_35 },
+		{ Patient_34 }, 
+		{ Patient_35 }, /*
 		{ Patient_36 },
 		{ Patient_37 },
 		{ Patient_38 },
@@ -1474,7 +1474,7 @@ public class Frontend_Store_Front extends Patient_Module {
 	AsterMigraNova_Shared_Data.put("VRIO Product ID", "");
 
 	TreeMap<String,String> Product_21 = new TreeMap<String,String>(AsterMigraNova_Shared_Data);
-	Product_21.put("Proceed to Checkout Directly", "true");
+	Product_21.put("Proceed to Checkout Directly", "false");
 	Product_21.put("Treatment Variant", "AsterMigraNova - 15 Tablets");
 	Product_21.put("Expected Price", "18.00");
 	Product_21.put("Notes", "A missed meal sometimes precedes a headache. I would like to discuss the recurring visual changes with the clinician.");
