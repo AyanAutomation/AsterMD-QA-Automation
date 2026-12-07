@@ -332,9 +332,14 @@ public class Treatment_Module extends Product_Module{
 
 		String Treatment_Details_URL = d.getCurrentUrl();
 		List<WebElement> Treatment_Details_Cards = p.Treatment_Details_cards();
+		Boolean Treatment_Details_Cards_Visibility = rp.check_element_visibility(Treatment_Details_Cards, 10);
+		Assert.assertTrue(Treatment_Details_Cards_Visibility == true, "Treatment details cards did not load.");
 		WebElement Patient_Details_Card = Treatment_Details_Cards.get(0);
+		Boolean Patient_Details_Card_Visibility = rp.check_element_visibility(Patient_Details_Card, 10);
+		Assert.assertTrue(Patient_Details_Card_Visibility == true, "Patient Details card is not visible.");
 		List<WebElement> Patient_Details_Rows = p.Admin_Patient_Details_Rows(Patient_Details_Card);
-	    rp.wait_for_theElement(Patient_Details_Rows);
+		Boolean Patient_Details_Card_Rows_Visibility = rp.check_element_visibility(Patient_Details_Rows, 10);
+		Assert.assertTrue(Patient_Details_Card_Rows_Visibility == true, "Patient Details card rows did not load.");
 
 		String Case_ID = "";
 
@@ -343,7 +348,7 @@ public class Treatment_Module extends Product_Module{
 			WebElement Patient_Details_Label = p.Admin_Patient_Details_Label(Patient_Details_Row);
 			String Label_text = Patient_Details_Label.getText().trim();
 
-			if(Label_text.equals("Master ID / Patient ID")){
+			if(Label_text.equals("Master ID")){
 
 				WebElement Value = p.Admin_Patient_Details_Value(Patient_Details_Row);
 				Case_ID = Value.getText().trim();
@@ -381,9 +386,6 @@ public class Treatment_Module extends Product_Module{
 					Case_ID = Full_Case_ID;
 
 				}
-
-				// The field shows "<Master ID> / <Patient ID>", and the webhook needs only the Master ID before " / ".
-				Case_ID = Case_ID.replaceFirst("\\s*/.*$", "").trim();
 
 				break;
 

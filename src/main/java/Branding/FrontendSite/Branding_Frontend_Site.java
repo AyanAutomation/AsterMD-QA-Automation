@@ -7,22 +7,24 @@ import java.util.TreeMap;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
-import AsterMD.Project.AsterMD.Base;
+import AsterMD.Project.AsterMD.Base_Single_Session;
 import AsterMD.Project.AsterMD.Data_Reader;
 import Locaters.Branding_Frontend_Site_Locaters;
 import Repeatative_codes.Repeat;
+import org.testng.annotations.DataProvider;
 import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
 import Listerners.Report_Listen;
 
 @Listeners(Listerners.Report_Listen.class)
-public class Branding_Frontend_Site extends Base{
+public class Branding_Frontend_Site extends Base_Single_Session{
 
-	// Footer "Book a Demo" lead datasets (Path A: one @Test loops these rows in a single browser session).
+	// Footer "Book a Demo" lead datasets: @DataProvider for Footer_Form_Fillup (one test run per row; Base_Single_Session keeps all rows in one browser).
 	// Happy rows = one realistic lead per email domain; emails must be REAL deliverable inboxes you own
 	// (the form's /api/verify-email checks mailbox existence; proton.me and aol were rejected in testing).
 	// Negative rows put the payload in Name, Company, Email and Message at once to check sanitisation.
+	@DataProvider
 	public Object[][] Branding_Footer_Form_Data(){
 
 	TreeMap<String,String> Lead_Business_Domain = new TreeMap<String,String>();
@@ -193,7 +195,11 @@ public class Branding_Frontend_Site extends Base{
 	
       }	
 	
-	 public void Footer_Form_Fillup(TreeMap<String,String> Data, SoftAssert softAssert) throws IOException{
+    
+    
+    
+	 @Test(dataProvider="Branding_Footer_Form_Data")
+	 public void Footer_Form_Fillup(TreeMap<String,String> Data) throws IOException{
 
 		 String Name = Data.get("Name");
 		 String Company = Data.get("Company");
@@ -202,6 +208,12 @@ public class Branding_Frontend_Site extends Base{
 		 String Message = Data.get("Message");
 		 String Category = Data.get("Category");
 		 String Expected = Data.get("Expected");
+		 
+		 SoftAssert softAssert = new SoftAssert();
+		 
+		 System.out.println();
+		 System.out.println("################ DATASET : " + Category + " | " + Name + " ################");
+		 Report_Listen.log_print_in_report().info("Dataset | Category: " + Category + " | Name: " + Name + " | Email: " + Email);
 		 
 		 Branding_Frontend_Site_Locaters p = new Branding_Frontend_Site_Locaters(d);
 		 
@@ -323,39 +335,8 @@ public class Branding_Frontend_Site extends Base{
 		 
 		 
 		 
+		 softAssert.assertAll();
 	 }
 	
-
-
-	@Test
-	public void Branding_Footer_Form_Submission() throws IOException{
-
-		SoftAssert softAssert = new SoftAssert();
-
-		Object[][] Datasets = Branding_Footer_Form_Data();
-
-		int Dataset_Count = Datasets.length;
-
-		System.out.println();
-		System.out.println("================ BRANDING FOOTER FORM | " + Dataset_Count + " DATASETS ================");
-		Report_Listen.log_print_in_report().info("Branding footer form run started | Datasets: " + Dataset_Count);
-
-		for(Object[] Row : Datasets){
-
-			Object Row_Object = Row[0];
-			TreeMap<String,String> Data = (TreeMap<String,String>) Row_Object;
-
-			String Category = Data.get("Category");
-			String Name = Data.get("Name");
-
-			System.out.println();
-			System.out.println("################ DATASET : " + Category + " | " + Name + " ################");
-			Report_Listen.log_print_in_report().info("Dataset | Category: " + Category + " | Name: " + Name);
-
-			Footer_Form_Fillup(Data, softAssert);
-		}
-
-		softAssert.assertAll();
-	}
 
 }

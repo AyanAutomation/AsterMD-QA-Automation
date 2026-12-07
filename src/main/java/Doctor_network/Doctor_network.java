@@ -163,7 +163,7 @@ public class Doctor_network extends Frontend_Store_Front{
 
 				}
 
-				WebElement Visit_Patient_Cell = Row.findElement(Dr_Network_locaters.Visit_Patient);
+				WebElement Visit_Patient_Cell = p.Visit_Patient_Cell(Row);
 				String Actual_Patient_Name = Visit_Patient_Cell.getText().trim().split("\\R", 2)[0].trim();
 
 				if(Actual_Patient_Name.equalsIgnoreCase(Patient_Name) && CaseID.equals(Actual_ID)){
@@ -226,7 +226,7 @@ public class Doctor_network extends Frontend_Store_Front{
 
 			for(WebElement Row : Rows){
 
-				WebElement Visit_Patient_Cell = Row.findElement(Dr_Network_locaters.Visit_Patient);
+				WebElement Visit_Patient_Cell = p.Visit_Patient_Cell(Row);
 				String[] Visit_Patient_Lines = Visit_Patient_Cell.getText().trim().split("\\R");
 				String Actual_Patient_Name = Visit_Patient_Lines[0].trim();
 				String Actual_Phone_Number = Visit_Patient_Lines[Visit_Patient_Lines.length - 1].trim().replaceAll("\\D", "");

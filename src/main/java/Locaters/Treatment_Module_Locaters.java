@@ -11,12 +11,7 @@ import Repeatative_codes.Repeat;
 public class Treatment_Module_Locaters extends Repeat{
 	
 	
-	public static final By Patient_Details_Label = By.xpath(".//span[contains(@class,'text-muted font-')]");
-	public static final By Patient_Details_Value = By.xpath(".//span[contains(@class,'text-dark')]");
-	private static final By Treatment_Row_Text_Cells_Locator = By.xpath(".//td//span[contains(@class,'text-dark')]");
-	private static final By Row_View_Button_Locator = By.xpath(".//span[@class='ant-btn-icon']/..");
-	private static final By Admin_Patient_Details_Rows_Locator = By.xpath(".//div[contains(@class,'ant-row css')]//div[contains(@class,'mb-20 ant-flex css') and contains(@style,'gap: ')]");
-	private static final By Admin_Patient_Details_Label_Locator = By.xpath(".//span[contains(@class,'text-muted font-') and contains(@class,'__detailLabel')]");
+
 	
 	
 	
@@ -61,9 +56,9 @@ public class Treatment_Module_Locaters extends Repeat{
     @FindBy(xpath="//span[text()='Intake Form']/../../../..")
 	private WebElement Intake_popup_form;
     @FindBy(xpath="//h2[normalize-space(text())='Intake Forms']/ancestor::div[@class='ant-card-body'][1]")
-	private WebElement Intake_Forms_Card;
-    By Intake_Popup_Values_Locator = By.xpath(".//span[contains(@class,'text-break')]");
-	private List<WebElement> Intake_Popup_Values; /*
+	private WebElement Intake_Forms_Card; /*
+    @FindBy(xpath="")
+	private WebElement ; 
     @FindBy(xpath="")
 	private WebElement ; 
     @FindBy(xpath="")
@@ -245,9 +240,11 @@ public class Treatment_Module_Locaters extends Repeat{
     check_element_visibility(Rows,8);
 	return Rows;}
 	public List<WebElement> Treatment_Row_Text_Cells(WebElement Row){
-	return Row.findElements(Treatment_Row_Text_Cells_Locator);}
+	List<WebElement> Treatment_Row_Text_Cells = Row.findElements(By.xpath(".//td//span[contains(@class,'text-dark')]"));
+	return Treatment_Row_Text_Cells;}
 	public WebElement Row_View_Button(WebElement Row){
-	return Row.findElement(Row_View_Button_Locator);}
+	WebElement Row_View_Button = Row.findElement(By.xpath(".//span[@class='ant-btn-icon']/.."));
+	return Row_View_Button;}
     
 	public WebElement Admin_Patient_Details_Title(){
 	Boolean Visible = check_element_visibility(Admin_Patient_Details_Title, 9);
@@ -261,11 +258,14 @@ public class Treatment_Module_Locaters extends Repeat{
 	public List<WebElement> Admin_Patient_Details_Rows(){
 	return Admin_Patient_Details_Rows;}
 	public List<WebElement> Admin_Patient_Details_Rows(WebElement Patient_Details_Card){
-	return Patient_Details_Card.findElements(Admin_Patient_Details_Rows_Locator);}
+	List<WebElement> Admin_Patient_Details_Rows = Patient_Details_Card.findElements(By.xpath(".//div[contains(@class,'ant-row css')]//div[contains(@class,'mb-20 ant-flex css') and contains(@style,'gap: ')]"));
+	return Admin_Patient_Details_Rows;}
 	public WebElement Admin_Patient_Details_Label(WebElement Patient_Details_Row){
-	return Patient_Details_Row.findElement(Admin_Patient_Details_Label_Locator);}
+	WebElement Admin_Patient_Details_Label = Patient_Details_Row.findElement(By.xpath(".//span[contains(@class,'text-muted font-') and contains(@class,'__detailLabel')]"));
+	return Admin_Patient_Details_Label;}
 	public WebElement Admin_Patient_Details_Value(WebElement Patient_Details_Row){
-	return Patient_Details_Row.findElement(Patient_Details_Value);}
+	WebElement Admin_Patient_Details_Value = Patient_Details_Row.findElement(By.xpath(".//span[contains(@class,'text-dark')]"));
+	return Admin_Patient_Details_Value;}
 	public WebElement Admin_Patient_First_Name(){
 	Boolean Visible = check_element_visibility(Admin_Patient_First_Name, 5);
 	if(Visible){
@@ -366,7 +366,7 @@ public class Treatment_Module_Locaters extends Repeat{
 	wait_for_theElement(Intake_Forms_Card);
 	return Intake_Forms_Card;}
 	public List<WebElement> Intake_Popup_Values(WebElement Intake_Popup_Row){
-	Intake_Popup_Values = Intake_Popup_Row.findElements(Intake_Popup_Values_Locator);
+	List<WebElement> Intake_Popup_Values = Intake_Popup_Row.findElements(By.xpath(".//span[contains(@class,'text-break')]"));
 	return Intake_Popup_Values;} /*
 	public WebElement (){
 	wait_for_theElement();

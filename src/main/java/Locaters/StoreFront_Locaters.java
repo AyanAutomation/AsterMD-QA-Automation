@@ -134,10 +134,6 @@ public class StoreFront_Locaters extends Repeat {
 	public WebElement Landed_in_second_page;
     @FindBy(xpath="//*[@id='treatments-grid']//article")
 	private List<WebElement> Treatment_Grid_Cards;
-    By Treatment_Card_Name_Locator = By.xpath(".//h2");
-	private WebElement Treatment_Card_Name;
-    By Treatment_Card_Learn_More_Locator = By.xpath(".//a[contains(@class,'inline-flex items-center justify-center gap-2 rounded-sm border border-border')]");
-	private WebElement Treatment_Card_Learn_More;
     @FindBy(xpath="//p[@data-line]/preceding-sibling::div[contains(@class,'flex-1')]/p[1]")
 	private List<WebElement> Checkout_Line_Item_Names;
     @FindBy(xpath="//button[@value='assessment']")
@@ -326,11 +322,11 @@ public class StoreFront_Locaters extends Repeat {
 	wait_for_theElement(Treatment_Grid_Cards);
 	return Treatment_Grid_Cards;}
 	public WebElement Treatment_Card_Name(WebElement Card){
-	Treatment_Card_Name = Card.findElement(Treatment_Card_Name_Locator);
+	WebElement Treatment_Card_Name = Card.findElement(By.xpath(".//h2"));
 	wait_for_theElement(Treatment_Card_Name);
 	return Treatment_Card_Name;}
 	public WebElement Treatment_Card_Learn_More(WebElement Card){
-	Treatment_Card_Learn_More = Card.findElement(Treatment_Card_Learn_More_Locator);
+	WebElement Treatment_Card_Learn_More = Card.findElement(By.xpath(".//a[contains(@class,'inline-flex items-center justify-center gap-2 rounded-sm border border-border')]"));
 	wait_for_theElement(Treatment_Card_Learn_More);
 	return Treatment_Card_Learn_More;}
 	public List<WebElement> Checkout_Line_Item_Names(){

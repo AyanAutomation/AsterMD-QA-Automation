@@ -11,8 +11,6 @@ import Repeatative_codes.Repeat;
 
 public class Dr_Network_locaters extends Repeat {
 
-	public static final By Visit_Patient = By.xpath(".//td[3]");
-
 	
 	
 	@FindBy(xpath="//h1[text()='Dashboard']")
@@ -210,6 +208,11 @@ public class Dr_Network_locaters extends Repeat {
 		WebElement Visit_ID_Cell = Row.findElement(By.xpath(".//td[2]//a"));
 		wait_for_theElement(Visit_ID_Cell);
 		return Visit_ID_Cell;}
+		public WebElement Visit_Patient_Cell(WebElement Row){
+		
+		WebElement Visit_Patient_Cell = Row.findElement(By.xpath(".//td[3]"));
+		wait_for_theElement(Visit_Patient_Cell);
+		return Visit_Patient_Cell;}
 		public WebElement Visit_Master_ID(){
 		wait_for_theElement(Visit_Master_ID);
 		return Visit_Master_ID;}
