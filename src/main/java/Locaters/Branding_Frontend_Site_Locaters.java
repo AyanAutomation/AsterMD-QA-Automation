@@ -22,17 +22,17 @@ public class Branding_Frontend_Site_Locaters extends Repeat{
     @FindBy(xpath="//div[contains(@class,'contactform-success')]")
 	public WebElement Success_Toast; 
     @FindBy(xpath="//p[contains(@id,'-error')]")
-	public List<WebElement> Field_Errors; /* 
-    @FindBy(xpath="")
-	private WebElement ; 
-    @FindBy(xpath="")
-	private WebElement ; 
-    @FindBy(xpath="")
-	private WebElement ; 
-    @FindBy(xpath="")
-	private WebElement ; 
-    @FindBy(xpath="")
-	private WebElement ; 
+	public List<WebElement> Field_Errors;  
+    @FindBy(xpath="//div[contains(@class,'cookie-consent-card')]//a[normalize-space()='Reject Optional']")
+	public WebElement Demo_Cookie_Reject_Optional;; 
+    @FindBy(id="email-error")
+	public WebElement Demo_Email_Error_Message;
+    @FindBy(xpath="(//form[contains(@class,'register-form')]//p[contains(@id,'-error') or contains(@class,'text-orange')])[1]")
+ 	private WebElement Demo_Any_Validation_Error; 
+    @FindBy(xpath="//div[contains(@class,'relative inline-flex items-center')]")
+	public WebElement Mail_flag; 
+    @FindBy(xpath="//form[contains(@class,'register-form')]//*[@aria-label='Checking email']")
+	private WebElement Email_Checking_Spinner; /*
     @FindBy(xpath="")
 	private WebElement ; 
     @FindBy(xpath="")
@@ -86,22 +86,20 @@ public class Branding_Frontend_Site_Locaters extends Repeat{
 	return TextArea;}
 	public WebElement Submit_Button(){
 	wait_for_theElement(Submit_Button);
-	return Submit_Button;} /*
-	public WebElement (){
-	wait_for_theElement();
-	return ;}
-	public WebElement (){
-	wait_for_theElement();
-	return ;}
-	public WebElement (){
-	wait_for_theElement();
-	return ;}
-	public WebElement (){
-	wait_for_theElement();
-	return ;}
-	public WebElement (){
-	wait_for_theElement();
-	return ;}
+	return Submit_Button;} 
+	public WebElement Demo_Cookie_Reject_Optional(){
+	wait_for_theElement(Demo_Cookie_Reject_Optional);
+	return Demo_Cookie_Reject_Optional;}
+	public WebElement Demo_Email_Error_Message(){
+	wait_for_theElement(Demo_Email_Error_Message);
+	return Demo_Email_Error_Message;}
+	public WebElement Demo_Any_Validation_Error(){
+	wait_for_theElement(Demo_Any_Validation_Error);
+	return Demo_Any_Validation_Error;} 
+	public WebElement Mail_flag(){
+	return Mail_flag;}
+	public WebElement Email_Checking_Spinner(){
+	return Email_Checking_Spinner;} /*
 	public WebElement (){
 	wait_for_theElement();
 	return ;}

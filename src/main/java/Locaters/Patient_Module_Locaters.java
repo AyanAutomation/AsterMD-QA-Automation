@@ -65,9 +65,9 @@ public class Patient_Module_Locaters extends Repeat{
     @FindBy(xpath="//li[@class='ant-dropdown-menu-item ant-dropdown-menu-item-only-child']")
 	private WebElement Copy_Address_dropdown_Element;  
     @FindBy(xpath="//*[text()='Copied Portal Access URL']")
-	public WebElement Text_Copy_Complete; /*
-    @FindBy(xpath="")
-	private WebElement ; 
+	public WebElement Text_Copy_Complete; 
+    @FindBy(xpath="//div[contains(@class,'ant-progress-status-active')]")
+	private WebElement patient_login_progress; /*
     @FindBy(xpath="")
 	private WebElement ; 
     @FindBy(xpath="")
@@ -369,10 +369,10 @@ public class Patient_Module_Locaters extends Repeat{
 	return Dropdown_Patient_url_access_button;} 
 	public WebElement Copy_Address_dropdown_Element(){
 	wait_for_theElement(Copy_Address_dropdown_Element);
-	return Copy_Address_dropdown_Element;} /*
-	public WebElement (){
-	wait_for_theElement();
-	return ;}
+	return Copy_Address_dropdown_Element;} 
+	public WebElement patient_login_progress(){
+	wait_for_theElement(patient_login_progress);
+	return patient_login_progress;} /*
 	public WebElement (){
 	wait_for_theElement();
 	return ;}

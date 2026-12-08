@@ -52,7 +52,7 @@ public class Pateint_Portal extends Frontend_Store_Front{
 	System.out.println("Patient Email : " + Patient_Email);
 	Report_Listen.log_print_in_report().info("Starting Patient Portal access | Patient: " + Patient_Email + " | First path: Admin Portal Access URL");
 
-  try{
+ // try{
 
 		System.out.println();
 		System.out.println("Login Path : Admin Portal Access URL");
@@ -78,9 +78,9 @@ public class Pateint_Portal extends Frontend_Store_Front{
 			return null;
 		}
 		
-      }
+   //   }
 	
-	  catch(Exception Admin_Login_Error){
+	/*  catch(Exception Admin_Login_Error){
 
 		System.out.println();
 		System.out.println("Admin Portal Access | Result: FALLBACK | Reason: " + Admin_Login_Error.getClass().getSimpleName());
@@ -171,7 +171,7 @@ public class Pateint_Portal extends Frontend_Store_Front{
 
 		return "yopmail_login";
 
-	} 
+	} */
         
 		
 }
@@ -187,16 +187,27 @@ public class Pateint_Portal extends Frontend_Store_Front{
 	 String Patient_mailid =  Patient_data;
 	 
 	 Side_Menu_Navigation("Patients");
-	 Thread.sleep(800);
-
+	 
+	 List<WebElement> rows_before_search=p.Table_Rows();
+	 
 	 WebElement Search_box = p.Search();
 	 Search_box.clear();
 	 Search_box.sendKeys(Patient_mailid);
 	 
 	 Thread.sleep(2000);
 	 
-	 List<WebElement> Rows = p.Table_Rows();
+	 List<WebElement> Rows;
 	 
+	try { 
+		
+	 Rows = p.Table_Rows();
+	 
+	 }
+	catch(Exception row_fetch)
+	{ 
+		Rows = p.Table_Rows();
+	
+	}	 
 	 MainLoop:
 	 for(WebElement Row:Rows){
 		 
@@ -245,7 +256,12 @@ public class Pateint_Portal extends Frontend_Store_Front{
 	 System.out.println("Admin Portal Access URL | Patient: " + Patient_mailid + " | Copied URL: " + Portal_URL_For_Log);
 	 Report_Listen.log_print_in_report().info("Admin Portal Access URL | Patient: " + Patient_mailid + " | Copied URL: " + Portal_URL_For_Log);
 	 d.switchTo().newWindow(WindowType.TAB);
-	 d.navigate().to(Portal_URL); }
+	 d.navigate().to(Portal_URL);
+	 WebElement Progress_Element = p.patient_login_progress();
+	 rp.wait_for_invisibilty_of_theElement(Progress_Element);
+	 
+	 
+	 }
  }
 
 

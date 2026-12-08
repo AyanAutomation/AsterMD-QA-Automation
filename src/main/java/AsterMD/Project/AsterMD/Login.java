@@ -283,14 +283,18 @@ public void Google_Login(String Url, WebElement Sign_In_With_Google_Button, Stri
 		WebElement Continue_Button = lg.Google_Continue_Button();
 		rp.movetoelement(Continue_Button);
 		Continue_Button.click();
-
+		rp.wait_for_invisibilty_of_theElement(Continue_Button);
 		System.out.println();
 		System.out.println("Result : Consent screen shown. 'Continue' clicked.");
 		Report_Listen.log_print_in_report().pass("Google consent screen shown | 'Continue' clicked.");
+		d.switchTo().window(App_Window);
+
+		WebElement Signing_In_Badge = lg.Signing_In_Badge();
+		rp.wait_for_invisibilty_of_theElement(Signing_In_Badge);
 
 	}
 
-	d.switchTo().window(App_Window);
+	
 
 }
 }

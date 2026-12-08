@@ -543,7 +543,7 @@ public class Treatment_Module extends Product_Module{
 	
 	
 	
-	private void Admin_Intake_Data_Verification(TreeMap<String,String> Product_Data, List<String> Mismatches){
+	private void Admin_Intake_Data_Verification(TreeMap<String,String> Product_Data, List<String> Mismatches) throws InterruptedException{
 
 		Treatment_Module_Locaters p = new Treatment_Module_Locaters(d);
 		Repeat rp = new Repeat(d);
@@ -564,9 +564,13 @@ public class Treatment_Module extends Product_Module{
 		// The Intake Forms card is found by its title, because the number of cards before it differs per order.
 		WebElement Intake_Section = p.Intake_Forms_Card();
 		rp.movetoelement(Intake_Section);
-		List<WebElement> Intake_Form_Rows = Intake_Section.findElements(By.xpath(".//tr[contains(@class,'ant-table-row ant-table-row-level-0')]"));
-		Boolean Intake_Form_Rows_Visible = rp.check_element_visibility(Intake_Form_Rows, 6);
-		Assert.assertTrue(Intake_Form_Rows_Visible == true, "Admin Intake form rows did not become visible.");
+		List<WebElement> Intake_Form_Rows = p.Intake_Form_Rows();
+		Boolean Intake_Form_Rows_Visibility = rp.check_element_visibility(Intake_Form_Rows, 10);
+		Assert.assertTrue(Intake_Form_Rows_Visibility == true, "Admin Intake form rows did not become visible.");
+		
+		//rp.Scroll_Down();
+		Thread.sleep(750);
+		rp.wait_for_theElement(Intake_Form_Rows);
 
 		for(WebElement Intake_Form_Row : Intake_Form_Rows){
 
@@ -580,8 +584,11 @@ public class Treatment_Module extends Product_Module{
 			Report_Listen.log_print_in_report().info("Intake Form | " + Form_Row_Text);
 
 			WebElement Intake_Popup = p.Intake_popup_form();
-			List<WebElement> Intake_Popup_Rows = Intake_Popup.findElements(By.xpath(".//div[contains(@class,'ant-flex-align-flex-start')]"));
-
+			List<WebElement> Intake_Popup_Rows = p.Intake_Popup_Rows();
+			Boolean Intake_Popup_Rows_Visibility = rp.check_element_visibility(Intake_Popup_Rows, 10);
+			Assert.assertTrue(Intake_Popup_Rows_Visibility == true, "Intake Form popup rows did not load | Intake Form: " + Form_Row_Text);
+            rp.wait_for_theElement(Intake_Form_Rows);
+            Thread.sleep(750);
 			for(WebElement Intake_Popup_Row : Intake_Popup_Rows){
 
 				List<WebElement> Labels = Intake_Popup_Row.findElements(By.xpath(".//span[contains(@class,'flex-grow-')]"));

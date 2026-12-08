@@ -45,6 +45,9 @@ public class Login_Locaters extends Repeat {
 	@FindBy(xpath = "//*[text()='Continue']/..")
 	public WebElement Google_Continue_Button;
 
+	@FindBy(xpath = "//div[contains(@class,'signing-in-badge')]")
+	private WebElement Signing_In_Badge;
+
 	public Login_Locaters(WebDriver d) {
 		super(d);
 		PageFactory.initElements(d, this);
@@ -108,5 +111,9 @@ public class Login_Locaters extends Repeat {
 	public WebElement Google_Continue_Button() {
 		wait_for_theElement(Google_Continue_Button);
 		return Google_Continue_Button;
+	}
+
+	public WebElement Signing_In_Badge() {
+		return Signing_In_Badge;
 	}
 }

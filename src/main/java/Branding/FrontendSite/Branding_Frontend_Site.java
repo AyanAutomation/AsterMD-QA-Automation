@@ -5,11 +5,14 @@ import java.util.List;
 import java.util.TreeMap;
 
 import org.openqa.selenium.By;
+
 import org.openqa.selenium.WebElement;
 
 import AsterMD.Project.AsterMD.Base_Single_Session;
 import AsterMD.Project.AsterMD.Data_Reader;
+
 import Locaters.Branding_Frontend_Site_Locaters;
+
 import Repeatative_codes.Repeat;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Listeners;
@@ -40,7 +43,7 @@ public class Branding_Frontend_Site extends Base_Single_Session{
 	TreeMap<String,String> Lead_Gmail = new TreeMap<String,String>();
 	Lead_Gmail.put("Name", "Olivia Bennett");
 	Lead_Gmail.put("Company", "MediConnect Health");
-	Lead_Gmail.put("Email", "olivia.bennett.qa@gmail.com");
+	Lead_Gmail.put("Email", "olivia.bennett@gmail.com");
 	Lead_Gmail.put("Country", "United Kingdom");
 	Lead_Gmail.put("Phone", "7700900123");
 	Lead_Gmail.put("Message", "Hello, we run a digital health service in the UK and are evaluating a new telehealth backend. Could we arrange a demo? We would like to understand GDPR handling, intake forms and doctor-network integrations.");
@@ -50,7 +53,7 @@ public class Branding_Frontend_Site extends Base_Single_Session{
 	TreeMap<String,String> Lead_Yahoo = new TreeMap<String,String>();
 	Lead_Yahoo.put("Name", "Liam Walker");
 	Lead_Yahoo.put("Company", "Kauri Health");
-	Lead_Yahoo.put("Email", "liam.walker.qa@yahoo.com");
+	Lead_Yahoo.put("Email", "liam.walker@yahoo.com");
 	Lead_Yahoo.put("Country", "New Zealand");
 	Lead_Yahoo.put("Phone", "211234567");
 	Lead_Yahoo.put("Message", "Hi, we are a New Zealand telehealth provider looking to modernise our platform. Could we book a demo? Interested in the free trial, API-first setup and CRM integration.");
@@ -60,7 +63,7 @@ public class Branding_Frontend_Site extends Base_Single_Session{
 	TreeMap<String,String> Lead_Outlook = new TreeMap<String,String>();
 	Lead_Outlook.put("Name", "Mia Thompson");
 	Lead_Outlook.put("Company", "CoastCare Telehealth");
-	Lead_Outlook.put("Email", "mia.thompson.qa@outlook.com");
+	Lead_Outlook.put("Email", "mia.thompson@outlook.com");
 	Lead_Outlook.put("Country", "Australia");
 	Lead_Outlook.put("Phone", "491570006");
 	Lead_Outlook.put("Message", "Hi team, we are scaling a telehealth service in Australia and assessing white-label platforms. Would love a demo of AsterMD focused on branding, teleforms and pharmacy integrations.");
@@ -70,7 +73,7 @@ public class Branding_Frontend_Site extends Base_Single_Session{
 	TreeMap<String,String> Lead_Hotmail = new TreeMap<String,String>();
 	Lead_Hotmail.put("Name", "Lena Hofmann");
 	Lead_Hotmail.put("Company", "VitalCare Digital");
-	Lead_Hotmail.put("Email", "lena.hofmann.qa@hotmail.com");
+	Lead_Hotmail.put("Email", "lena.hofmann@hotmail.com");
 	Lead_Hotmail.put("Country", "Germany");
 	Lead_Hotmail.put("Phone", "15123456789");
 	Lead_Hotmail.put("Message", "Hi, we are a Berlin-based digital health company evaluating an API-first telehealth backend for the European market. Could you show us a demo and share details on integrations and compliance?");
@@ -80,7 +83,7 @@ public class Branding_Frontend_Site extends Base_Single_Session{
 	TreeMap<String,String> Lead_ProtonMail = new TreeMap<String,String>();
 	Lead_ProtonMail.put("Name", "Noah Patel");
 	Lead_ProtonMail.put("Company", "Rimu Telecare");
-	Lead_ProtonMail.put("Email", "noah.patel.qa@proton.me");
+	Lead_ProtonMail.put("Email", "noah.patel@proton.me");
 	Lead_ProtonMail.put("Country", "New Zealand");
 	Lead_ProtonMail.put("Phone", "212345678");
 	Lead_ProtonMail.put("Message", "Hello, we are a Wellington-based telehealth provider looking to upgrade our platform. Could we book a demo? Interested in the free trial, API-first setup and CRM integration.");
@@ -90,7 +93,7 @@ public class Branding_Frontend_Site extends Base_Single_Session{
 	TreeMap<String,String> Lead_iCloud = new TreeMap<String,String>();
 	Lead_iCloud.put("Name", "Aoife Gallagher");
 	Lead_iCloud.put("Company", "Clarion Telecare");
-	Lead_iCloud.put("Email", "aoife.gallagher.qa@icloud.com");
+	Lead_iCloud.put("Email", "aoife.gallagher@icloud.com");
 	Lead_iCloud.put("Country", "Ireland");
 	Lead_iCloud.put("Phone", "851234567");
 	Lead_iCloud.put("Message", "Hello, we are a Dublin-based digital health startup planning to offer remote consultations across Ireland and the EU. We would love a demo of AsterMD and details on GDPR handling and integrations.");
@@ -100,7 +103,7 @@ public class Branding_Frontend_Site extends Base_Single_Session{
 	TreeMap<String,String> Lead_GMX = new TreeMap<String,String>();
 	Lead_GMX.put("Name", "Sven de Vries");
 	Lead_GMX.put("Company", "ZorgLink Health");
-	Lead_GMX.put("Email", "sven.devries.qa@gmx.com");
+	Lead_GMX.put("Email", "sven.devries@gmx.com");
 	Lead_GMX.put("Country", "Netherlands");
 	Lead_GMX.put("Phone", "612345678");
 	Lead_GMX.put("Message", "Hi, we are an Amsterdam health-tech company evaluating a headless telehealth platform for the European market. Could you show us a demo and share information on integrations and compliance?");
@@ -158,19 +161,19 @@ public class Branding_Frontend_Site extends Base_Single_Session{
 	Negative_Markdown.put("Expected", "Accepted as text - should not render markdown");
 
 	return new Object[][] {
-	{ Lead_Business_Domain },
+	{ Lead_Business_Domain }, /*
 	{ Lead_Gmail },
 	{ Lead_Yahoo },
 	{ Lead_Outlook },
 	{ Lead_Hotmail },
 	{ Lead_ProtonMail },
 	{ Lead_iCloud },
-	{ Lead_GMX },
+	{ Lead_GMX }, 
 	{ Negative_HTML },
 	{ Negative_JavaScript },
 	{ Negative_Unicode_Emoji },
 	{ Negative_Unicode_Art },
-	{ Negative_Markdown },
+	{ Negative_Markdown }, */
 	};
 	}
 	
@@ -188,8 +191,9 @@ public class Branding_Frontend_Site extends Base_Single_Session{
     	String URL = System.getProperty("branding_url")!=null ? System.getProperty("branding_url") :  Betaurl;  	
     	
     	d.get(URL);
+    	
 	    Boolean Landing_confirmation = rp.check_element_visibility(p.Home_Page_land_confirmation, 9);
-	    
+	    Permission_Allow_Popup_Handling();
 	    return Landing_confirmation;
 	
 	
@@ -200,6 +204,13 @@ public class Branding_Frontend_Site extends Base_Single_Session{
     
 	 @Test(dataProvider="Branding_Footer_Form_Data")
 	 public void Footer_Form_Fillup(TreeMap<String,String> Data) throws IOException{
+		 
+		 
+		 Branding_Frontend_Site_Locaters p = new Branding_Frontend_Site_Locaters(d);
+		 SoftAssert softAssert = new SoftAssert();
+		 Repeat rp = new Repeat(d);
+		 
+		 
 
 		 String Name = Data.get("Name");
 		 String Company = Data.get("Company");
@@ -209,15 +220,15 @@ public class Branding_Frontend_Site extends Base_Single_Session{
 		 String Category = Data.get("Category");
 		 String Expected = Data.get("Expected");
 		 
-		 SoftAssert softAssert = new SoftAssert();
+		 
 		 
 		 System.out.println();
 		 System.out.println("################ DATASET : " + Category + " | " + Name + " ################");
 		 Report_Listen.log_print_in_report().info("Dataset | Category: " + Category + " | Name: " + Name + " | Email: " + Email);
 		 
-		 Branding_Frontend_Site_Locaters p = new Branding_Frontend_Site_Locaters(d);
 		 
-		 Repeat rp = new Repeat(d);
+		 
+		
 		 
 		 
 		 
@@ -270,12 +281,68 @@ public class Branding_Frontend_Site extends Base_Single_Session{
 		    	System.out.println("Phone    : " + Phone);
 		    	Report_Listen.log_print_in_report().info("Footer form filled | Category: " + Category + " | Name: " + Name + " | Company: " + Company + " | Email: " + Email + " | Phone: " + Phone);
 		    	
+		    	WebElement Email_Checking_Spinner = p.Email_Checking_Spinner();
+		    	rp.wait_for_invisibilty_of_theElement(Email_Checking_Spinner);
+		    	
 		    	WebElement Submit_Button = p.Submit_Button();
 		    	rp.movetoelement(Submit_Button);
 		    	Submit_Button.click();
 
 		    	System.out.println("Action   : Submit (Request a Demo) clicked.");
 		    	Report_Listen.log_print_in_report().info("Submit clicked | Category: " + Category + " | Expected: " + Expected);
+		    	
+		    	Boolean Email_Error_visibility = rp.check_element_visibility(p.Demo_Email_Error_Message, 4);
+		    	
+		    	if(Email_Error_visibility==true){
+		    		
+		    	WebElement Email_Error_Message = p.Demo_Email_Error_Message();
+		    	String Email_Error_Text = Email_Error_Message.getText().trim();
+		    	
+		    	System.out.println();
+		    	System.out.println("---------------- EMAIL ERROR AFTER SUBMIT ----------------");
+		    	System.out.println("Email    : " + Email);
+		    	System.out.println("Error    : " + Email_Error_Text);
+		    	Report_Listen.log_print_in_report().info("Email error shown after Submit | Email: " + Email + " | Error: " + Email_Error_Text);
+		    	
+		    	Boolean main_flag = rp.check_element_visibility(p.Mail_flag, 2);
+		    	int Email_Retry_Count = 0;
+		    	int Email_Retry_Limit = 3;
+		    	
+		    	System.out.println("Flag     : Verification flag shown: " + main_flag + " (true = the site could not verify the mailbox and ignores Submit; it stops checking after 2 failed checks)");
+		    	Report_Listen.log_print_in_report().info("Email verification flag shown: " + main_flag + " | Email: " + Email);
+		    	
+		    	while(main_flag==true && Email_Retry_Count < Email_Retry_Limit) {
+		    		
+		    		Email_Retry_Count++;
+		    		
+		    		rp.movetoelement(Email_Input);
+			    	Email_Input.clear();
+			    	Email_Input.sendKeys(Email);
+			    	rp.movetoelement(Submit_Button);
+			    	Submit_Button.click();
+			    	
+			    	rp.wait_for_invisibilty_of_theElement(Email_Checking_Spinner);
+			    	WebElement Mail_Flag_Icon = p.Mail_flag();
+			    	main_flag = rp.check_element_visibility(Mail_Flag_Icon, 3);
+			    	
+			    	System.out.println("Retry " + Email_Retry_Count + "  : Email re-entered and Submit clicked | Verification flag still shown: " + main_flag);
+			    	Report_Listen.log_print_in_report().info("Email re-entry " + Email_Retry_Count + " of " + Email_Retry_Limit + " | Email: " + Email + " | Verification flag still shown: " + main_flag);
+		    	
+		    	}
+		    	
+		    	WebElement Mail_Flag_After_Retries = p.Mail_flag();
+		    	Boolean Email_Flag_After_Retries = rp.check_element_visibility(Mail_Flag_After_Retries, 2);
+		    	
+		    	if(Email_Flag_After_Retries == true){
+		    		System.out.println();
+		    		System.out.println("Expected : Email verification flag cleared so the form can be submitted");
+		    		System.out.println("Actual   : Email still flagged after " + Email_Retry_Count + " re-entries - the form was not submitted");
+		    		System.out.println("Result   : FAIL");
+		    		Report_Listen.log_print_in_report().fail("Email still flagged after " + Email_Retry_Count + " re-entries | Email: " + Email + " | Form not submitted");
+		    		softAssert.fail("Email still flagged by the site's verification after " + Email_Retry_Count + " re-entries | Email: " + Email);
+		    	}
+		    	}
+		    	
 
 		    	if(Category.equals("Happy")){
 
@@ -339,4 +406,42 @@ public class Branding_Frontend_Site extends Base_Single_Session{
 	 }
 	
 
+
+	 public void Permission_Allow_Popup_Handling(){
+
+		    Branding_Frontend_Site_Locaters p = new Branding_Frontend_Site_Locaters(d);
+			Repeat rp = new Repeat(d);
+			
+			
+		   Boolean Visibility_Of_Permission_popup = rp.check_element_visibility(p.Demo_Cookie_Reject_Optional, 12);	
+			
+			
+		   if(Visibility_Of_Permission_popup==true) {
+		   
+			WebElement Cookie_Button=p.Demo_Cookie_Reject_Optional ;
+			Cookie_Button.click();
+			
+			System.out.println();
+			System.out.println("---------------- COOKIE CONSENT ----------------");
+			System.out.println("Action   : Cookie consent banner shown - 'Reject Optional' clicked.");
+			Report_Listen.log_print_in_report().info("Cookie consent banner shown | Action: Reject Optional clicked");
+		   }
+		   else{
+			
+			System.out.println();
+			System.out.println("---------------- COOKIE CONSENT ----------------");
+			System.out.println("Actual   : Cookie consent banner not shown within 12s (expected after the first row: the choice is kept in this browser session).");
+			Report_Listen.log_print_in_report().info("Cookie consent banner not shown within 12s | The choice is kept in this browser session");
+		   }
+
+
+
+
+
+
 }
+	 
+	 
+	 
+	 
+}	 

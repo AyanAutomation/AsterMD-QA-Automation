@@ -56,11 +56,11 @@ public class Treatment_Module_Locaters extends Repeat{
     @FindBy(xpath="//span[text()='Intake Form']/../../../..")
 	private WebElement Intake_popup_form;
     @FindBy(xpath="//h2[normalize-space(text())='Intake Forms']/ancestor::div[@class='ant-card-body'][1]")
-	private WebElement Intake_Forms_Card; /*
-    @FindBy(xpath="")
-	private WebElement ; 
-    @FindBy(xpath="")
-	private WebElement ; 
+	private WebElement Intake_Forms_Card; 
+    @FindBy(xpath="//h2[normalize-space(text())='Intake Forms']/ancestor::div[@class='ant-card-body'][1]//tr[contains(@class,'ant-table-row ant-table-row-level-0')]")
+	private List<WebElement> Intake_Form_Rows; 
+    @FindBy(xpath="//span[text()='Intake Form']/../../../..//div[contains(@class,'ant-flex-align-flex-start')]")
+	private List<WebElement> Intake_Popup_Rows; /*
     @FindBy(xpath="")
 	private WebElement ; 
     @FindBy(xpath="")
@@ -367,7 +367,11 @@ public class Treatment_Module_Locaters extends Repeat{
 	return Intake_Forms_Card;}
 	public List<WebElement> Intake_Popup_Values(WebElement Intake_Popup_Row){
 	List<WebElement> Intake_Popup_Values = Intake_Popup_Row.findElements(By.xpath(".//span[contains(@class,'text-break')]"));
-	return Intake_Popup_Values;} /*
+	return Intake_Popup_Values;} 
+	public List<WebElement> Intake_Form_Rows(){
+	return Intake_Form_Rows;}
+	public List<WebElement> Intake_Popup_Rows(){
+	return Intake_Popup_Rows;} /*
 	public WebElement (){
 	wait_for_theElement();
 	return ;}
