@@ -86,7 +86,7 @@ public class Frontend_Store_Front extends Patient_Module {
 	Patient_1.put("Zipcode", "98101");
 	Patient_1.put("ZIP Code", "98101");
 	Patient_1.put("Cardholder Name", "Brigitte Ashdown");
-	Patient_1.put("Doctor Name", "Dr. Catherine Baker");
+	Patient_1.put("Doctor Name", "Dr. Jennifer Alvarez");
 	Patient_1.put("SSN", "1234");
 	Patient_1.put("ID Verification Image", "ID_Verification_data01.png");
 
@@ -114,9 +114,9 @@ public class Frontend_Store_Front extends Patient_Module {
 	Patient_2.put("ID Verification Image", "ID_Verification_data16.png");
 
 	TreeMap<String,String> Patient_3 = new TreeMap<String,String>(Shared_Patient_Data);
-	Patient_3.put("First Name", "Carlotta");
+	Patient_3.put("First Name", "Sabrina");
 	Patient_3.put("Last Name", "Burrows");
-	Patient_3.put("Email", "carlotta.ayan03@yopmail.com");
+	Patient_3.put("Email", "sabrina.ayan03@yopmail.com");
 	Patient_3.put("Phone", "3035550313");
 	Patient_3.put("Date of Birth", "10/22/1988");
 	Patient_3.put("Biological Sex at Birth", "Female");
@@ -131,8 +131,8 @@ public class Frontend_Store_Front extends Patient_Module {
 	Patient_3.put("Delivery State", "Colorado");
 	Patient_3.put("Zipcode", "80202");
 	Patient_3.put("ZIP Code", "80202");
-	Patient_3.put("Cardholder Name", "Carlotta Burrows");
-	Patient_3.put("Doctor Name", "Dr. Diane Chen");
+	Patient_3.put("Cardholder Name", "Sabrina Burrows");
+	Patient_3.put("Doctor Name", "Dr. Geneva Carroll");
 	Patient_3.put("SSN", "1234");
 	Patient_3.put("ID Verification Image", "ID_Verification_data02.png");
 
@@ -160,9 +160,9 @@ public class Frontend_Store_Front extends Patient_Module {
 	Patient_4.put("ID Verification Image", "ID_Verification_data18.png");
 
 	TreeMap<String,String> Patient_5 = new TreeMap<String,String>(Shared_Patient_Data);
-	Patient_5.put("First Name", "Delia");
+	Patient_5.put("First Name", "Orla");
 	Patient_5.put("Last Name", "Caulfield");
-	Patient_5.put("Email", "delia.ayan05@yopmail.com");
+	Patient_5.put("Email", "orla.ayan05@yopmail.com");
 	Patient_5.put("Phone", "5035550315");
 	Patient_5.put("Date of Birth", "12/08/1993");
 	Patient_5.put("Biological Sex at Birth", "Female");
@@ -177,8 +177,8 @@ public class Frontend_Store_Front extends Patient_Module {
 	Patient_5.put("Delivery State", "Oregon");
 	Patient_5.put("Zipcode", "97204");
 	Patient_5.put("ZIP Code", "97204");
-	Patient_5.put("Cardholder Name", "Delia Caulfield");
-	Patient_5.put("Doctor Name", "Dr. James Diaz");
+	Patient_5.put("Cardholder Name", "Orla Caulfield");
+	Patient_5.put("Doctor Name", "Dr. Homer Diaz");
 	Patient_5.put("SSN", "1234");
 	Patient_5.put("ID Verification Image", "ID_Verification_data03.png");
 
@@ -206,9 +206,9 @@ public class Frontend_Store_Front extends Patient_Module {
 	Patient_6.put("ID Verification Image", "ID_Verification_data19.png");
 
 	TreeMap<String,String> Patient_7 = new TreeMap<String,String>(Shared_Patient_Data);
-	Patient_7.put("First Name", "Dinah");
+	Patient_7.put("First Name", "Allegra");
 	Patient_7.put("Last Name", "Copeland");
-	Patient_7.put("Email", "dinah.ayan07@yopmail.com");
+	Patient_7.put("Email", "allegra.ayan07@yopmail.com");
 	Patient_7.put("Phone", "8135550317");
 	Patient_7.put("Date of Birth", "02/11/1996");
 	Patient_7.put("Biological Sex at Birth", "Female");
@@ -223,8 +223,8 @@ public class Frontend_Store_Front extends Patient_Module {
 	Patient_7.put("Delivery State", "Florida");
 	Patient_7.put("Zipcode", "33602");
 	Patient_7.put("ZIP Code", "33602");
-	Patient_7.put("Cardholder Name", "Dinah Copeland");
-	Patient_7.put("Doctor Name", "Dr. John Gonzalez");
+	Patient_7.put("Cardholder Name", "Allegra Copeland");
+	Patient_7.put("Doctor Name", "Dr. Mildred Gonzalez");
 	Patient_7.put("SSN", "1234");
 	Patient_7.put("ID Verification Image", "ID_Verification_data04.png");
 
@@ -247,14 +247,14 @@ public class Frontend_Store_Front extends Patient_Module {
 	Patient_8.put("Zipcode", "10001");
 	Patient_8.put("ZIP Code", "10001");
 	Patient_8.put("Cardholder Name", "Cyril Cotterill");
-	Patient_8.put("Doctor Name", "Dr. Karen Jenkins");
+	Patient_8.put("Doctor Name", "Dr. Rufus Jenkins");
 	Patient_8.put("SSN", "1234");
 	Patient_8.put("ID Verification Image", "ID_Verification_data16.png");
 
 	TreeMap<String,String> Patient_9 = new TreeMap<String,String>(Shared_Patient_Data);
-	Patient_9.put("First Name", "Flora");
+	Patient_9.put("First Name", "Alma");
 	Patient_9.put("Last Name", "Danvers");
-	Patient_9.put("Email", "flora.ayan09@yopmail.com");
+	Patient_9.put("Email", "alma.ayan09@yopmail.com");
 	Patient_9.put("Phone", "5125550319");
 	Patient_9.put("Date of Birth", "11/14/1994");
 	Patient_9.put("Biological Sex at Birth", "Female");
@@ -269,8 +269,8 @@ public class Frontend_Store_Front extends Patient_Module {
 	Patient_9.put("Delivery State", "Texas");
 	Patient_9.put("Zipcode", "78701");
 	Patient_9.put("ZIP Code", "78701");
-	Patient_9.put("Cardholder Name", "Flora Danvers");
-	Patient_9.put("Doctor Name", "Dr. Laura Jordan");
+	Patient_9.put("Cardholder Name", "Alma Danvers");
+	Patient_9.put("Doctor Name", "Dr. Sherman Jordan");
 	Patient_9.put("SSN", "1234");
 	Patient_9.put("ID Verification Image", "ID_Verification_data05.png");
 
@@ -316,7 +316,7 @@ public class Frontend_Store_Front extends Patient_Module {
 	Patient_11.put("Zipcode", "55401");
 	Patient_11.put("ZIP Code", "55401");
 	Patient_11.put("Cardholder Name", "Heidi Eversley");
-	Patient_11.put("Doctor Name", "Dr. Lisa Mason");
+	Patient_11.put("Doctor Name", "Dr. Sylvester Mason");
 	Patient_11.put("SSN", "1234");
 	Patient_11.put("ID Verification Image", "ID_Verification_data06.png");
 
@@ -339,7 +339,7 @@ public class Frontend_Store_Front extends Patient_Module {
 	Patient_12.put("Zipcode", "30303");
 	Patient_12.put("ZIP Code", "30303");
 	Patient_12.put("Cardholder Name", "Edmund Faraday");
-	Patient_12.put("Doctor Name", "Dr. Mary Mendoza");
+	Patient_12.put("Doctor Name", "Dr. Thelma Mendoza");
 	Patient_12.put("SSN", "1234");
 	Patient_12.put("ID Verification Image", "ID_Verification_data19.png");
 
@@ -362,7 +362,7 @@ public class Frontend_Store_Front extends Patient_Module {
 	Patient_13.put("Zipcode", "28202");
 	Patient_13.put("ZIP Code", "28202");
 	Patient_13.put("Cardholder Name", "Judith Fenimore");
-	Patient_13.put("Doctor Name", "Dr. Michelle Morgan");
+	Patient_13.put("Doctor Name", "Dr. Winston Morgan");
 	Patient_13.put("SSN", "1234");
 	Patient_13.put("ID Verification Image", "ID_Verification_data07.png");
 
@@ -385,7 +385,7 @@ public class Frontend_Store_Front extends Patient_Module {
 	Patient_14.put("Zipcode", "43215");
 	Patient_14.put("ZIP Code", "43215");
 	Patient_14.put("Cardholder Name", "Ferdinand Gascoigne");
-	Patient_14.put("Doctor Name", "Dr. Nancy Ortiz");
+	Patient_14.put("Doctor Name", "Dr. Abner Ortiz");
 	Patient_14.put("SSN", "1234");
 	Patient_14.put("ID Verification Image", "ID_Verification_data16.png");
 
@@ -408,7 +408,7 @@ public class Frontend_Store_Front extends Patient_Module {
 	Patient_15.put("Zipcode", "19103");
 	Patient_15.put("ZIP Code", "19103");
 	Patient_15.put("Cardholder Name", "Lorna Goldsworthy");
-	Patient_15.put("Doctor Name", "Dr. Nicholas Perry");
+	Patient_15.put("Doctor Name", "Dr. Barbara Perry");
 	Patient_15.put("SSN", "1234");
 	Patient_15.put("ID Verification Image", "ID_Verification_data08.png");
 
@@ -423,7 +423,7 @@ public class Frontend_Store_Front extends Patient_Module {
 	Patient_16.put("Weight", "143");
 	Patient_16.put("Address", "1416 QA Arlington Street");
 	Patient_16.put("Cardholder Name", "Gideon Greenhalgh");
-	Patient_16.put("Doctor Name", "Dr. Richard Ramirez");
+	Patient_16.put("Doctor Name", "Dr. Clarence Ramirez");
 	Patient_16.put("ID Verification Image", "ID_Verification_data18.png");
 
 	TreeMap<String,String> Patient_17 = new TreeMap<String,String>(Boston_Patient_Data);
@@ -455,17 +455,17 @@ public class Frontend_Store_Front extends Patient_Module {
 	Patient_18.put("ID Verification Image", "ID_Verification_data19.png");
 
 	TreeMap<String,String> Patient_19 = new TreeMap<String,String>(Boston_Patient_Data);
-	Patient_19.put("First Name", "Noemi");
+	Patient_19.put("First Name", "Amber");
 	Patient_19.put("Last Name", "Hastings");
-	Patient_19.put("Email", "noemi.ayan19@yopmail.com");
+	Patient_19.put("Email", "amber.ayan19@yopmail.com");
 	Patient_19.put("Phone", "6175550329");
 	Patient_19.put("Date of Birth", "11/19/1991");
 	Patient_19.put("Biological Sex at Birth", "Female");
 	Patient_19.put("Height", "64");
 	Patient_19.put("Weight", "157");
 	Patient_19.put("Address", "1419 QA Exeter Street");
-	Patient_19.put("Cardholder Name", "Noemi Hastings");
-	Patient_19.put("Doctor Name", "Dr. Sandra Simpson");
+	Patient_19.put("Cardholder Name", "Amber Hastings");
+	Patient_19.put("Doctor Name", "Dr. Richard Simpson");
 	Patient_19.put("ID Verification Image", "ID_Verification_data10.png");
 
 	TreeMap<String,String> Patient_20 = new TreeMap<String,String>(Boston_Patient_Data);
@@ -479,12 +479,12 @@ public class Frontend_Store_Front extends Patient_Module {
 	Patient_20.put("Weight", "150");
 	Patient_20.put("Address", "1420 QA Marlborough Street");
 	Patient_20.put("Cardholder Name", "Hamish Hurst");
-	Patient_20.put("Doctor Name", "Dr. Sarah Tucker");
+	Patient_20.put("Doctor Name", "Dr. Cynthia Collins");
 	Patient_20.put("ID Verification Image", "ID_Verification_data16.png");
 
 	TreeMap<String,String> Patient_21 = new TreeMap<String,String>(Boston_Patient_Data);
 	Patient_21.put("First Name", "Paloma");
-	Patient_21.put("Last Name", "Jessop");
+	Patient_21.put("Last Name", "Applegate");
 	Patient_21.put("Email", "paloma.ayan21@yopmail.com");
 	Patient_21.put("Phone", "6175550331");
 	Patient_21.put("Date of Birth", "08/14/1992");
@@ -492,14 +492,14 @@ public class Frontend_Store_Front extends Patient_Module {
 	Patient_21.put("Height", "65");
 	Patient_21.put("Weight", "146");
 	Patient_21.put("Address", "1421 QA Huntington Avenue");
-	Patient_21.put("Cardholder Name", "Paloma Jessop");
-	Patient_21.put("Doctor Name", "Dr. Victoria Williamson");
+	Patient_21.put("Cardholder Name", "Paloma Applegate");
+	Patient_21.put("Doctor Name", "Dr. Deborah Williamson");
 	Patient_21.put("ID Verification Image", "ID_Verification_data11.png");
 	Patient_21.put("ID Verification Type", "SSN Only");
 
 	TreeMap<String,String> Patient_22 = new TreeMap<String,String>(Boston_Patient_Data);
 	Patient_22.put("First Name", "Horace");
-	Patient_22.put("Last Name", "Keighley");
+	Patient_22.put("Last Name", "Birchall");
 	Patient_22.put("Email", "horace.ayan22@yopmail.com");
 	Patient_22.put("Phone", "6175550332");
 	Patient_22.put("Date of Birth", "01/27/1989");
@@ -507,7 +507,7 @@ public class Frontend_Store_Front extends Patient_Module {
 	Patient_22.put("Height", "67");
 	Patient_22.put("Weight", "153");
 	Patient_22.put("Address", "1422 QA Summer Street");
-	Patient_22.put("Cardholder Name", "Horace Keighley");
+	Patient_22.put("Cardholder Name", "Horace Birchall");
 	Patient_22.put("Doctor Name", "Dr. Gloria Wood");
 	Patient_22.put("ID Verification Image", "ID_Verification_data18.png");
 	Patient_22.put("ID Verification Type", "Image Only");
@@ -559,9 +559,9 @@ public class Frontend_Store_Front extends Patient_Module {
 	Patient_24.put("ID Verification Image", "ID_Verification_data19.png");
 
 	TreeMap<String,String> Patient_25 = new TreeMap<String,String>(Shared_Patient_Data);
-	Patient_25.put("First Name", "Raquel");
+	Patient_25.put("First Name", "Araceli");
 	Patient_25.put("Last Name", "Milbourne");
-	Patient_25.put("Email", "raquel.ayan25@yopmail.com");
+	Patient_25.put("Email", "araceli.ayan25@yopmail.com");
 	Patient_25.put("Phone", "3035550335");
 	Patient_25.put("Date of Birth", "06/14/1985");
 	Patient_25.put("Biological Sex at Birth", "Female");
@@ -576,7 +576,7 @@ public class Frontend_Store_Front extends Patient_Module {
 	Patient_25.put("Delivery State", "Colorado");
 	Patient_25.put("Zipcode", "80202");
 	Patient_25.put("ZIP Code", "80202");
-	Patient_25.put("Cardholder Name", "Raquel Milbourne");
+	Patient_25.put("Cardholder Name", "Araceli Milbourne");
 	Patient_25.put("Doctor Name", "Dr. Shannon Allen");
 	Patient_25.put("SSN", "1234");
 	Patient_25.put("ID Verification Image", "ID_Verification_data13.png");
@@ -623,7 +623,7 @@ public class Frontend_Store_Front extends Patient_Module {
 	Patient_27.put("Zipcode", "92101");
 	Patient_27.put("ZIP Code", "92101");
 	Patient_27.put("Cardholder Name", "Trudy Oakshott");
-	Patient_27.put("Doctor Name", "Dr. Alicia Barnes");
+	Patient_27.put("Doctor Name", "Dr. Elmer Barnes");
 	Patient_27.put("SSN", "1234");
 	Patient_27.put("ID Verification Image", "ID_Verification_data14.png");
 
@@ -646,14 +646,14 @@ public class Frontend_Store_Front extends Patient_Module {
 	Patient_28.put("Zipcode", "33602");
 	Patient_28.put("ZIP Code", "33602");
 	Patient_28.put("Cardholder Name", "Jethro Prendergast");
-	Patient_28.put("Doctor Name", "Dr. Alvaro Bates");
+	Patient_28.put("Doctor Name", "Dr. Hilary Bates");
 	Patient_28.put("SSN", "1234");
 	Patient_28.put("ID Verification Image", "ID_Verification_data18.png");
 
 	TreeMap<String,String> Patient_29 = new TreeMap<String,String>(Shared_Patient_Data);
-	Patient_29.put("First Name", "Wilma");
-	Patient_29.put("Last Name", "Quayle");
-	Patient_29.put("Email", "wilma.ayan29@yopmail.com");
+	Patient_29.put("First Name", "Belen");
+	Patient_29.put("Last Name", "Blackburn");
+	Patient_29.put("Email", "belen.ayan29@yopmail.com");
 	Patient_29.put("Phone", "2125550339");
 	Patient_29.put("Date of Birth", "02/15/1997");
 	Patient_29.put("Biological Sex at Birth", "Female");
@@ -668,7 +668,7 @@ public class Frontend_Store_Front extends Patient_Module {
 	Patient_29.put("Delivery State", "New York");
 	Patient_29.put("Zipcode", "10001");
 	Patient_29.put("ZIP Code", "10001");
-	Patient_29.put("Cardholder Name", "Wilma Quayle");
+	Patient_29.put("Cardholder Name", "Belen Blackburn");
 	Patient_29.put("Doctor Name", "Dr. Ariel Booth");
 	Patient_29.put("SSN", "1234");
 	Patient_29.put("ID Verification Image", "ID_Verification_data15.png");
@@ -697,9 +697,9 @@ public class Frontend_Store_Front extends Patient_Module {
 	Patient_30.put("ID Verification Image", "ID_Verification_data19.png");
 
 	TreeMap<String,String> Patient_31 = new TreeMap<String,String>(Shared_Patient_Data);
-	Patient_31.put("First Name", "Belinda");
+	Patient_31.put("First Name", "Beryl");
 	Patient_31.put("Last Name", "Saltonstall");
-	Patient_31.put("Email", "belinda.ayan31@yopmail.com");
+	Patient_31.put("Email", "beryl.ayan31@yopmail.com");
 	Patient_31.put("Phone", "6175550341");
 	Patient_31.put("Date of Birth", "12/02/1988");
 	Patient_31.put("Biological Sex at Birth", "Female");
@@ -714,15 +714,15 @@ public class Frontend_Store_Front extends Patient_Module {
 	Patient_31.put("Delivery State", "Massachusetts");
 	Patient_31.put("Zipcode", "02108");
 	Patient_31.put("ZIP Code", "02108");
-	Patient_31.put("Cardholder Name", "Belinda Saltonstall");
+	Patient_31.put("Cardholder Name", "Beryl Saltonstall");
 	Patient_31.put("Doctor Name", "Dr. Carmen Brown");
 	Patient_31.put("SSN", "1234");
 	Patient_31.put("ID Verification Image", "ID_Verification_data17.png");
 
 	TreeMap<String,String> Patient_32 = new TreeMap<String,String>(Shared_Patient_Data);
-	Patient_32.put("First Name", "Lucian");
+	Patient_32.put("First Name", "Fergus");
 	Patient_32.put("Last Name", "Scarborough");
-	Patient_32.put("Email", "lucian.ayan32@yopmail.com");
+	Patient_32.put("Email", "fergus.ayan32@yopmail.com");
 	Patient_32.put("Phone", "6125550342");
 	Patient_32.put("Date of Birth", "05/09/1991");
 	Patient_32.put("Biological Sex at Birth", "Male");
@@ -737,7 +737,7 @@ public class Frontend_Store_Front extends Patient_Module {
 	Patient_32.put("Delivery State", "Minnesota");
 	Patient_32.put("Zipcode", "55401");
 	Patient_32.put("ZIP Code", "55401");
-	Patient_32.put("Cardholder Name", "Lucian Scarborough");
+	Patient_32.put("Cardholder Name", "Fergus Scarborough");
 	Patient_32.put("Doctor Name", "Dr. Darnell Butler");
 	Patient_32.put("SSN", "1234");
 	Patient_32.put("ID Verification Image", "ID_Verification_data16.png");
@@ -784,7 +784,7 @@ public class Frontend_Store_Front extends Patient_Module {
 	Patient_34.put("Zipcode", "28202");
 	Patient_34.put("ZIP Code", "28202");
 	Patient_34.put("Cardholder Name", "Magnus Shackleton");
-	Patient_34.put("Doctor Name", "Dr. Emery Carpenter");
+	Patient_34.put("Doctor Name", "Dr. Marilyn Carpenter");
 	Patient_34.put("SSN", "1234");
 	Patient_34.put("ID Verification Image", "ID_Verification_data18.png");
 
@@ -807,7 +807,7 @@ public class Frontend_Store_Front extends Patient_Module {
 	Patient_35.put("Zipcode", "43215");
 	Patient_35.put("ZIP Code", "43215");
 	Patient_35.put("Cardholder Name", "Kerensa Shelbourne");
-	Patient_35.put("Doctor Name", "Dr. Esther Dalby");
+	Patient_35.put("Doctor Name", "Dr. Norman Dalby");
 	Patient_35.put("SSN", "1234");
 	Patient_35.put("ID Verification Image", "ID_Verification_data01.png");
 
@@ -830,14 +830,14 @@ public class Frontend_Store_Front extends Patient_Module {
 	Patient_36.put("Zipcode", "19103");
 	Patient_36.put("ZIP Code", "19103");
 	Patient_36.put("Cardholder Name", "Neville Southgate");
-	Patient_36.put("Doctor Name", "Dr. Ethel Delgado");
+	Patient_36.put("Doctor Name", "Dr. Pamela Delgado");
 	Patient_36.put("SSN", "1234");
 	Patient_36.put("ID Verification Image", "ID_Verification_data19.png");
 
 	TreeMap<String,String> Patient_37 = new TreeMap<String,String>(Shared_Patient_Data);
-	Patient_37.put("First Name", "Rosemary");
+	Patient_37.put("First Name", "Bonnie");
 	Patient_37.put("Last Name", "Spalding");
-	Patient_37.put("Email", "rosemary.ayan37@yopmail.com");
+	Patient_37.put("Email", "bonnie.ayan37@yopmail.com");
 	Patient_37.put("Phone", "2065550347");
 	Patient_37.put("Date of Birth", "06/17/1991");
 	Patient_37.put("Biological Sex at Birth", "Female");
@@ -852,8 +852,8 @@ public class Frontend_Store_Front extends Patient_Module {
 	Patient_37.put("Delivery State", "Washington");
 	Patient_37.put("Zipcode", "98101");
 	Patient_37.put("ZIP Code", "98101");
-	Patient_37.put("Cardholder Name", "Rosemary Spalding");
-	Patient_37.put("Doctor Name", "Dr. Gwen Dodd");
+	Patient_37.put("Cardholder Name", "Bonnie Spalding");
+	Patient_37.put("Doctor Name", "Dr. Phyllis Dodd");
 	Patient_37.put("SSN", "1234");
 	Patient_37.put("ID Verification Image", "ID_Verification_data02.png");
 
@@ -876,14 +876,14 @@ public class Frontend_Store_Front extends Patient_Module {
 	Patient_38.put("Zipcode", "60601");
 	Patient_38.put("ZIP Code", "60601");
 	Patient_38.put("Cardholder Name", "Percival Swinburne");
-	Patient_38.put("Doctor Name", "Dr. Irene Dougherty");
+	Patient_38.put("Doctor Name", "Dr. Rodrigo Dougherty");
 	Patient_38.put("SSN", "1234");
 	Patient_38.put("ID Verification Image", "ID_Verification_data16.png");
 
 	TreeMap<String,String> Patient_39 = new TreeMap<String,String>(Shared_Patient_Data);
-	Patient_39.put("First Name", "Sheena");
+	Patient_39.put("First Name", "Brenda");
 	Patient_39.put("Last Name", "Wainwright");
-	Patient_39.put("Email", "sheena.ayan39@yopmail.com");
+	Patient_39.put("Email", "brenda.ayan39@yopmail.com");
 	Patient_39.put("Phone", "3035550349");
 	Patient_39.put("Date of Birth", "04/04/1997");
 	Patient_39.put("Biological Sex at Birth", "Female");
@@ -898,8 +898,8 @@ public class Frontend_Store_Front extends Patient_Module {
 	Patient_39.put("Delivery State", "Colorado");
 	Patient_39.put("Zipcode", "80202");
 	Patient_39.put("ZIP Code", "80202");
-	Patient_39.put("Cardholder Name", "Sheena Wainwright");
-	Patient_39.put("Doctor Name", "Dr. Joanna Dunlap");
+	Patient_39.put("Cardholder Name", "Brenda Wainwright");
+	Patient_39.put("Doctor Name", "Dr. Stanley Dunlap");
 	Patient_39.put("SSN", "1234");
 	Patient_39.put("ID Verification Image", "ID_Verification_data03.png");
 
@@ -922,14 +922,14 @@ public class Frontend_Store_Front extends Patient_Module {
 	Patient_40.put("Zipcode", "97204");
 	Patient_40.put("ZIP Code", "97204");
 	Patient_40.put("Cardholder Name", "Peregrine Wakefield");
-	Patient_40.put("Doctor Name", "Dr. Lillian Dyer");
+	Patient_40.put("Doctor Name", "Dr. Vernon Dyer");
 	Patient_40.put("SSN", "1234");
 	Patient_40.put("ID Verification Image", "ID_Verification_data18.png");
 
 	TreeMap<String,String> Patient_41 = new TreeMap<String,String>(Shared_Patient_Data);
-	Patient_41.put("First Name", "Tamara");
+	Patient_41.put("First Name", "Carmela");
 	Patient_41.put("Last Name", "Wolcott");
-	Patient_41.put("Email", "tamara.ayan41@yopmail.com");
+	Patient_41.put("Email", "carmela.ayan41@yopmail.com");
 	Patient_41.put("Phone", "6195550351");
 	Patient_41.put("Date of Birth", "02/18/1988");
 	Patient_41.put("Biological Sex at Birth", "Female");
@@ -944,8 +944,8 @@ public class Frontend_Store_Front extends Patient_Module {
 	Patient_41.put("Delivery State", "California");
 	Patient_41.put("Zipcode", "92101");
 	Patient_41.put("ZIP Code", "92101");
-	Patient_41.put("Cardholder Name", "Tamara Wolcott");
-	Patient_41.put("Doctor Name", "Dr. Lorraine Erickson");
+	Patient_41.put("Cardholder Name", "Carmela Wolcott");
+	Patient_41.put("Doctor Name", "Dr. Walter Matthews");
 	Patient_41.put("SSN", "1234");
 	Patient_41.put("ID Verification Image", "ID_Verification_data04.png");
 
@@ -996,9 +996,9 @@ public class Frontend_Store_Front extends Patient_Module {
 	Patient_43.put("ID Verification Image", "ID_Verification_data05.png");
 
 	TreeMap<String,String> Patient_44 = new TreeMap<String,String>(Shared_Patient_Data);
-	Patient_44.put("First Name", "Quincy");
+	Patient_44.put("First Name", "Septimus");
 	Patient_44.put("Last Name", "Dunleavy");
-	Patient_44.put("Email", "quincy.ayan44@yopmail.com");
+	Patient_44.put("Email", "septimus.ayan44@yopmail.com");
 	Patient_44.put("Phone", "5125550354");
 	Patient_44.put("Date of Birth", "05/12/1997");
 	Patient_44.put("Biological Sex at Birth", "Male");
@@ -1013,8 +1013,8 @@ public class Frontend_Store_Front extends Patient_Module {
 	Patient_44.put("Delivery State", "Texas");
 	Patient_44.put("Zipcode", "78701");
 	Patient_44.put("ZIP Code", "78701");
-	Patient_44.put("Cardholder Name", "Quincy Dunleavy");
-	Patient_44.put("Doctor Name", "Dr. Melvin Flynn");
+	Patient_44.put("Cardholder Name", "Septimus Dunleavy");
+	Patient_44.put("Doctor Name", "Dr. Wilbur Flynn");
 	Patient_44.put("SSN", "1234");
 	Patient_44.put("ID Verification Image", "ID_Verification_data16.png");
 
@@ -1042,9 +1042,9 @@ public class Frontend_Store_Front extends Patient_Module {
 	Patient_45.put("ID Verification Image", "ID_Verification_data06.png");
 
 	TreeMap<String,String> Patient_46 = new TreeMap<String,String>(Shared_Patient_Data);
-	Patient_46.put("First Name", "Rafael");
+	Patient_46.put("First Name", "Solomon");
 	Patient_46.put("Last Name", "Hazelwood");
-	Patient_46.put("Email", "rafael.ayan46@yopmail.com");
+	Patient_46.put("Email", "solomon.ayan46@yopmail.com");
 	Patient_46.put("Phone", "6125550356");
 	Patient_46.put("Date of Birth", "03/26/1988");
 	Patient_46.put("Biological Sex at Birth", "Male");
@@ -1059,15 +1059,15 @@ public class Frontend_Store_Front extends Patient_Module {
 	Patient_46.put("Delivery State", "Minnesota");
 	Patient_46.put("Zipcode", "55401");
 	Patient_46.put("ZIP Code", "55401");
-	Patient_46.put("Cardholder Name", "Rafael Hazelwood");
-	Patient_46.put("Doctor Name", "Dr. Murray Frazier");
+	Patient_46.put("Cardholder Name", "Solomon Hazelwood");
+	Patient_46.put("Doctor Name", "Dr. Brett Frazier");
 	Patient_46.put("SSN", "1234");
 	Patient_46.put("ID Verification Image", "ID_Verification_data18.png");
 
 	TreeMap<String,String> Patient_47 = new TreeMap<String,String>(Shared_Patient_Data);
-	Patient_47.put("First Name", "Aileen");
+	Patient_47.put("First Name", "Chantal");
 	Patient_47.put("Last Name", "Ivesdale");
-	Patient_47.put("Email", "aileen.ayan47@yopmail.com");
+	Patient_47.put("Email", "chantal.ayan47@yopmail.com");
 	Patient_47.put("Phone", "4045550357");
 	Patient_47.put("Date of Birth", "08/06/1991");
 	Patient_47.put("Biological Sex at Birth", "Female");
@@ -1082,15 +1082,15 @@ public class Frontend_Store_Front extends Patient_Module {
 	Patient_47.put("Delivery State", "Georgia");
 	Patient_47.put("Zipcode", "30303");
 	Patient_47.put("ZIP Code", "30303");
-	Patient_47.put("Cardholder Name", "Aileen Ivesdale");
-	Patient_47.put("Doctor Name", "Dr. Myron French");
+	Patient_47.put("Cardholder Name", "Chantal Ivesdale");
+	Patient_47.put("Doctor Name", "Dr. Troy Medina");
 	Patient_47.put("SSN", "1234");
 	Patient_47.put("ID Verification Image", "ID_Verification_data07.png");
 
 	TreeMap<String,String> Patient_48 = new TreeMap<String,String>(Shared_Patient_Data);
-	Patient_48.put("First Name", "Reuben");
+	Patient_48.put("First Name", "Tristan");
 	Patient_48.put("Last Name", "Lessington");
-	Patient_48.put("Email", "reuben.ayan48@yopmail.com");
+	Patient_48.put("Email", "tristan.ayan48@yopmail.com");
 	Patient_48.put("Phone", "7045550358");
 	Patient_48.put("Date of Birth", "01/13/1994");
 	Patient_48.put("Biological Sex at Birth", "Male");
@@ -1105,7 +1105,7 @@ public class Frontend_Store_Front extends Patient_Module {
 	Patient_48.put("Delivery State", "North Carolina");
 	Patient_48.put("Zipcode", "28202");
 	Patient_48.put("ZIP Code", "28202");
-	Patient_48.put("Cardholder Name", "Reuben Lessington");
+	Patient_48.put("Cardholder Name", "Tristan Lessington");
 	Patient_48.put("Doctor Name", "Dr. Otto Gaines");
 	Patient_48.put("SSN", "1234");
 	Patient_48.put("ID Verification Image", "ID_Verification_data19.png");
@@ -1129,14 +1129,14 @@ public class Frontend_Store_Front extends Patient_Module {
 	Patient_49.put("Zipcode", "43215");
 	Patient_49.put("ZIP Code", "43215");
 	Patient_49.put("Cardholder Name", "Alba Mapplethorpe");
-	Patient_49.put("Doctor Name", "Dr. Quinn Gilmore");
+	Patient_49.put("Doctor Name", "Dr. Wade Gilmore");
 	Patient_49.put("SSN", "1234");
 	Patient_49.put("ID Verification Image", "ID_Verification_data08.png");
 
 	TreeMap<String,String> Patient_50 = new TreeMap<String,String>(Shared_Patient_Data);
-	Patient_50.put("First Name", "Rupert");
+	Patient_50.put("First Name", "Wilfred");
 	Patient_50.put("Last Name", "Pilkington");
-	Patient_50.put("Email", "rupert.ayan50@yopmail.com");
+	Patient_50.put("Email", "wilfred.ayan50@yopmail.com");
 	Patient_50.put("Phone", "2155550360");
 	Patient_50.put("Date of Birth", "11/27/1985");
 	Patient_50.put("Biological Sex at Birth", "Male");
@@ -1151,16 +1151,16 @@ public class Frontend_Store_Front extends Patient_Module {
 	Patient_50.put("Delivery State", "Pennsylvania");
 	Patient_50.put("Zipcode", "19103");
 	Patient_50.put("ZIP Code", "19103");
-	Patient_50.put("Cardholder Name", "Rupert Pilkington");
+	Patient_50.put("Cardholder Name", "Wilfred Pilkington");
 	Patient_50.put("Doctor Name", "Dr. Rudolph Goff");
 	Patient_50.put("SSN", "1234");
 	Patient_50.put("ID Verification Image", "ID_Verification_data16.png");
 
 	return new Object[][] { /*
 		{ Patient_1 }, 
-		{ Patient_2 },  */
-		{ Patient_3 }, /*
-		{ Patient_4 },
+		{ Patient_2 },  
+		{ Patient_3 },    */
+		{ Patient_4 },   /*
 		{ Patient_5 },
 		{ Patient_6 }, 
 		{ Patient_7 },
@@ -1873,6 +1873,9 @@ public Object[][] Patient_Profile_Edit_Data(){
 
 	StoreFront_Locaters p = new StoreFront_Locaters(d);
 	Repeat rp = new Repeat(d);
+	Channels_Module ch = new Channels_Module();
+	ch.d = d;
+	ch.Target_url = Target_url;
 
 	String Product_Name = Product_Data.get("Product Name");
 	Boolean Proceed_To_Checkout_Directly = Boolean.parseBoolean(Product_Data.get("Proceed to Checkout Directly"));
@@ -1886,7 +1889,7 @@ public Object[][] Patient_Profile_Edit_Data(){
 
 	Report_Listen.log_print_in_report().info("Storefront Product: " + Product_Name);
 
-	
+	ch.Beluga_Dr_Network_Channel_Connector();
 	Store_Front_lander();
 
 	WebElement Prod_Section = p.Treatments_Product_Section();
