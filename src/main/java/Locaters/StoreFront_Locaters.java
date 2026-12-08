@@ -138,6 +138,8 @@ public class StoreFront_Locaters extends Repeat {
 	private List<WebElement> Checkout_Line_Item_Names;
     @FindBy(xpath="//button[@value='assessment']")
 	private WebElement Start_Assessment_Button;
+    @FindBy(id="offer-decline")
+	private List<WebElement> Upsell_No_Thanks_Buttons;
 
   
 
@@ -336,6 +338,8 @@ public class StoreFront_Locaters extends Repeat {
 	return Start_Assessment_Button;}
 	public WebElement Landed_in_second_page(){
 	return Landed_in_second_page;}
+	public List<WebElement> Upsell_No_Thanks_Buttons(){
+	return Upsell_No_Thanks_Buttons;}
 
 	
     

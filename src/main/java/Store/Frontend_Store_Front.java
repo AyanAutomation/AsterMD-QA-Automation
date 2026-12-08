@@ -9,6 +9,7 @@ import java.util.TreeMap;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.Select;
+import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
@@ -1148,12 +1149,12 @@ public class Frontend_Store_Front extends Patient_Module {
 		{ Patient_41 },  
 		{ Patient_42 },  
 		{ Patient_43 },  
-		{ Patient_44 }, */
-		{ Patient_45 }, /*
-		{ Patient_46 },
+		{ Patient_44 }, 
+		{ Patient_45 }, */
+		{ Patient_46 }, 
 		{ Patient_47 },
 		{ Patient_48 },
-		{ Patient_49 },
+		{ Patient_49 },/*
 		{ Patient_50 }, */
 	};
 
@@ -2559,6 +2560,34 @@ public Object[][] Patient_Profile_Edit_Data(){
 			rp.Hard_Refresh(); 
 		}
 		else{
+
+			// Post-order upsell: after payment the storefront can show one or more /upsell/ offers before the Thank You page. No Thanks keeps the order to the tested product.
+			List<WebElement> Upsell_No_Thanks_Buttons = p.Upsell_No_Thanks_Buttons();
+			Boolean Upsell_Visibility = rp.check_element_visibility(Upsell_No_Thanks_Buttons, 2);
+			int Upsell_Count = 0;
+			int Upsell_Limit = 5;
+
+			while(Upsell_Visibility == true && Upsell_Count < Upsell_Limit){
+
+				Upsell_Count++;
+
+				WebElement Upsell_No_Thanks_Button = Upsell_No_Thanks_Buttons.get(0);
+				Boolean Upsell_No_Thanks_Button_Visibility = rp.check_element_visibility(Upsell_No_Thanks_Button, 5);
+				Assert.assertTrue(Upsell_No_Thanks_Button_Visibility == true, "Upsell No Thanks button is not visible | Offer: " + Upsell_Count);
+
+				rp.movetoelement(Upsell_No_Thanks_Button);
+				Upsell_No_Thanks_Button.click();
+				rp.wait_for_invisibilty_of_theElement(Upsell_No_Thanks_Button); // No Thanks is a form post: wait until this offer page has gone before checking for the next offer.
+
+				System.out.println();
+				System.out.println("---------------- UPSELL OFFER " + Upsell_Count + " ----------------");
+				System.out.println("Action : No Thanks");
+				System.out.println("Result : PASS");
+
+				Report_Listen.log_print_in_report().pass("Upsell offer " + Upsell_Count + " declined with No Thanks | Product: " + Product_Name);
+
+				Upsell_Visibility = rp.check_element_visibility(Upsell_No_Thanks_Buttons, 2);
+			}
 
 			try{
 
