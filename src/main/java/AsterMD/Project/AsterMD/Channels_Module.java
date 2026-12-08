@@ -34,7 +34,13 @@ import Repeatative_codes.Repeat;
 
 public class Channels_Module extends Patient_Module{
 	
+	
+	
+	
+	
 	public WebElement Channel_Module_Accessor() throws Exception {
+		
+		
 
 	Channel_Module_Locaters p = new Channel_Module_Locaters(d);
 
