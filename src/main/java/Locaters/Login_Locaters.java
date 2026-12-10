@@ -47,6 +47,11 @@ public class Login_Locaters extends Repeat {
 
 	@FindBy(xpath = "//div[contains(@class,'signing-in-badge')]")
 	private WebElement Signing_In_Badge;
+	
+	@FindBy(xpath = "//div[contains(@data-identifier,'ayan.sengupta@codeclouds.com')]")
+	public WebElement Signin_Account_Suggestion;
+	
+	
 
 	public Login_Locaters(WebDriver d) {
 		super(d);

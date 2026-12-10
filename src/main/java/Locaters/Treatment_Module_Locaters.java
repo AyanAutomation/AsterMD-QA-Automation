@@ -262,6 +262,7 @@ public class Treatment_Module_Locaters extends Repeat{
 	return Admin_Patient_Details_Rows;}
 	public WebElement Admin_Patient_Details_Label(WebElement Patient_Details_Row){
 	WebElement Admin_Patient_Details_Label = Patient_Details_Row.findElement(By.xpath(".//span[contains(@class,'text-muted font-') and contains(@class,'__detailLabel')]"));
+	wait_for_theElement(Admin_Patient_Details_Label);
 	return Admin_Patient_Details_Label;}
 	public WebElement Admin_Patient_Details_Value(WebElement Patient_Details_Row){
 	WebElement Admin_Patient_Details_Value = Patient_Details_Row.findElement(By.xpath(".//span[contains(@class,'text-dark')]"));

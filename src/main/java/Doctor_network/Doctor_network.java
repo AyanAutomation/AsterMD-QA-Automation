@@ -44,6 +44,10 @@ public class Doctor_network extends Frontend_Store_Front{
 		System.out.println("Step 1 : Opening Doctor Network Simulator URL: " + url);
 		Report_Listen.log_print_in_report().info("<b>Step 1:</b> Open the Doctor Network Simulator URL: " + url);
 
+		Boolean check_for_already_present_in_simulator = rp.check_element_visibility(p.simulator_logout_button(), 8);
+		
+		if(check_for_already_present_in_simulator==false) {
+			
 		d.navigate().to(url);
 		Thread.sleep(800);
         WebElement Sign_in_Google_Button = p.Signin_with_Google_Button();
@@ -69,7 +73,7 @@ public class Doctor_network extends Frontend_Store_Front{
 		System.out.println();
 		System.out.println("Landed in Simulator");
 		System.out.println("Result : PASS");
-		Report_Listen.log_print_in_report().pass("Signed in with Google and landed on the Doctor Network Simulator dashboard.");
+		Report_Listen.log_print_in_report().pass("Signed in with Google and landed on the Doctor Network Simulator dashboard.");}
 		
 		}
 	

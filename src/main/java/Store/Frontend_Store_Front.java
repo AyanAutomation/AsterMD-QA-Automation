@@ -229,7 +229,7 @@ public class Frontend_Store_Front extends Patient_Module {
 	Patient_7.put("ID Verification Image", "ID_Verification_data04.png");
 
 	TreeMap<String,String> Patient_8 = new TreeMap<String,String>(Shared_Patient_Data);
-	Patient_8.put("First Name", "");
+	Patient_8.put("First Name", "Rubensz");
 	Patient_8.put("Last Name", "Cotterill");
 	Patient_8.put("Email", "cyril.ayan08@yopmail.com");
 	Patient_8.put("Phone", "2125550318");
@@ -1159,12 +1159,12 @@ public class Frontend_Store_Front extends Patient_Module {
 	return new Object[][] { /*
 		{ Patient_1 }, 
 		{ Patient_2 },  
-		{ Patient_3 },    */
-		{ Patient_4 },   /*
-		{ Patient_5 },
-		{ Patient_6 }, 
-		{ Patient_7 },
-		{ Patient_8 },
+		{ Patient_3 },    
+		{ Patient_4 },    
+		{ Patient_5 },   
+		{ Patient_6 },   
+		{ Patient_7 },  */
+		{ Patient_8 }, /*
 		{ Patient_9 },
 		{ Patient_10 },
 		{ Patient_11 },
@@ -1634,11 +1634,11 @@ public class Frontend_Store_Front extends Patient_Module {
 		{ Product_12 },
 		{ Product_13 }, 
 		{ Product_14 },  
-		{ Product_15 }, 
+		{ Product_15 },  */
 		
-		{ Product_21 }, */
+		{ Product_21 },  /*
 		
-		{ Product_22 },  /*
+		{ Product_22 },  
 		{ Product_23 }, 
 		{ Product_24 },
 		

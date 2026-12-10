@@ -230,7 +230,21 @@ public void Google_Login(String Url, WebElement Sign_In_With_Google_Button, Stri
 
 	rp.movetoelement(Sign_In_With_Google_Button);
 	Sign_In_With_Google_Button.click();
+	
+	
+	
+	Boolean Signin_option_Visibilty = rp.check_element_visibility(lg.Signin_Account_Suggestion, 8);
 
+	if(Signin_option_Visibilty==true){
+		
+		WebElement SigninAccount_Suggestion = lg.Signin_Account_Suggestion;
+		rp.movetoelement(SigninAccount_Suggestion);
+		SigninAccount_Suggestion.click();
+		
+	}else {
+	
+	
+	
 	// The AsterMD admin opens Google in a popup window; the Doctor Network Simulator opens it in the same tab.
 	Set<String> Windows_After_Click = d.getWindowHandles();
 
@@ -293,7 +307,7 @@ public void Google_Login(String Url, WebElement Sign_In_With_Google_Button, Stri
 		rp.wait_for_invisibilty_of_theElement(Signing_In_Badge);
 
 	}
-
+	}
 	
 
 }

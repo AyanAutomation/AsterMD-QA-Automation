@@ -410,12 +410,12 @@ public class Treatment_Module extends Product_Module{
 		
 		if(Rows_Visibilty) {
 			
-		for(WebElement Patient_Details_Row : Refetched_Patient_Details_Rows){
+		for(WebElement Refetched_Patient_Details_Row : Refetched_Patient_Details_Rows){
 			
-            WebElement Label =p.Admin_Patient_Details_Label(Patient_Details_Row);
-            rp.wait_for_theElement(Label);
+            WebElement Label =p.Admin_Patient_Details_Label(Refetched_Patient_Details_Row);
+
 			String Label_text = Label.getText().trim();
-			WebElement Value = p.Admin_Patient_Details_Value(Patient_Details_Row);
+			WebElement Value = p.Admin_Patient_Details_Value(Refetched_Patient_Details_Row);
 			String Value_text = Value.getText().trim();
 
 			if(Label_text.equals("Case ID") && (Value_text.endsWith("...") || Value_text.endsWith("…"))){

@@ -418,7 +418,6 @@ return new Object[][] {
 
 }
 
-
 @DataProvider
 public static Object[][] Product_Create_Data(){
 
@@ -504,7 +503,7 @@ public static Object[][] Product_Create_Data(){
 	data2.put("Variant 2 SKU / Identifier", "AST-TCC-702-V2");
 	data2.put("Variant 2 Swappable with", "");
 	data2.put("Variant 3 Name", "90 Capsule Supply");
-	data2.put("Variant 3 Description", "Ninety-capsule long-duration supply configured for extended AsterTempo treatment-management and prescription workflow testing.");
+	data2.put("Variant 3 Description", "Ninety-capsule long-duration supply configured for extended product-management and prescription workflow testing.");
 	data2.put("Variant 3 Intro Price", "65.40");
 	data2.put("Variant 3 Default Price", "111.90");
 	data2.put("Variant 3 Sale Price", "91.80");
@@ -1137,7 +1136,7 @@ data13.put("Lab Test", "No");
 	TreeMap<String, String> data20 = new TreeMap<String, String>();
 	data20.put("Product Name", "AsterEczena Barrier Relief Cream");
 	data20.put("Product Image", Paths.get(Image_Path, "AsterEczena Barrier Relief Cream.png").toString());
-	data20.put("Description", "A synthetic skin-barrier product created for eczema-related product automation. The dataset supports testing of dermatology condition mapping, product categories, inventory quantities, visibility, buying limitations, intake-form configuration, SKU uniqueness, and prices.");
+	data20.put("Description", "A synthetic skin-barrier product created for eczema-related product automation. The dataset supports testing of dermatology condition mapping, product categories, inventory quantities, visibility, buying limitations, intake-form linkage, SKU uniqueness, and prices.");
 	data20.put("Product Type", "Standard");
 	data20.put("Category", "Eczema Barrier Care Products");
 	data20.put("Visibility", "Hidden");
@@ -1289,6 +1288,73 @@ data13.put("Lab Test", "No");
 	data26.put("Lab Test", "Yes");
 
 
+	TreeMap<String, String> data27 = new TreeMap<String, String>();
+	data27.put("Product Name", "AsterChill Reusable Cooling Wrap");
+	data27.put("Product Image", Paths.get(Image_Path, "AsterChill Reusable Cooling Wrap.png").toString());
+	data27.put("Description", "A fictional reusable cooling wrap for testing optional add-on purchases with AsterMigraNova Migraine Wellness Tablets, including quantity limits, stock tracking, and checkout totals.");
+	data27.put("Product Type", "Add-On");
+	data27.put("Category", "Migraine Neurological Care Products");
+	data27.put("Visibility", "Public");
+	data27.put("Minimum Buy Quantity", "1");
+	data27.put("Maximum Buy Quantity", "3");
+	data27.put("Stock Count", "120");
+	data27.put("Intake Form", "");
+	data27.put("Default SKU / Identifier", "AST-AMN-ADD-903");
+	data27.put("Condition Treated", "");
+	data27.put("Restrict Multiple Active Prescriptions", "No");
+	data27.put("Pricing Type", "Single Item");
+	data27.put("Intro Price", "");
+	data27.put("Default Price", "12.99");
+	data27.put("Sale Price", "");
+	data27.put("Sale Start Date", "");
+	data27.put("Sales End Date", "");
+	data27.put("Lab Test", "No");
+
+	TreeMap<String, String> data28 = new TreeMap<String, String>();
+	data28.put("Product Name", "AsterShade Light-Blocking Eye Mask");
+	data28.put("Product Image", Paths.get(Image_Path, "AsterShade Light-Blocking Eye Mask.png").toString());
+	data28.put("Description", "A fictional light-blocking eye mask for testing optional add-on purchases with AsterMigraNova Migraine Wellness Tablets, including add-on selection, inventory tracking, and checkout totals.");
+	data28.put("Product Type", "Add-On");
+	data28.put("Category", "Migraine Neurological Care Products");
+	data28.put("Visibility", "Public");
+	data28.put("Minimum Buy Quantity", "1");
+	data28.put("Maximum Buy Quantity", "3");
+	data28.put("Stock Count", "150");
+	data28.put("Intake Form", "");
+	data28.put("Default SKU / Identifier", "AST-AMN-ADD-904");
+	data28.put("Condition Treated", "");
+	data28.put("Restrict Multiple Active Prescriptions", "No");
+	data28.put("Pricing Type", "Single Item");
+	data28.put("Intro Price", "");
+	data28.put("Default Price", "9.49");
+	data28.put("Sale Price", "");
+	data28.put("Sale Start Date", "");
+	data28.put("Sales End Date", "");
+	data28.put("Lab Test", "No");
+
+	TreeMap<String, String> data29 = new TreeMap<String, String>();
+	data29.put("Product Name", "AsterTrace Headache Tracking Journal");
+	data29.put("Product Image", Paths.get(Image_Path, "AsterTrace Headache Tracking Journal.png").toString());
+	data29.put("Description", "A fictional headache tracking journal for testing optional add-on purchases with AsterMigraNova Migraine Wellness Tablets, including quantity limits, inventory tracking, and checkout totals.");
+	data29.put("Product Type", "Add-On");
+	data29.put("Category", "Migraine Neurological Care Products");
+	data29.put("Visibility", "Public");
+	data29.put("Minimum Buy Quantity", "1");
+	data29.put("Maximum Buy Quantity", "3");
+	data29.put("Stock Count", "160");
+	data29.put("Intake Form", "");
+	data29.put("Default SKU / Identifier", "AST-AMN-ADD-905");
+	data29.put("Condition Treated", "");
+	data29.put("Restrict Multiple Active Prescriptions", "No");
+	data29.put("Pricing Type", "Single Item");
+	data29.put("Intro Price", "");
+	data29.put("Default Price", "6.99");
+	data29.put("Sale Price", "");
+	data29.put("Sale Start Date", "");
+	data29.put("Sales End Date", "");
+	data29.put("Lab Test", "No");
+
+
 return new Object[][] {/*
 	{ data6 },
 	{ data7 },
@@ -1296,8 +1362,8 @@ return new Object[][] {/*
 	{ data9 },
 	{ data10 },
 	{ data11 },
-	{ data12 }, */
-	{ data13 }, /*
+	{ data12 }, 
+	{ data13 }, 
 	{ data14 },
 	{ data15 },
 	{ data16 },
@@ -1308,7 +1374,11 @@ return new Object[][] {/*
 	{ data21 },
 	{ data22 },
 	{ data23 },
-	{ data24 }  */};
+	{ data24 }  
+	{ data27 },    
+	{ data28 },   */
+	{ data29 }   
+};
 
 }
 
@@ -1375,7 +1445,6 @@ public Object[][] combined_data_provider(){
 
 	return Combined_Data.toArray(new Object[Combined_Data.size()][3]);
 }
-
 
 
 
@@ -1869,8 +1938,6 @@ public void Category_Add(TreeMap<String, String> data) throws Exception {
 }
 	   
    
-	
-
 @Test(dataProvider="combined_data_provider")
 public void Product_Add(TreeMap<String, String> Category_Create_Data, TreeMap<String, String> Lab_Test_Create_Data, TreeMap<String, String> Product_data) throws Exception{
 
@@ -1897,6 +1964,7 @@ public void Product_Add(TreeMap<String, String> Category_Create_Data, TreeMap<St
 	String Sale_Start_Date = Product_data.get("Sale Start Date");
 	String Sales_End_Date = Product_data.get("Sales End Date");
 	String Lab_Test = Lab_Test_Create_Data.get("Lab Test Name");
+	Boolean Add_On_Product = Product_Type.equalsIgnoreCase("Add-On");
 
 	int step = 1;
 
@@ -1953,29 +2021,30 @@ public void Product_Add(TreeMap<String, String> Category_Create_Data, TreeMap<St
 			Inputs = p.Product_Add_Form_Inputs(Product_form);
 		}
 
-		if(Inputs.size()<14){
-			throw new IllegalStateException("Expected 14 Product form inputs but found: " + Inputs.size());
+		if(Add_On_Product == false){
+
+			if(Inputs.size()<14){
+				throw new IllegalStateException("Expected 14 Product form inputs but found: " + Inputs.size());
+			}
+
+			// Existing Negative Validation
+			Negative_Validation_Check_for_Product_Add(Inputs, Category_Create_Data, Lab_Test_Create_Data, Product_data);
+
+			// Retrieve Fields After Negative Validation Reset
+			Inputs = p.Product_Add_Form_Inputs(p.Form());
 		}
+		else{
 
-		// Existing Negative Validation
-		Negative_Validation_Check_for_Product_Add(Inputs, Category_Create_Data, Lab_Test_Create_Data, Product_data);
-
-		// Retrieve Fields After Negative Validation Reset
-		Inputs = p.Product_Add_Form_Inputs(p.Form());
+			System.out.println("ℹ️ Add-On Product will use the positive creation flow.");
+			Report_Listen.log_print_in_report().info("Add-On Product will use the positive creation flow.");
+		}
 
 		WebElement Product_Name_Input = Inputs.get(0);
 		WebElement Description_Input = p.Textarea_Description_Field();
 		WebElement Product_Type_Input = Inputs.get(1);
-		WebElement Product_Category_Input = Inputs.get(2);
-		WebElement Product_Visibility_Input = Inputs.get(3);
-		WebElement Min_Quantity_Input = Inputs.get(4);
-		WebElement Max_Quantity_Input = Inputs.get(5);
-		WebElement Stock_Input = Inputs.get(6);
-		WebElement Default_SKU = Inputs.get(7);
-		WebElement Condition_treated_Input = Inputs.get(8);
 
-		System.out.println("✅ Required Product Add form fields retrieved successfully.");
-		Report_Listen.log_print_in_report().pass("Required Product Add form fields retrieved successfully.");
+		System.out.println("✅ Product Name, Description and Product Type fields retrieved successfully.");
+		Report_Listen.log_print_in_report().pass("Product Name, Description and Product Type fields retrieved successfully.");
 
 		step++;
 
@@ -2011,23 +2080,86 @@ public void Product_Add(TreeMap<String, String> Category_Create_Data, TreeMap<St
 		System.out.println("🏷️ PRODUCT TYPE & CATEGORY");
 		System.out.println("Selecting Product Type : " + Product_Type);
 
-		Product_Type_Input.sendKeys(Product_Type);
+		String Add_On_Popup_XPath = "/ancestor::div[contains(@class,'ant-select-dropdown') and not(contains(@class,'ant-select-dropdown-hidden'))][1]//div[@class='rc-virtual-list-holder']";
+		String Add_On_Option_XPath = "//*[contains(concat(' ', normalize-space(@class), ' '), ' ant-select-item-option ') and not(contains(@class,'ant-select-item-option-disabled'))]";
+		String Add_On_Select_Content_XPath = "/ancestor::div[contains(concat(' ', normalize-space(@class), ' '), ' ant-select-content ')][1]";
+		String Add_On_Selected_Value_XPath = Add_On_Select_Content_XPath + "[normalize-space(.)!='' and not(.//*[contains(concat(' ', normalize-space(@class), ' '), ' ant-select-placeholder ')])]";
 
-		WebElement Prod_type_list = p.First_Virtual_List_holder();
-		List<WebElement> Prod_type_list_options = Prod_type_list.findElements(By.xpath(".//*[contains(@class,'ant-select-item-option')]"));
+		if(Add_On_Product == true){
 
-		for(WebElement option : Prod_type_list_options){
+			Product_form = p.Form();
+			WebElement Product_Type_Dropdown = Product_form.findElement(By.xpath(".//input[@id='type']" + Add_On_Select_Content_XPath));
+			rp.movetoelement(Product_Type_Dropdown);
+			Product_Type_Dropdown.click();
 
-			if(option.getText().trim().equalsIgnoreCase(Product_Type)){
+			WebElement Add_On_Option = rp.wait_for_presence_of_theElement(By.xpath("//*[@id='type_list']" + Add_On_Popup_XPath + Add_On_Option_XPath + "[normalize-space(.)='Add-On']"));
+			rp.wait_for_theElement_to_be_clickable(Add_On_Option);
+			rp.movetoelement(Add_On_Option);
+			Add_On_Option.click();
 
-				rp.movetoelement(option);
-				option.click();
+		}
+		else{
 
-				System.out.println("✅ Product Type selected: " + Product_Type);
-				Report_Listen.log_print_in_report().pass("Product Type selected successfully: " + Product_Type);
+			Product_Type_Input.sendKeys(Product_Type);
 
-				break;
+			WebElement Prod_type_list = p.First_Virtual_List_holder();
+			List<WebElement> Prod_type_list_options = Prod_type_list.findElements(By.xpath(".//*[contains(@class,'ant-select-item-option')]"));
+
+			for(WebElement option : Prod_type_list_options){
+
+				if(option.getText().trim().equalsIgnoreCase(Product_Type)){
+
+					rp.movetoelement(option);
+					option.click();
+
+					System.out.println("✅ Product Type selected: " + Product_Type);
+					Report_Listen.log_print_in_report().pass("Product Type selected successfully: " + Product_Type);
+
+					break;
+				}
 			}
+
+		}
+
+		WebElement Product_Category_Input;
+		WebElement Product_Visibility_Input;
+		WebElement Min_Quantity_Input;
+		WebElement Max_Quantity_Input;
+		WebElement Stock_Input;
+		WebElement Default_SKU;
+
+		if(Add_On_Product == true){
+
+			Product_form = p.Form();
+
+			WebElement Selected_Product_Type = Product_form.findElement(By.xpath(".//input[@id='type' and @aria-expanded='false']" + Add_On_Selected_Value_XPath));
+			rp.wait_for_theElement(Selected_Product_Type);
+
+			String Actual_Product_Type = Selected_Product_Type.getText().trim();
+
+			if(Product_Type.equalsIgnoreCase(Actual_Product_Type) == false){
+				throw new IllegalStateException("Product Type mismatch. Expected: " + Product_Type + " | Actual: " + Actual_Product_Type);
+			}
+
+			System.out.println("✅ Product Type selected: " + Actual_Product_Type);
+			Report_Listen.log_print_in_report().pass("Product Type selected successfully: " + Actual_Product_Type);
+
+			Product_form = p.Form();
+			Product_Category_Input = Product_form.findElement(By.id("categories"));
+			Product_Visibility_Input = Product_form.findElement(By.id("visibility"));
+			Min_Quantity_Input = Product_form.findElement(By.id("min_buy_qty"));
+			Max_Quantity_Input = Product_form.findElement(By.id("max_buy_qty"));
+			Stock_Input = Product_form.findElement(By.id("stock"));
+			Default_SKU = Product_form.findElement(By.id("sku"));
+		}
+		else{
+
+			Product_Category_Input = Inputs.get(2);
+			Product_Visibility_Input = Inputs.get(3);
+			Min_Quantity_Input = Inputs.get(4);
+			Max_Quantity_Input = Inputs.get(5);
+			Stock_Input = Inputs.get(6);
+			Default_SKU = Inputs.get(7);
 		}
 
 		// Product Category Selection
@@ -2035,21 +2167,37 @@ public void Product_Add(TreeMap<String, String> Category_Create_Data, TreeMap<St
 
 		Product_Category_Input.sendKeys(Category);
 
-		WebElement Categories_type_list = p.Thrid_Virtual_List_holder();
-		List<WebElement> Categories_type_list_options = Categories_type_list.findElements(By.xpath(".//*[contains(@class,'ant-select-item-option')]"));
+		if(Add_On_Product == true){
 
-		for(WebElement option : Categories_type_list_options){
+			String Category_Option_Text = org.openqa.selenium.support.ui.Quotes.escape(Category);
+			WebElement Category_Option = rp.wait_for_presence_of_theElement(By.xpath("//*[@id='categories_list']" + Add_On_Popup_XPath + Add_On_Option_XPath + "[normalize-space(.)=" + Category_Option_Text + "]"));
+			rp.wait_for_theElement_to_be_clickable(Category_Option);
+			rp.movetoelement(Category_Option);
+			Category_Option.click();
 
-			if(option.getText().trim().equalsIgnoreCase(Category)){
+			System.out.println("✅ Product Category selected: " + Category);
+			Report_Listen.log_print_in_report().pass("Product Category selected successfully: " + Category);
 
-				rp.movetoelement(option);
-				option.click();
+		}
+		else{
 
-				System.out.println("✅ Product Category selected: " + Category);
-				Report_Listen.log_print_in_report().pass("Product Category selected successfully: " + Category);
+			WebElement Categories_type_list = p.Thrid_Virtual_List_holder();
+			List<WebElement> Categories_type_list_options = Categories_type_list.findElements(By.xpath(".//*[contains(@class,'ant-select-item-option')]"));
 
-				break;
+			for(WebElement option : Categories_type_list_options){
+
+				if(option.getText().trim().equalsIgnoreCase(Category)){
+
+					rp.movetoelement(option);
+					option.click();
+
+					System.out.println("✅ Product Category selected: " + Category);
+					Report_Listen.log_print_in_report().pass("Product Category selected successfully: " + Category);
+
+					break;
+				}
 			}
+
 		}
 
 		step++;
@@ -2061,26 +2209,61 @@ public void Product_Add(TreeMap<String, String> Category_Create_Data, TreeMap<St
 		System.out.println("👁️ PRODUCT VISIBILITY");
 		System.out.println("Selecting Product Visibility : " + Visibility);
 
-		Product_Visibility_Input.sendKeys(Visibility);
+		if(Add_On_Product == true){
 
-		WebElement Product_Visibility_list = p.Second_Virtual_List_holder();
-		List<WebElement> Product_Visibility_list_options = Product_Visibility_list.findElements(By.xpath(".//*[contains(@class,'ant-select-item-option')]"));
+			WebElement Visibility_Dropdown = p.Form().findElement(By.xpath(".//input[@id='visibility']" + Add_On_Select_Content_XPath));
+			rp.movetoelement(Visibility_Dropdown);
+			Visibility_Dropdown.click();
 
-		for(WebElement option : Product_Visibility_list_options){
+			String Visibility_Option_Text = org.openqa.selenium.support.ui.Quotes.escape(Visibility);
+			WebElement Visibility_Option = rp.wait_for_presence_of_theElement(By.xpath("//*[@id='visibility_list']" + Add_On_Popup_XPath + Add_On_Option_XPath + "[normalize-space(.)=" + Visibility_Option_Text + "]"));
+			rp.wait_for_theElement_to_be_clickable(Visibility_Option);
+			rp.movetoelement(Visibility_Option);
+			Visibility_Option.click();
 
-			if(option.getText().trim().contains(Visibility)){
+			System.out.println("✅ Product Visibility selected: " + Visibility);
+			Report_Listen.log_print_in_report().pass("Product Visibility selected successfully: " + Visibility);
 
-				rp.movetoelement(option);
-				option.click();
+		}
+		else{
 
-				System.out.println("✅ Product Visibility selected: " + Visibility);
-				Report_Listen.log_print_in_report().pass("Product Visibility selected successfully: " + Visibility);
+			Product_Visibility_Input.sendKeys(Visibility);
 
-				break;
+			WebElement Product_Visibility_list = p.Second_Virtual_List_holder();
+			List<WebElement> Product_Visibility_list_options = Product_Visibility_list.findElements(By.xpath(".//*[contains(@class,'ant-select-item-option')]"));
+
+			for(WebElement option : Product_Visibility_list_options){
+
+				if(option.getText().trim().contains(Visibility)){
+
+					rp.movetoelement(option);
+					option.click();
+
+					System.out.println("✅ Product Visibility selected: " + Visibility);
+					Report_Listen.log_print_in_report().pass("Product Visibility selected successfully: " + Visibility);
+
+					break;
+				}
 			}
+
 		}
 
 		step++;
+
+		if(Add_On_Product == true){
+
+			WebElement Selected_Category = rp.wait_for_presence_of_theElement(By.xpath("//form//input[@id='categories' and @aria-expanded='false']" + Add_On_Selected_Value_XPath));
+			rp.wait_for_theElement(Selected_Category);
+			String Actual_Category = Selected_Category.getText().trim();
+
+			WebElement Selected_Visibility = rp.wait_for_presence_of_theElement(By.xpath("//form//input[@id='visibility' and @aria-expanded='false']" + Add_On_Selected_Value_XPath));
+			rp.wait_for_theElement(Selected_Visibility);
+			String Actual_Visibility = Selected_Visibility.getText().trim();
+
+			if(Category.equalsIgnoreCase(Actual_Category) == false || Visibility.equalsIgnoreCase(Actual_Visibility) == false){
+				throw new IllegalStateException("Add-On Category or Visibility mismatch. Expected: " + Category + " / " + Visibility + " | Actual: " + Actual_Category + " / " + Actual_Visibility);
+			}
+		}
 
 		// Product Inventory
 		Report_Listen.log_print_in_report().info("──────────────────── 📦 PRODUCT INVENTORY ────────────────────");
@@ -2162,36 +2345,57 @@ public void Product_Add(TreeMap<String, String> Category_Create_Data, TreeMap<St
 		System.out.println("Step " + step + ": Entering SKU and Condition Treated.");
 
 		Default_SKU.sendKeys(Default_SKU_Identifier);
-		Condition_treated_Input.sendKeys(Condition_Treated);
 
-		WebElement Condition_treated_list;
+		if(Add_On_Product == false || Condition_Treated.isBlank() == false){
 
-		if(Product_Type.equalsIgnoreCase("Prescription")){
-			Condition_treated_list = p.Fifth_Virtual_List_holder();
+			WebElement Condition_treated_Input;
+
+			if(Add_On_Product == true){
+				Condition_treated_Input = p.Form().findElement(By.id("condition_treated"));
+			}
+			else{
+				Condition_treated_Input = Inputs.get(8);
+			}
+
+			Condition_treated_Input.sendKeys(Condition_Treated);
+
+			WebElement Condition_treated_list;
+
+			if(Product_Type.equalsIgnoreCase("Prescription")){
+				Condition_treated_list = p.Fifth_Virtual_List_holder();
+			}
+			else if(Add_On_Product == true){
+				Condition_treated_list = rp.wait_for_presence_of_theElement(By.xpath("//*[@id='condition_treated_list']" + Add_On_Popup_XPath));
+			}
+			else{
+				Condition_treated_list = p.Fourth_Virtual_List_holder();
+			}
+
+			List<WebElement> Condition_treated_list_options = Condition_treated_list.findElements(By.xpath(".//*[contains(@class,'ant-select-item-option')]"));
+
+			for(WebElement option : Condition_treated_list_options){
+
+				if(option.getText().trim().contains(Condition_Treated)){
+
+					rp.movetoelement(option);
+					option.click();
+
+					System.out.println("✅ Condition Treated selected: " + Condition_Treated);
+					Report_Listen.log_print_in_report().pass("Condition Treated selected successfully: " + Condition_Treated);
+
+					break;
+				}
+			}
+
+			Report_Listen.log_print_in_report().pass("Product SKU and Condition Treated entered successfully.");
 		}
 		else{
-			Condition_treated_list = p.Fourth_Virtual_List_holder();
-		}
 
-		List<WebElement> Condition_treated_list_options = Condition_treated_list.findElements(By.xpath(".//*[contains(@class,'ant-select-item-option')]"));
-
-		for(WebElement option : Condition_treated_list_options){
-
-			if(option.getText().trim().contains(Condition_Treated)){
-
-				rp.movetoelement(option);
-				option.click();
-
-				System.out.println("✅ Condition Treated selected: " + Condition_Treated);
-				Report_Listen.log_print_in_report().pass("Condition Treated selected successfully: " + Condition_Treated);
-
-				break;
-			}
+			System.out.println("Condition Treated : Left blank for Add-On");
+			Report_Listen.log_print_in_report().info("Condition Treated left blank for Add-On Product.");
 		}
 
 		System.out.println("Default SKU : " + Default_SKU_Identifier);
-
-		Report_Listen.log_print_in_report().pass("Product SKU and Condition Treated entered successfully.");
 
 		step++;
 
@@ -2203,7 +2407,17 @@ public void Product_Add(TreeMap<String, String> Category_Create_Data, TreeMap<St
 		System.out.println("Step " + step + ": Configuring Product Pricing.");
 		System.out.println("Pricing Type : " + Pricing_Type);
 
-		Product_Pricing_Type_Selector(Pricing_Type);
+		if(Add_On_Product == true && Pricing_Type.equalsIgnoreCase("Single Item")){
+
+			List<WebElement> Single_Item_Options = p.Pricing_Section().findElements(By.xpath(".//label[.//input[@type='radio' and @value='single']]"));
+
+			if(Single_Item_Options.size()>0 && Single_Item_Options.get(0).isDisplayed() == true){
+				Product_Pricing_Type_Selector(Pricing_Type);
+			}
+		}
+		else{
+			Product_Pricing_Type_Selector(Pricing_Type);
+		}
 
 		// Variant Based Pricing
 		if(Pricing_Type.equalsIgnoreCase("Variant Based")){
@@ -2252,40 +2466,48 @@ public void Product_Add(TreeMap<String, String> Category_Create_Data, TreeMap<St
 
 			Report_Listen.log_print_in_report().pass("Single Item pricing details entered successfully.");
 
-			// Preserve Existing Sale Date Picker Flow
-			Report_Listen.log_print_in_report().info("──────────────────── 📅 SALE DATE CONFIGURATION ────────────────────");
+			if(Add_On_Product == false || (Sale_Price!=null && Sale_Price.isBlank() == false)){
 
-			System.out.println();
-			System.out.println("📅 SALE DATE CONFIGURATION");
-			System.out.println("DataProvider Start Date : " + Sale_Start_Date);
-			System.out.println("DataProvider End Date   : " + Sales_End_Date);
+				// Preserve Existing Sale Date Picker Flow
+				Report_Listen.log_print_in_report().info("──────────────────── 📅 SALE DATE CONFIGURATION ────────────────────");
 
-			WebElement Sales_Start_Date_Input = Pricing_Section.findElement(By.id("sale_start_date"));
+				System.out.println();
+				System.out.println("📅 SALE DATE CONFIGURATION");
+				System.out.println("DataProvider Start Date : " + Sale_Start_Date);
+				System.out.println("DataProvider End Date   : " + Sales_End_Date);
 
-			rp.movetoelement(Sales_Start_Date_Input);
-			Sales_Start_Date_Input.click();
+				WebElement Sales_Start_Date_Input = Pricing_Section.findElement(By.id("sale_start_date"));
 
-			WebElement Today_Button = p.Today_Button_Calender("First");
+				rp.movetoelement(Sales_Start_Date_Input);
+				Sales_Start_Date_Input.click();
 
-			rp.movetoelement(Today_Button);
-			Thread.sleep(800);
-			Today_Button.click();
+				WebElement Today_Button = p.Today_Button_Calender("First");
 
-			WebElement Sales_End_Date_Input = Pricing_Section.findElement(By.id("sale_end_date"));
+				rp.movetoelement(Today_Button);
+				Thread.sleep(800);
+				Today_Button.click();
 
-			rp.movetoelement(Sales_End_Date_Input);
-			Sales_End_Date_Input.click();
+				WebElement Sales_End_Date_Input = Pricing_Section.findElement(By.id("sale_end_date"));
 
-			WebElement Second_Today_Button = p.Today_Button_Calender("second");
+				rp.movetoelement(Sales_End_Date_Input);
+				Sales_End_Date_Input.click();
 
-			rp.movetoelement(Second_Today_Button);
-			Thread.sleep(800);
-			Second_Today_Button.click();
+				WebElement Second_Today_Button = p.Today_Button_Calender("second");
 
-			System.out.println("Selected Start Date : " + Sales_Start_Date_Input.getAttribute("value"));
-			System.out.println("Selected End Date   : " + Sales_End_Date_Input.getAttribute("value"));
+				rp.movetoelement(Second_Today_Button);
+				Thread.sleep(800);
+				Second_Today_Button.click();
 
-			Report_Listen.log_print_in_report().pass("Single Item sale dates configured using existing calendar selection.");
+				System.out.println("Selected Start Date : " + Sales_Start_Date_Input.getAttribute("value"));
+				System.out.println("Selected End Date   : " + Sales_End_Date_Input.getAttribute("value"));
+
+				Report_Listen.log_print_in_report().pass("Single Item sale dates configured using existing calendar selection.");
+			}
+			else{
+
+				System.out.println("Sale Dates : Left blank for Add-On");
+				Report_Listen.log_print_in_report().info("Sale dates left blank for Add-On Product.");
+			}
 		}
 
 		step++;
@@ -2358,6 +2580,30 @@ public void Product_Add(TreeMap<String, String> Category_Create_Data, TreeMap<St
 			throw new IllegalStateException("Created Product not found in Product List: " + Product_Name);
 		}
 
+		if(Add_On_Product == true){
+
+			WebElement Edit_Button = Product_Cell.get(0).findElement(By.xpath("./..//td[7]//a"));
+			rp.movetoelement(Edit_Button);
+			Edit_Button.click();
+
+			p.Form();
+			WebElement Saved_Product_Type = rp.wait_for_presence_of_theElement(By.xpath("//form//input[@id='type' and @aria-expanded='false']" + Add_On_Selected_Value_XPath));
+			rp.wait_for_theElement(Saved_Product_Type);
+			String Actual_Product_Type = Saved_Product_Type.getText().trim();
+
+			System.out.println("Expected Product Type : " + Product_Type);
+			System.out.println("Actual Product Type   : " + Actual_Product_Type);
+
+			if(Product_Type.equalsIgnoreCase(Actual_Product_Type) == false){
+				throw new IllegalStateException("Saved Product Type mismatch. Expected: " + Product_Type + " | Actual: " + Actual_Product_Type);
+			}
+
+			Report_Listen.log_print_in_report().pass("Saved Product Type verified successfully: " + Actual_Product_Type);
+
+			Side_Menu_Navigation("Catalog");
+			p.Product_Add_Button();
+		}
+
 		System.out.println("Actual : Matching Product found");
 		System.out.println("Result : PASS");
 
@@ -2384,10 +2630,6 @@ public void Product_Add(TreeMap<String, String> Category_Create_Data, TreeMap<St
 		throw e;
 	}
 }
-
-
-
-
 
 public void Product_Pricing_Type_Selector(String Pricing_Type){
 

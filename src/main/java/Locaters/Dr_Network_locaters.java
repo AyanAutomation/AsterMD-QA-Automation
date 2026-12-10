@@ -48,9 +48,9 @@ public class Dr_Network_locaters extends Repeat {
     @FindBy(id="sendBtn")
 	private WebElement Send_Button; 
     @FindBy(xpath="//a[contains(@href,'/auth/login')]")
-	private WebElement Signin_with_Google_Button; /*
-    @FindBy(xpath="")
-	private WebElement ; 
+	private WebElement Signin_with_Google_Button; 
+    @FindBy(xpath="//a[contains(@href,'/auth/logout')]")
+	private WebElement simulator_logout_button; /*
     @FindBy(xpath="")
 	private WebElement ; 
     @FindBy(xpath="")
@@ -248,10 +248,10 @@ public class Dr_Network_locaters extends Repeat {
 		return Send_Button;}
 		public WebElement Signin_with_Google_Button(){
 		wait_for_theElement(Signin_with_Google_Button);
-		return Signin_with_Google_Button;} /*
+		return Signin_with_Google_Button;} 
+		public WebElement simulator_logout_button(){
+		return simulator_logout_button;} /*
 		public WebElement (){
-		wait_for_theElement();
-		return ;} public WebElement (){
 		wait_for_theElement();
 		return ;}
 		public WebElement (){
