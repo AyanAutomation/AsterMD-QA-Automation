@@ -47,7 +47,7 @@ public class Treatment_Module_Locaters extends Repeat{
     private WebElement Admin_Patient_Weight;
     @FindBy(xpath="//div[@id='patient-details']//span[normalize-space()='Medications']/following-sibling::span[1]")
     private WebElement Admin_Patient_Medications;
-    @FindBy(xpath="(//div[@class='ant-card-body'])[1]//div[contains(@class,'ant-row css')]//div[contains(@class,'mb-20 ant-flex css') and contains(@style,'gap: ')]")
+    @FindBy(xpath="(//div[@class='ant-card-body'])[1]//div[contains(@class,'ant-row css')]//div[contains(@class,'mb-20 ant-flex css') and contains(@style,'gap: ') and .//span[contains(@class,'text-muted font-') and contains(@class,'__detailLabel')]]")
 	private List<WebElement> Admin_Patient_Details_Rows;
     @FindBy(xpath="//div[@class='ant-card-body']")
 	private List<WebElement> Treatment_Details_cards ; 
@@ -258,7 +258,7 @@ public class Treatment_Module_Locaters extends Repeat{
 	public List<WebElement> Admin_Patient_Details_Rows(){
 	return Admin_Patient_Details_Rows;}
 	public List<WebElement> Admin_Patient_Details_Rows(WebElement Patient_Details_Card){
-	List<WebElement> Admin_Patient_Details_Rows = Patient_Details_Card.findElements(By.xpath(".//div[contains(@class,'ant-row css')]//div[contains(@class,'mb-20 ant-flex css') and contains(@style,'gap: ')]"));
+	List<WebElement> Admin_Patient_Details_Rows = Patient_Details_Card.findElements(By.xpath(".//div[contains(@class,'ant-row css')]//div[contains(@class,'mb-20 ant-flex css') and contains(@style,'gap: ') and .//span[contains(@class,'text-muted font-') and contains(@class,'__detailLabel')]]"));
 	return Admin_Patient_Details_Rows;}
 	public WebElement Admin_Patient_Details_Label(WebElement Patient_Details_Row){
 	WebElement Admin_Patient_Details_Label = Patient_Details_Row.findElement(By.xpath(".//span[contains(@class,'text-muted font-') and contains(@class,'__detailLabel')]"));

@@ -1354,6 +1354,72 @@ data13.put("Lab Test", "No");
 	data29.put("Sales End Date", "");
 	data29.put("Lab Test", "No");
 
+	TreeMap<String, String> data30 = new TreeMap<String, String>();
+	data30.put("Product Name", "AsterHush Noise-Reducing Ear Plugs");
+	data30.put("Product Image", Paths.get(Image_Path, "AsterHush Noise-Reducing Ear Plugs.png").toString());
+	data30.put("Description", "A fictional noise-reducing ear plug set for testing optional add-on purchases with AsterMigraNova Migraine Wellness Tablets, including quantity limits, stock tracking, and checkout totals.");
+	data30.put("Product Type", "Add-On");
+	data30.put("Category", "Migraine Neurological Care Products");
+	data30.put("Visibility", "Public");
+	data30.put("Minimum Buy Quantity", "1");
+	data30.put("Maximum Buy Quantity", "3");
+	data30.put("Stock Count", "200");
+	data30.put("Intake Form", "");
+	data30.put("Default SKU / Identifier", "AST-AMN-ADD-906");
+	data30.put("Condition Treated", "");
+	data30.put("Restrict Multiple Active Prescriptions", "No");
+	data30.put("Pricing Type", "Single Item");
+	data30.put("Intro Price", "");
+	data30.put("Default Price", "5.99");
+	data30.put("Sale Price", "");
+	data30.put("Sale Start Date", "");
+	data30.put("Sales End Date", "");
+	data30.put("Lab Test", "No");
+
+	TreeMap<String, String> data31 = new TreeMap<String, String>();
+	data31.put("Product Name", "AsterMint Cooling Temple Roll-On");
+	data31.put("Product Image", Paths.get(Image_Path, "AsterMint Cooling Temple Roll-On.png").toString());
+	data31.put("Description", "A fictional cooling temple roll-on for testing optional add-on purchases with AsterMigraNova Migraine Wellness Tablets, including add-on selection, inventory tracking, and checkout totals.");
+	data31.put("Product Type", "Add-On");
+	data31.put("Category", "Migraine Neurological Care Products");
+	data31.put("Visibility", "Public");
+	data31.put("Minimum Buy Quantity", "1");
+	data31.put("Maximum Buy Quantity", "3");
+	data31.put("Stock Count", "140");
+	data31.put("Intake Form", "");
+	data31.put("Default SKU / Identifier", "AST-AMN-ADD-907");
+	data31.put("Condition Treated", "");
+	data31.put("Restrict Multiple Active Prescriptions", "No");
+	data31.put("Pricing Type", "Single Item");
+	data31.put("Intro Price", "");
+	data31.put("Default Price", "8.49");
+	data31.put("Sale Price", "");
+	data31.put("Sale Start Date", "");
+	data31.put("Sales End Date", "");
+	data31.put("Lab Test", "No");
+
+	TreeMap<String, String> data32 = new TreeMap<String, String>();
+	data32.put("Product Name", "AsterGrip Acupressure Wristband");
+	data32.put("Product Image", Paths.get(Image_Path, "AsterGrip Acupressure Wristband.png").toString());
+	data32.put("Description", "A fictional acupressure wristband pair for testing optional add-on purchases with AsterMigraNova Migraine Wellness Tablets, including quantity limits, inventory tracking, and checkout totals.");
+	data32.put("Product Type", "Add-On");
+	data32.put("Category", "Migraine Neurological Care Products");
+	data32.put("Visibility", "Public");
+	data32.put("Minimum Buy Quantity", "1");
+	data32.put("Maximum Buy Quantity", "3");
+	data32.put("Stock Count", "110");
+	data32.put("Intake Form", "");
+	data32.put("Default SKU / Identifier", "AST-AMN-ADD-908");
+	data32.put("Condition Treated", "");
+	data32.put("Restrict Multiple Active Prescriptions", "No");
+	data32.put("Pricing Type", "Single Item");
+	data32.put("Intro Price", "");
+	data32.put("Default Price", "10.99");
+	data32.put("Sale Price", "");
+	data32.put("Sale Start Date", "");
+	data32.put("Sales End Date", "");
+	data32.put("Lab Test", "No");
+
 
 return new Object[][] {/*
 	{ data6 },
@@ -1376,8 +1442,11 @@ return new Object[][] {/*
 	{ data23 },
 	{ data24 }  
 	{ data27 },    
-	{ data28 },   */
-	{ data29 }   
+	{ data28 },   
+	{ data29 },
+	{ data30 },
+	{ data31 },  */
+	{ data32 }
 };
 
 }
@@ -2600,6 +2669,7 @@ public void Product_Add(TreeMap<String, String> Category_Create_Data, TreeMap<St
 
 			Report_Listen.log_print_in_report().pass("Saved Product Type verified successfully: " + Actual_Product_Type);
 
+			d.navigate().to(Target_url);
 			Side_Menu_Navigation("Catalog");
 			p.Product_Add_Button();
 		}
