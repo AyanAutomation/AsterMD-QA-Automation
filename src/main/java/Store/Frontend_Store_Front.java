@@ -1166,15 +1166,15 @@ public class Frontend_Store_Front extends Patient_Module {
 		{ Patient_7 },
 		{ Patient_8 },  
 		{ Patient_9 },    
-		{ Patient_10 },    */
-		{ Patient_11 },   /*
-		{ Patient_12 },
+		{ Patient_10 },    
+		{ Patient_11 },    
+		{ Patient_12 },   
 		{ Patient_13 },
-		{ Patient_14 },
+		{ Patient_14 },  
 		{ Patient_15 },
 		{ Patient_16 },
-		{ Patient_17 },
-		{ Patient_18 },
+		{ Patient_17 },   */
+		{ Patient_18 },  /*
 		{ Patient_19 },
 		{ Patient_20 }, 
 		{ Patient_21 },  
@@ -1636,10 +1636,10 @@ public class Frontend_Store_Front extends Patient_Module {
 		{ Product_14 },  
 		{ Product_15 },  */
 		
-		{ Product_21 },  /*
+		{ Product_21 },   /*
 		
 		{ Product_22 },  
-		{ Product_23 }, 
+		{ Product_23 },  
 		{ Product_24 },
 		
 		{ Product_25 }, */
@@ -1824,9 +1824,9 @@ public Object[][] Patient_Details_Edit_Data(){
 
 	return new Object[][] { /*
 		{ Edit_Data_1 },
-		{ Edit_Data_2 }, */
-		{ Edit_Data_3 }, /*
-		{ Edit_Data_4 },
+		{ Edit_Data_2 }, 
+		{ Edit_Data_3 },   */
+		{ Edit_Data_4 },  /*
 		{ Edit_Data_5 },
 		{ Edit_Data_6 },
 		{ Edit_Data_7 },
@@ -2398,7 +2398,7 @@ public Object[][] Patient_Profile_Edit_Data(){
 
 		// Existing Checkout Error Check
 		List<WebElement> Retryable_Errors = p.Checkout_Retryable_Errors();
-		Boolean Checkout_Error = rp.check_element_visibility(Retryable_Errors, 2);
+		Boolean Checkout_Error = rp.check_element_visibility(Retryable_Errors, 1);
 
 		if(Checkout_Error && Attempt==1){
 
@@ -2414,7 +2414,7 @@ public Object[][] Patient_Profile_Edit_Data(){
 		p.Address_Field();
 
 		Retryable_Errors = p.Checkout_Retryable_Errors();
-		Checkout_Error = rp.check_element_visibility(Retryable_Errors, 2);
+		Checkout_Error = rp.check_element_visibility(Retryable_Errors, 1);
 
 		if(Checkout_Error){
 
@@ -2588,7 +2588,7 @@ public Object[][] Patient_Profile_Edit_Data(){
 		System.out.println("---------------- ORDER CONFIRMATION ----------------");
 
 		Retryable_Errors = p.Checkout_Retryable_Errors();
-		Checkout_Error = rp.check_element_visibility(Retryable_Errors, 3); 
+		Checkout_Error = rp.check_element_visibility(Retryable_Errors, 1);
        
 		if(Checkout_Error){
 
@@ -2641,7 +2641,7 @@ public Object[][] Patient_Profile_Edit_Data(){
 
 				Report_Listen.log_print_in_report().pass("Upsell offer " + Upsell_Count + " declined with No Thanks | Product: " + Product_Name);
 
-				Upsell_Visibility = rp.check_element_visibility(Upsell_No_Thanks_Buttons, 2);
+				Upsell_Visibility = rp.check_element_visibility(Upsell_No_Thanks_Buttons, 1);
 			}
 
 			try{

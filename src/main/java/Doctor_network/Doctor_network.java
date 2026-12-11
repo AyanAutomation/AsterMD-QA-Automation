@@ -44,7 +44,7 @@ public class Doctor_network extends Frontend_Store_Front{
 		System.out.println("Step 1 : Opening Doctor Network Simulator URL: " + url);
 		Report_Listen.log_print_in_report().info("<b>Step 1:</b> Open the Doctor Network Simulator URL: " + url);
 
-		Boolean check_for_already_present_in_simulator = rp.check_element_visibility(p.simulator_logout_button(), 8);
+		Boolean check_for_already_present_in_simulator = rp.check_element_visibility(p.simulator_logout_button(), 2);
 		
 		if(check_for_already_present_in_simulator==false) {
 			

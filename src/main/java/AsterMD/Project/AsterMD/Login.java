@@ -233,7 +233,7 @@ public void Google_Login(String Url, WebElement Sign_In_With_Google_Button, Stri
 	
 	
 	
-	Boolean Signin_option_Visibilty = rp.check_element_visibility(lg.Signin_Account_Suggestion, 8);
+	Boolean Signin_option_Visibilty = rp.check_element_visibility(lg.Signin_Account_Suggestion, 2);
 
 	if(Signin_option_Visibilty==true){
 		
