@@ -934,7 +934,16 @@ public void Patient_Details_Form_Filler(TreeMap<String, String> Patient_data) th
 	System.out.println("✅ New Email       = " + Email);
 	System.out.println();
 
-	if (!First_Name.equals(First_Name_Field.getDomProperty("value")) || !Middle_Name.equals(Middle_Name_Field.getDomProperty("value")) || !Last_Name.equals(Last_Name_Field.getDomProperty("value")) || !Email.equals(Email_Field.getDomProperty("value"))) {
+	if (!First_Name.equals(First_Name_Field.getDomProperty("value"))) {
+		throw new AssertionError("Patient Row " + Row_Number + ": Updated field values do not match the provided data.");
+	}
+	if (!Middle_Name.equals(Middle_Name_Field.getDomProperty("value"))) {
+		throw new AssertionError("Patient Row " + Row_Number + ": Updated field values do not match the provided data.");
+	}
+	if (!Last_Name.equals(Last_Name_Field.getDomProperty("value"))) {
+		throw new AssertionError("Patient Row " + Row_Number + ": Updated field values do not match the provided data.");
+	}
+	if (!Email.equals(Email_Field.getDomProperty("value"))) {
 		throw new AssertionError("Patient Row " + Row_Number + ": Updated field values do not match the provided data.");
 	}
 

@@ -2,7 +2,6 @@ package Vrio;
 
 import java.util.List;
 import java.util.TreeMap;
-import java.util.stream.IntStream;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
@@ -755,7 +754,7 @@ public Object[][] Product_Offer_Combined_Data(){
 	Object[][] Product_datas = Product_Module.Product_Create_Data();
 	Object[][] Offer_datas = Offer_Create_Data();
 
-	int n = IntStream.of(Product_datas.length, Offer_datas.length).min().orElse(0);
+	int n = Math.min(Product_datas.length, Offer_datas.length);
 
 	Object[][] combined_data = new Object[n][2];
 
@@ -778,7 +777,8 @@ public Object[][] Product_Campaign_Combined_Data(){
 	Object[][] Campaign_datas = Campaign_Create_Data();
 	Object[][] Offer_datas = Offer_Create_Data();
 
-	int n = IntStream.of(Product_datas.length, Campaign_datas.length, Offer_datas.length).min().orElse(0);
+	int Product_Campaign_Count = Math.min(Product_datas.length, Campaign_datas.length);
+	int n = Math.min(Product_Campaign_Count, Offer_datas.length);
 
 	Object[][] combined_data = new Object[n][3];
 

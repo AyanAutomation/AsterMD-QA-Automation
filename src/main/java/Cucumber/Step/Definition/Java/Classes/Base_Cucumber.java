@@ -21,7 +21,11 @@ public class Base_Cucumber {
 		String Browser = System.getProperty("Browser");
 		if (Browser == null || Browser.isBlank()) Browser = System.getProperty("Browsername");
 		if (Browser == null || Browser.isBlank()) Browser = f.Data_Fetcher("Browser");
-		Target_url = System.getProperty("url") != null ? System.getProperty("url") : f.Data_Fetcher("Url");
+		if (System.getProperty("url") != null) {
+			Target_url = System.getProperty("url");
+		} else {
+			Target_url = f.Data_Fetcher("Url");
+		}
 
 		if (Browser.equalsIgnoreCase("Chrome")) {
 			WebDriverManager.chromedriver().setup();

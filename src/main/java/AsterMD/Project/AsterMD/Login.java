@@ -21,8 +21,6 @@ public class Login extends Base {
 @Test
 public void login() throws IOException, InterruptedException {
 
-	int step = 1;
-	
 	Repeat rp= new Repeat(d);
 
 	try {
@@ -45,7 +43,7 @@ public void login() throws IOException, InterruptedException {
 		System.out.println("🧩 LOGIN LOCATOR INITIALIZATION");
 		System.out.println();
 
-		System.out.println("🔹 Step " + step + ": Initializing Login page locators.");
+		System.out.println("🔹 Step 1: Initializing Login page locators.");
 		System.out.println();
 
 		Login_Locaters lg = new Login_Locaters(d);
@@ -54,15 +52,13 @@ public void login() throws IOException, InterruptedException {
 		System.out.println("✅ Login page locator class initialized successfully.");
 		System.out.println();
 
-		step++;
-
 		Report_Listen.log_print_in_report().info("──────────────────── 🔑 LOGIN CREDENTIAL RETRIEVAL ────────────────────");
 		Report_Listen.log_print_in_report().info("<b>Action:</b> Initialize the Data Reader and retrieve the configured Login ID and Password.");
 
 		System.out.println("🔑 LOGIN CREDENTIAL RETRIEVAL");
 		System.out.println();
 
-		System.out.println("🔹 Step " + step + ": Retrieving configured login credentials.");
+		System.out.println("🔹 Step 2: Retrieving configured login credentials.");
 		System.out.println();
 
 		Data_Reader f = new Data_Reader();
@@ -74,8 +70,6 @@ public void login() throws IOException, InterruptedException {
 		System.out.println("✅ Login credentials retrieved successfully.");
 		System.out.println();
 
-		step++;
-
 		Report_Listen.log_print_in_report().info("──────────────────── 🌐 APPLICATION ACCESS ────────────────────");
 		Report_Listen.log_print_in_report().info("<b>Action:</b> Navigate to the configured AsterMD application URL.");
 		Report_Listen.log_print_in_report().info("<b>Target URL:</b> " + Target_url);
@@ -83,7 +77,7 @@ public void login() throws IOException, InterruptedException {
 		System.out.println("🌐 APPLICATION ACCESS");
 		System.out.println();
 
-		System.out.println("🔹 Step " + step + ": Navigating to application URL: " + Target_url);
+		System.out.println("🔹 Step 3: Navigating to application URL: " + Target_url);
 		System.out.println();
 
 		d.get(Target_url);
@@ -92,15 +86,13 @@ public void login() throws IOException, InterruptedException {
 		System.out.println("✅ Target application URL opened successfully.");
 		System.out.println();
 
-		step++;
-
 		Report_Listen.log_print_in_report().info("──────────────────── 🔎 LOGIN PAGE VERIFICATION ────────────────────");
 		Report_Listen.log_print_in_report().info("<b>Action:</b> Verify that the application has successfully landed on the Login page.");
 
 		System.out.println("🔎 LOGIN PAGE VERIFICATION");
 		System.out.println();
 
-		System.out.println("🔹 Step " + step + ": Verifying Login page.");
+		System.out.println("🔹 Step 4: Verifying Login page.");
 		System.out.println();
 
 		lg.Landed_in_Login_Page();
@@ -109,15 +101,13 @@ public void login() throws IOException, InterruptedException {
 		System.out.println("✅ Application successfully landed on the Login page.");
 		System.out.println();
 
-		step++;
-
 		Report_Listen.log_print_in_report().info("──────────────────── 👤 LOGIN ID ENTRY ────────────────────");
 		Report_Listen.log_print_in_report().info("<b>Action:</b> Enter the configured Login ID into the Login ID field.");
 
 		System.out.println("👤 LOGIN ID ENTRY");
 		System.out.println();
 
-		System.out.println("🔹 Step " + step + ": Entering configured Login ID.");
+		System.out.println("🔹 Step 5: Entering configured Login ID.");
 		System.out.println();
 
 		WebElement Login_ID_Field = lg.id_field();
@@ -127,15 +117,13 @@ public void login() throws IOException, InterruptedException {
 		System.out.println("✅ Login ID entered successfully.");
 		System.out.println();
 
-		step++;
-
 		Report_Listen.log_print_in_report().info("──────────────────── 🔒 PASSWORD ENTRY ────────────────────");
 		Report_Listen.log_print_in_report().info("<b>Action:</b> Enter the configured Password into the Password field.");
 
 		System.out.println("🔒 PASSWORD ENTRY");
 		System.out.println();
 
-		System.out.println("🔹 Step " + step + ": Entering configured Password.");
+		System.out.println("🔹 Step 6: Entering configured Password.");
 		System.out.println();
 
 		WebElement Password_Field = lg.password_field();
@@ -145,15 +133,13 @@ public void login() throws IOException, InterruptedException {
 		System.out.println("✅ Password entered successfully.");
 		System.out.println();
 
-		step++;
-
 		Report_Listen.log_print_in_report().info("──────────────────── 🚀 LOGIN SUBMISSION ────────────────────");
 		Report_Listen.log_print_in_report().info("<b>Action:</b> Click the Login button to submit the authentication request.");
 
 		System.out.println("🚀 LOGIN SUBMISSION");
 		System.out.println();
 
-		System.out.println("🔹 Step " + step + ": Clicking the Login button.");
+		System.out.println("🔹 Step 7: Clicking the Login button.");
 		System.out.println();
 
 		WebElement Login_Button = lg.Login_button();
@@ -163,15 +149,13 @@ public void login() throws IOException, InterruptedException {
 		System.out.println("✅ Login button clicked successfully.");
 		System.out.println();
 
-		step++;
-
 		Report_Listen.log_print_in_report().info("──────────────────── ✅ LOGIN RESULT VERIFICATION ────────────────────");
 		Report_Listen.log_print_in_report().info("<b>Action:</b> Verify successful authentication using the post-login confirmation.");
 
 		System.out.println("✅ LOGIN RESULT VERIFICATION");
 		System.out.println();
 
-		System.out.println("🔹 Step " + step + ": Verifying successful login confirmation.");
+		System.out.println("🔹 Step 8: Verifying successful login confirmation.");
 		System.out.println();
         WebElement Authentication_Code_Page =lg.Authentication_Code_Page();
         rp.wait_for_invisibilty_of_theElement(Authentication_Code_Page); 

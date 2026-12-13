@@ -8,8 +8,6 @@ import java.util.Set;
 import org.openqa.selenium.NoSuchElementException;
 import java.util.TreeMap;
 import java.util.TreeSet;
-import java.util.function.BiConsumer;
-import java.util.stream.IntStream;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
@@ -3569,7 +3567,7 @@ public Object[][] Patient_Portal_Combined_Data(){
 	Object[][] Patient_Portal_datas = Patient_Portal_Create_Data();
 	Object[][] FAQ_Section_datas = FAQ_Section_Create_Data();
 
-	int n = IntStream.of(Patient_Portal_datas.length, FAQ_Section_datas.length).min().orElse(0);
+	int n = Math.min(Patient_Portal_datas.length, FAQ_Section_datas.length);
 
 	Object[][] combined_data = new Object[n][2];
 
@@ -3747,26 +3745,35 @@ public void Channel_Add(TreeMap<String, String> Channel_data) throws Exception{
 	Report_Listen.log_print_in_report().info("Expected Channel: " + Channel_Name);
 	
 	List<WebElement> Card_texts = p.First_channel_card_text_in_list();
-	boolean Channel_Found = false;
-	
-	for(WebElement Card_text : Card_texts){
-		
-		String Text = Card_text.getText().trim();
-		
-		if(Text.contains(Channel_Name)){
-			Channel_Found = true;
 
-			System.out.println("Actual   : " + Text);
-			System.out.println("Result   : PASS");
+	Channel_Loop:{
 
-			Report_Listen.log_print_in_report().info("Actual Channel: " + Text);
-			Report_Listen.log_print_in_report().pass("Result: PASS - Created Channel found in Channel list.");
+		for(WebElement Card_text : Card_texts){
 
-			break;
+			String Text = Card_text.getText().trim();
+
+			if(Text.contains(Channel_Name)){
+
+				System.out.println("Actual   : " + Text);
+				System.out.println("Result   : PASS");
+
+				Report_Listen.log_print_in_report().info("Actual Channel: " + Text);
+				Report_Listen.log_print_in_report().pass("Result: PASS - Created Channel found in Channel list.");
+
+				System.out.println();
+				System.out.println("============================================================");
+				System.out.println("              CHANNEL CREATION COMPLETED");
+				System.out.println("============================================================");
+				System.out.println("Channel : " + Channel_Name);
+				System.out.println("Result  : PASS");
+				System.out.println();
+
+				Report_Listen.log_print_in_report().info("---------------- CHANNEL CREATION COMPLETED ----------------");
+				Report_Listen.log_print_in_report().pass("Result: PASS - Channel creation completed successfully: " + Channel_Name);
+
+				break Channel_Loop;
+			}
 		}
-	}
-
-	if(Channel_Found==false){
 
 		System.out.println("Actual   : Channel not found");
 		System.out.println("Result   : FAIL");
@@ -3775,22 +3782,16 @@ public void Channel_Add(TreeMap<String, String> Channel_data) throws Exception{
 		Report_Listen.log_print_in_report().info("Actual: Channel not found");
 		Report_Listen.log_print_in_report().fail("Result: FAIL");
 		Report_Listen.log_print_in_report().fail("Reason: Created Channel was not available in the Channel list.");
-	}
 
-	System.out.println();
-	System.out.println("============================================================");
-	System.out.println("              CHANNEL CREATION COMPLETED");
-	System.out.println("============================================================");
-	System.out.println("Channel : " + Channel_Name);
-	System.out.println("Result  : " + (Channel_Found ? "PASS" : "FAIL"));
-	System.out.println();
+		System.out.println();
+		System.out.println("============================================================");
+		System.out.println("              CHANNEL CREATION COMPLETED");
+		System.out.println("============================================================");
+		System.out.println("Channel : " + Channel_Name);
+		System.out.println("Result  : FAIL");
+		System.out.println();
 
-	Report_Listen.log_print_in_report().info("---------------- CHANNEL CREATION COMPLETED ----------------");
-
-	if(Channel_Found){
-		Report_Listen.log_print_in_report().pass("Result: PASS - Channel creation completed successfully: " + Channel_Name);
-	}
-	else{
+		Report_Listen.log_print_in_report().info("---------------- CHANNEL CREATION COMPLETED ----------------");
 		Report_Listen.log_print_in_report().fail("Result: FAIL - Channel creation verification failed: " + Channel_Name);
 	}
 }
@@ -4206,8 +4207,6 @@ public void Product_Assign_in_Channel_Add(TreeMap<String, String> Product_data) 
 
 	String Product_Name = Product_data.get("Product Name");
 
-	boolean Product_Assigned = false;
-
 	try {
 
 		System.out.println();
@@ -4297,60 +4296,25 @@ public void Product_Assign_in_Channel_Add(TreeMap<String, String> Product_data) 
 			return null;
 		});
 
-		Main_Loop:
-		for(WebElement modal_Table_row : modal_Table_rows){
+		Main_Loop:{
 
-			List<WebElement> name_column_datas = modal_Table_row.findElements(By.xpath(".//td[2]"));
-			WebElement checkbox = modal_Table_row.findElement(By.xpath(".//label"));
+			for(WebElement modal_Table_row : modal_Table_rows){
 
-			for(WebElement name_column_data : name_column_datas){
+				List<WebElement> name_column_datas = modal_Table_row.findElements(By.xpath(".//td[2]"));
+				WebElement checkbox = modal_Table_row.findElement(By.xpath(".//label"));
 
-				String name_text = name_column_data.getText().trim();
+				for(WebElement name_column_data : name_column_datas){
 
-				if(name_text.endsWith("...")){
+					String name_text = name_column_data.getText().trim();
 
-					rp.movetoelement(name_column_data);
-					Thread.sleep(650);
+					if(name_text.endsWith("...")){
 
-					WebElement Tooltip = p.Tooltip();
-					String list_names = Tooltip.getText().trim();
+						rp.movetoelement(name_column_data);
+						Thread.sleep(650);
 
-					if(list_names.contains(Product_Name)){
-
-						System.out.println("Actual   : " + list_names);
-						System.out.println("Result   : PASS");
-						System.out.println();
-
-						Report_Listen.log_print_in_report().info("Actual Product: " + list_names);
-						Report_Listen.log_print_in_report().pass("Product search validation passed.");
-
-						System.out.println("---------------- PRODUCT ASSIGNMENT ----------------");
-						System.out.println("Action : Assign Product to Channel");
-
-						Report_Listen.log_print_in_report().info("Action: Assign Product to Channel");
-
-						checkbox.click();
-
-						WebElement Submit_Button = p.Modal_Submit_button();
-						Submit_Button.click();
-						rp.wait_for_invisibilty_of_theElement(Submit_Button);
-
-						WebElement Confirmation_Message = p.Success_Toast();
-						String Confirmation_Message_Text = Confirmation_Message.getText().trim();
-
-						System.out.println("Message : " + Confirmation_Message_Text);
-						System.out.println("Result  : PASS");
-						System.out.println();
-
-						Report_Listen.log_print_in_report().info("Confirmation Message: " + Confirmation_Message_Text);
-						Report_Listen.log_print_in_report().pass("Product assigned successfully.");
-
-						Product_Assigned = true;
-
-						break Main_Loop;
+						WebElement Tooltip = p.Tooltip();
+						name_text = Tooltip.getText().trim();
 					}
-				}
-				else{
 
 					if(name_text.contains(Product_Name)){
 
@@ -4382,30 +4346,23 @@ public void Product_Assign_in_Channel_Add(TreeMap<String, String> Product_data) 
 						Report_Listen.log_print_in_report().info("Confirmation Message: " + Confirmation_Message_Text);
 						Report_Listen.log_print_in_report().pass("Product assigned successfully.");
 
-						Product_Assigned = true;
-
 						break Main_Loop;
 					}
 				}
 			}
-		}
-
-		if(Product_Assigned){
-
-			System.out.println("============================================================");
-			System.out.println("          PRODUCT ASSIGNMENT COMPLETED");
-			System.out.println("============================================================");
-			System.out.println("Product : " + Product_Name);
-			System.out.println("Result  : PASS");
-			System.out.println();
-
-			Report_Listen.log_print_in_report().pass("---------------- PRODUCT ASSIGNMENT COMPLETED ----------------");
-			Report_Listen.log_print_in_report().pass("Product assigned successfully: " + Product_Name);
-		}
-		else{
 
 			throw new Exception("Searched Product was not found in Assign Products search results: " + Product_Name);
 		}
+
+		System.out.println("============================================================");
+		System.out.println("          PRODUCT ASSIGNMENT COMPLETED");
+		System.out.println("============================================================");
+		System.out.println("Product : " + Product_Name);
+		System.out.println("Result  : PASS");
+		System.out.println();
+
+		Report_Listen.log_print_in_report().pass("---------------- PRODUCT ASSIGNMENT COMPLETED ----------------");
+		Report_Listen.log_print_in_report().pass("Product assigned successfully: " + Product_Name);
 	}
 	catch(Exception e){
 
@@ -4427,15 +4384,8 @@ public void Patient_Portal_FAQ_Add(TreeMap<String, String> FAQ_data) throws Exce
 
 	Channel_Module_Locaters p = new Channel_Module_Locaters(d);
 	Repeat rp = new Repeat(d);
-	JavascriptExecutor js = (JavascriptExecutor)d;
 
 	int Section_count = Integer.parseInt(FAQ_data.get("Section Count"));
-
-	BiConsumer<WebElement, String> Input_Setter = (element, value) ->
-		js.executeScript("const el=arguments[0],value=arguments[1],setter=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set; setter.call(el,value); el.dispatchEvent(new Event('input',{bubbles:true})); el.dispatchEvent(new Event('change',{bubbles:true}));", element, value);
-
-	BiConsumer<WebElement, String> Textarea_Setter = (element, value) ->
-		js.executeScript("const el=arguments[0],value=arguments[1],setter=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set; setter.call(el,value); el.dispatchEvent(new Event('input',{bubbles:true})); el.dispatchEvent(new Event('change',{bubbles:true}));", element, value);
 
 	System.out.println();
 	System.out.println("============================================================");
@@ -4566,8 +4516,8 @@ public void Patient_Portal_FAQ_Add(TreeMap<String, String> FAQ_data) throws Exce
 		WebElement Group_Description_input = Question_Section.findElement(By.xpath(".//textarea[contains(@id,'description')]"));
 		rp.wait_for_theElement(Group_Description_input);
 
-		Input_Setter.accept(GroupName_input, Group_Title);
-		Textarea_Setter.accept(Group_Description_input, Group_Description);
+		rp.React_Input_Value_Setter(GroupName_input, Group_Title);
+		rp.React_Input_Value_Setter(Group_Description_input, Group_Description);
 
 		for(int q=1;q<Question_Answer_Count;q++){
 
@@ -4586,12 +4536,12 @@ public void Patient_Portal_FAQ_Add(TreeMap<String, String> FAQ_data) throws Exce
 
 			int Question_Number = q+1;
 
-			Input_Setter.accept(
+			rp.React_Input_Value_Setter(
 				All_Question_input.get(q),
 				FAQ_data.get(Section_Key + "Question " + Question_Number)
 			);
 
-			Textarea_Setter.accept(
+			rp.React_Input_Value_Setter(
 				All_Answers_input.get(q),
 				FAQ_data.get(Section_Key + "Answer " + Question_Number)
 			);
@@ -4911,17 +4861,14 @@ public void Patient_Portal_FAQ_Validator(TreeMap<String, String> FAQ_data, SoftA
 			String Actual_Question = Questioninput.getDomProperty("value").trim();
 			String Actual_Answer = Answerinput.getDomProperty("value").trim();
 
-			boolean Question_Matched = Actual_Question.equals(Expected_Question);
-			boolean Answer_Matched = Actual_Answer.equals(Expected_Answer);
-
-			if(Question_Matched && Answer_Matched){
+			if(Actual_Question.equals(Expected_Question) && Actual_Answer.equals(Expected_Answer)){
 
 				System.out.println("FAQ " + Question_Number + " : PASS");
 
 				Report_Listen.log_print_in_report().pass("Section " + Section_Number + " FAQ " + Question_Number + " Question and Answer validation passed.");
 			}
 
-			if(!Question_Matched){
+			if(!Actual_Question.equals(Expected_Question)){
 
 				System.out.println();
 				System.out.println("FAQ      : " + Question_Number);
@@ -4937,7 +4884,7 @@ public void Patient_Portal_FAQ_Validator(TreeMap<String, String> FAQ_data, SoftA
 				softAssert.assertEquals(Actual_Question, Expected_Question, "Section " + Section_Number + " Question " + Question_Number + " validation failed.");
 			}
 
-			if(!Answer_Matched){
+			if(!Actual_Answer.equals(Expected_Answer)){
 
 				System.out.println();
 				System.out.println("FAQ      : " + Question_Number);
@@ -5576,38 +5523,6 @@ public void Patient_Portal_Create(TreeMap<String, String> Patient_Portal_data, T
 			System.out.println();
 
 			Report_Listen.log_print_in_report().pass("New Patient Portal created successfully: " + Portal_Name);
-
-			System.out.println("---------------- PORTAL CONFIGURATION ----------------");
-			System.out.println("Action : Open Patient Portal configuration");
-
-			Report_Listen.log_print_in_report().info("Action: Open Patient Portal configuration");
-
-			WebElement Refetched_Patient_portal_section_in_list = p.Patient_Portal_section();
-
-			rp.wait_for_theElement(Refetched_Patient_portal_section_in_list);
-
-			WebElement New_Config_Button = Refetched_Patient_portal_section_in_list.findElement(By.xpath(".//*[text()='Configuration']/.."));
-
-			rp.wait_for_theElement(New_Config_Button);
-
-			patient_portal_form_editor(Patient_Portal_data, New_Config_Button, FAQ_data);
-
-			System.out.println("Result : PASS");
-			System.out.println();
-
-			Report_Listen.log_print_in_report().pass("Patient Portal configured successfully.");
-
-			System.out.println("---------------- PORTAL VALIDATION ----------------");
-			System.out.println("Action : Validate saved Patient Portal configuration");
-
-			Report_Listen.log_print_in_report().info("Action: Validate saved Patient Portal configuration");
-
-			patient_portal_configuration_validator(Patient_Portal_data, FAQ_data);
-
-			System.out.println("Result : PASS");
-			System.out.println();
-
-			Report_Listen.log_print_in_report().pass("Patient Portal validation completed successfully.");
 		}
 		else{
 
@@ -5654,39 +5569,39 @@ public void Patient_Portal_Create(TreeMap<String, String> Patient_Portal_data, T
 			System.out.println();
 
 			Report_Listen.log_print_in_report().pass("New Patient Portal created successfully.");
-
-			System.out.println("---------------- PORTAL CONFIGURATION ----------------");
-			System.out.println("Action : Open Patient Portal configuration");
-
-			Report_Listen.log_print_in_report().info("Action: Open Patient Portal configuration");
-
-			WebElement Refetched_Patient_portal_section_in_list = p.Patient_Portal_section();
-
-			rp.wait_for_theElement(Refetched_Patient_portal_section_in_list);
-
-			WebElement ConfigButton = Refetched_Patient_portal_section_in_list.findElement(By.xpath(".//*[text()='Configuration']/.."));
-
-			rp.wait_for_theElement(ConfigButton);
-
-			patient_portal_form_editor(Patient_Portal_data, ConfigButton, FAQ_data);
-
-			System.out.println("Result : PASS");
-			System.out.println();
-
-			Report_Listen.log_print_in_report().pass("Patient Portal configured successfully.");
-
-			System.out.println("---------------- PORTAL VALIDATION ----------------");
-			System.out.println("Action : Validate saved Patient Portal configuration");
-
-			Report_Listen.log_print_in_report().info("Action: Validate saved Patient Portal configuration");
-
-			patient_portal_configuration_validator(Patient_Portal_data, FAQ_data);
-
-			System.out.println("Result : PASS");
-			System.out.println();
-
-			Report_Listen.log_print_in_report().pass("Patient Portal validation completed successfully.");
 		}
+
+		System.out.println("---------------- PORTAL CONFIGURATION ----------------");
+		System.out.println("Action : Open Patient Portal configuration");
+
+		Report_Listen.log_print_in_report().info("Action: Open Patient Portal configuration");
+
+		WebElement Refetched_Patient_portal_section_in_list = p.Patient_Portal_section();
+
+		rp.wait_for_theElement(Refetched_Patient_portal_section_in_list);
+
+		WebElement New_Config_Button = Refetched_Patient_portal_section_in_list.findElement(By.xpath(".//*[text()='Configuration']/.."));
+
+		rp.wait_for_theElement(New_Config_Button);
+
+		patient_portal_form_editor(Patient_Portal_data, New_Config_Button, FAQ_data);
+
+		System.out.println("Result : PASS");
+		System.out.println();
+
+		Report_Listen.log_print_in_report().pass("Patient Portal configured successfully.");
+
+		System.out.println("---------------- PORTAL VALIDATION ----------------");
+		System.out.println("Action : Validate saved Patient Portal configuration");
+
+		Report_Listen.log_print_in_report().info("Action: Validate saved Patient Portal configuration");
+
+		patient_portal_configuration_validator(Patient_Portal_data, FAQ_data);
+
+		System.out.println("Result : PASS");
+		System.out.println();
+
+		Report_Listen.log_print_in_report().pass("Patient Portal validation completed successfully.");
 
 		System.out.println("============================================================");
 		System.out.println("          PATIENT PORTAL CREATION COMPLETED");
@@ -5784,12 +5699,11 @@ public void patient_portal_configuration_validator(TreeMap<String, String> Form_
 	rp.wait_for_theElement(Portal_name_inlist);
 
 	String Actual_Portal_Name = Portal_name_inlist.getText().trim();
-	Boolean Portal_Name_Matched = Actual_Portal_Name.equalsIgnoreCase(Portal_Name);
 
 	System.out.println("Expected : " + Portal_Name);
 	System.out.println("Actual   : " + Actual_Portal_Name);
 
-	if(Portal_Name_Matched){
+	if(Actual_Portal_Name.equalsIgnoreCase(Portal_Name)){
 
 		System.out.println("Result   : PASS");
 		System.out.println();
@@ -5910,7 +5824,11 @@ public void patient_portal_configuration_validator(TreeMap<String, String> Form_
 			rp.wait_for_theElement(First_Toggle);
 
 			String Cancellation_Toggle_Value = First_Toggle.getAttribute("aria-checked");
-			String Expected_Cancellation_Toggle_Value = Cancellation_Offer.equalsIgnoreCase("Enabled") ? "true" : "false";
+			String Expected_Cancellation_Toggle_Value = "false";
+
+			if(Cancellation_Offer.equalsIgnoreCase("Enabled")){
+				Expected_Cancellation_Toggle_Value = "true";
+			}
 
 			System.out.println("Cancellation Offer");
 			System.out.println("Expected : " + Expected_Cancellation_Toggle_Value);
@@ -6179,7 +6097,12 @@ public void patient_portal_configuration_validator(TreeMap<String, String> Form_
 			String Delete_Archived_Treatments_After_Value = Delete_Archived_Treatments_After_Field.getAttribute("value");
 
 			int Integer_Delete_Archived_Treatments_After = Integer.parseInt(Delete_Archived_Treatments_After);
-			int New_Integer_Delete_Archived_Treatments_After = (Integer_Delete_Archived_Treatments_After)>2190 ?2190:Integer_Delete_Archived_Treatments_After;
+			int New_Integer_Delete_Archived_Treatments_After = Integer_Delete_Archived_Treatments_After;
+
+			if(Integer_Delete_Archived_Treatments_After > 2190){
+				New_Integer_Delete_Archived_Treatments_After = 2190;
+			}
+
 			String New_Integer_Delete_Archived_Treatments_After_String = String.valueOf(New_Integer_Delete_Archived_Treatments_After);
 
 			System.out.println();
@@ -6260,7 +6183,12 @@ public void patient_portal_form_editor(TreeMap<String, String> Form_data, WebEle
 	String Delete_Archived_Treatments_After = Form_data.get("Delete Archived Treatments After");
 
 	int Integer_Delete_Archived_Treatments_After = Integer.parseInt(Delete_Archived_Treatments_After);
-	int New_Integer_Delete_Archived_Treatments_After = (Integer_Delete_Archived_Treatments_After)>2190 ?2190:Integer_Delete_Archived_Treatments_After;
+	int New_Integer_Delete_Archived_Treatments_After = Integer_Delete_Archived_Treatments_After;
+
+	if(Integer_Delete_Archived_Treatments_After > 2190){
+		New_Integer_Delete_Archived_Treatments_After = 2190;
+	}
+
 	String New_Integer_Delete_Archived_Treatments_After_String = String.valueOf(New_Integer_Delete_Archived_Treatments_After);
 
 	try {
@@ -6345,7 +6273,12 @@ public void patient_portal_form_editor(TreeMap<String, String> Form_data, WebEle
 			rp.wait_for_theElement(Feature_Toggle_Button);
 
 			String Toggle_State = Feature_Toggle_Button.getAttribute("aria-checked");
-			String Actual_State = Toggle_State.equals("true") ? "ON" : "OFF";
+			String Actual_State = "OFF";
+
+			if(Toggle_State.equals("true")){
+				Actual_State = "ON";
+			}
+
 			String Expected_State = null;
 
 			if(Card_Text.contains("Cancel Treatment")){
@@ -6549,22 +6482,19 @@ public void patient_portal_form_editor(TreeMap<String, String> Form_data, WebEle
 				List<WebElement> Country_Code_list_options = Country_Code_list.findElements(By.xpath(".//*[contains(@class,'ant-select-item ant-select-item-option ant-select-item-option')]"));
 				rp.wait_for_theElement(Country_Code_list_options);
 
-				boolean Country_Code_Matched = false;
+				Country_Code_Loop:{
 
-				for(WebElement Country_Code_option : Country_Code_list_options){
+					for(WebElement Country_Code_option : Country_Code_list_options){
 
-					String Country_Code_option_text = Country_Code_option.getText().trim();
+						String Country_Code_option_text = Country_Code_option.getText().trim();
 
-					if(Country_Code_option_text.contains(Emergency_Contact_Country_Code)){
+						if(Country_Code_option_text.contains(Emergency_Contact_Country_Code)){
 
-						Country_Code_option.click();
-						Country_Code_Matched = true;
+							Country_Code_option.click();
 
-						break;
+							break Country_Code_Loop;
+						}
 					}
-				}
-
-				if(!Country_Code_Matched){
 
 					System.out.println("Country Code");
 					System.out.println("Expected : " + Emergency_Contact_Country_Code);
@@ -6634,14 +6564,19 @@ public void patient_portal_form_editor(TreeMap<String, String> Form_data, WebEle
 				System.out.println("Default Archive Duration");
 				System.out.println("Expected : 30");
 				System.out.println("Actual   : " + Default_Archive_Value);
-				System.out.println("Result   : " + (Default_Archive_Value.equals("30") ? "PASS" : "FAIL"));
-
-				Report_Listen.log_print_in_report().info("Archive Default | Expected: 30 | Actual: " + Default_Archive_Value);
 
 				if(Default_Archive_Value.equals("30")){
+
+					System.out.println("Result   : PASS");
+
+					Report_Listen.log_print_in_report().info("Archive Default | Expected: 30 | Actual: " + Default_Archive_Value);
 					Report_Listen.log_print_in_report().pass("Archive default validation passed.");
 				}
 				else{
+
+					System.out.println("Result   : FAIL");
+
+					Report_Listen.log_print_in_report().info("Archive Default | Expected: 30 | Actual: " + Default_Archive_Value);
 					Report_Listen.log_print_in_report().fail("Archive default validation failed.");
 				}
 
@@ -6649,15 +6584,21 @@ public void patient_portal_form_editor(TreeMap<String, String> Form_data, WebEle
 				System.out.println("Default Delete Duration");
 				System.out.println("Expected : 365");
 				System.out.println("Actual   : " + Default_Delete_Value);
-				System.out.println("Result   : " + (Default_Delete_Value.equals("365") ? "PASS" : "FAIL"));
-				System.out.println();
-
-				Report_Listen.log_print_in_report().info("Delete Default | Expected: 365 | Actual: " + Default_Delete_Value);
 
 				if(Default_Delete_Value.equals("365")){
+
+					System.out.println("Result   : PASS");
+					System.out.println();
+
+					Report_Listen.log_print_in_report().info("Delete Default | Expected: 365 | Actual: " + Default_Delete_Value);
 					Report_Listen.log_print_in_report().pass("Delete default validation passed.");
 				}
 				else{
+
+					System.out.println("Result   : FAIL");
+					System.out.println();
+
+					Report_Listen.log_print_in_report().info("Delete Default | Expected: 365 | Actual: " + Default_Delete_Value);
 					Report_Listen.log_print_in_report().fail("Delete default validation failed.");
 				}
 

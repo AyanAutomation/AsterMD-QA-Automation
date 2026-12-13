@@ -133,7 +133,7 @@ public class Doctor_network extends Frontend_Store_Front{
 		String Event = "Prescription written";
 		String Target_Endpoint = "My Beluga ( Ayan )";
 
-		Assert.assertTrue(Case_ID != null && Case_ID.isBlank() == false, "Admin Case ID is required | Patient: " + Patient_Name);
+		Assert.assertTrue(Case_ID.isBlank() == false, "Admin Case ID is required | Patient: " + Patient_Name);
 		String CaseID = Case_ID.trim();
 
 		System.out.println();
@@ -270,7 +270,7 @@ public class Doctor_network extends Frontend_Store_Front{
 		Json Payload_Json = new Json();
 		List<Object> Payload_Items = new ArrayList<Object>();
 
-		Assert.assertTrue(Case_ID != null && Case_ID.isBlank() == false, "Case ID is required for the webhook | Event: " + Event);
+		Assert.assertTrue(Case_ID.isBlank() == false, "Case ID is required for the webhook | Event: " + Event);
 		String CaseID = Case_ID.trim();
 		String Webhook_Scenario = "Network: " + Network + " | Event: " + Event + " | Endpoint: " + Target_Endpoint + " | Patient: " + Patient_Name + " | Case ID: " + CaseID;
 
@@ -300,7 +300,7 @@ public class Doctor_network extends Frontend_Store_Front{
 		Object Payload_Data = Payload_Json.toType(Payload_Value, Json.OBJECT_TYPE);
 		String Original_Payload = Payload_Json.toJson(Payload_Data);
 
-		Boolean Override_Doctor = Doctor_Name != null && Doctor_Name.isBlank() == false && Doctor_Name.trim().equalsIgnoreCase("N/A") == false;
+		Boolean Override_Doctor = Doctor_Name.isBlank() == false && Doctor_Name.trim().equalsIgnoreCase("N/A") == false;
 		String Payload_Case_ID = "";
 		String Payload_Doctor_Name = "";
 
@@ -348,9 +348,7 @@ public class Doctor_network extends Frontend_Store_Front{
 
 		Assert.assertEquals(Payload_Case_ID, CaseID, "Generated webhook payload is missing masterId | " + Webhook_Scenario);
 
-		Boolean Beluga_Prescription_Written = Network.equalsIgnoreCase("Beluga Health") && Event.equalsIgnoreCase("Prescription written");
-
-		if(Beluga_Prescription_Written == true && Override_Doctor == true){
+		if(Network.equalsIgnoreCase("Beluga Health") && Event.equalsIgnoreCase("Prescription written") && Override_Doctor == true){
 
 			Assert.assertEquals(Payload_Doctor_Name, Doctor_Name.trim(), "Generated Prescription written payload is missing docName.");
 

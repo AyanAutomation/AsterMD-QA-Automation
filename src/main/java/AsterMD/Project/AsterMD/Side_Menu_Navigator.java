@@ -128,8 +128,6 @@ public void Side_Menu_Navigation(String menu_option) throws Exception {
 		System.out.println("ℹ️ Total Side Menu options retrieved: " + menu_options.size());
 		System.out.println();
 
-		boolean Menu_option_found = false;
-
 		Report_Listen.log_print_in_report().info("──────────────────── 🔎 SIDE MENU OPTION SEARCH ────────────────────");
 		Report_Listen.log_print_in_report().info("<b>Action:</b> Search for the requested Side Menu option = " + menu_option);
 
@@ -139,35 +137,33 @@ public void Side_Menu_Navigation(String menu_option) throws Exception {
 		System.out.println("🔹 Searching for Side Menu option: " + menu_option);
 		System.out.println();
 
-		for(WebElement option : menu_options) {
+		Menu_Loop:{
 
-			String Available_Menu_Option = option.getText().trim();
+			for(WebElement option : menu_options) {
 
-			if(Available_Menu_Option.equalsIgnoreCase(menu_option)) {
+				String Available_Menu_Option = option.getText().trim();
 
-				Report_Listen.log_print_in_report().info("──────────────────── 🖱️ SIDE MENU OPTION SELECTION ────────────────────");
-				Report_Listen.log_print_in_report().info("<b>Action:</b> Matching Side Menu option found. Selecting = " + menu_option);
+				if(Available_Menu_Option.equalsIgnoreCase(menu_option)) {
 
-				System.out.println("🖱️ SIDE MENU OPTION SELECTION");
-				System.out.println();
+					Report_Listen.log_print_in_report().info("──────────────────── 🖱️ SIDE MENU OPTION SELECTION ────────────────────");
+					Report_Listen.log_print_in_report().info("<b>Action:</b> Matching Side Menu option found. Selecting = " + menu_option);
 
-				System.out.println("🔹 Matching Side Menu option found: " + Available_Menu_Option);
-				System.out.println();
+					System.out.println("🖱️ SIDE MENU OPTION SELECTION");
+					System.out.println();
 
-				option.click();
+					System.out.println("🔹 Matching Side Menu option found: " + Available_Menu_Option);
+					System.out.println();
 
-				Menu_option_found = true;
+					option.click();
 
-				Report_Listen.log_print_in_report().pass("✅ Requested Side Menu option selected successfully: " + menu_option);
+					Report_Listen.log_print_in_report().pass("✅ Requested Side Menu option selected successfully: " + menu_option);
 
-				System.out.println("✅ Requested Side Menu option selected successfully: " + menu_option);
-				System.out.println();
+					System.out.println("✅ Requested Side Menu option selected successfully: " + menu_option);
+					System.out.println();
 
-				break;
+					break Menu_Loop;
+				}
 			}
-		}
-
-		if(!Menu_option_found) {
 
 			Report_Listen.log_print_in_report().warning("──────────────────── ⚠️ SIDE MENU OPTION NOT FOUND ────────────────────");
 			Report_Listen.log_print_in_report().warning("<b>Warning:</b> Requested Side Menu option '" + menu_option + "' was not found among the available options.");

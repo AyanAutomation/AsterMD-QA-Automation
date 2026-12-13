@@ -24,7 +24,6 @@ public class Treatment_Module extends Product_Module{
 	
   public List<WebElement> Treatment_Module_Accessor() throws Exception {
 
-	int step = 1;
 	Repeat rp = new Repeat(d);
 
 	System.out.println();
@@ -38,18 +37,16 @@ public class Treatment_Module extends Product_Module{
 	// Initialize Treatment Module Locators
 	Treatment_Module_Locaters p = new Treatment_Module_Locaters(d);
 
-	Report_Listen.log_print_in_report().info("<b>Step " + step + ":</b> Treatment Module locator class initialized.");
+	Report_Listen.log_print_in_report().info("<b>Step 1:</b> Treatment Module locator class initialized.");
 	System.out.println();
-	System.out.println("Step " + step + " : Treatment Module locator class initialized.");
-
-	step++;
+	System.out.println("Step 1 : Treatment Module locator class initialized.");
 
 	// Navigate to Treatments Module
 	System.out.println();
 	System.out.println("---------------- TREATMENTS MODULE NAVIGATION ----------------");
 
-	Report_Listen.log_print_in_report().info("<b>Step " + step + ":</b> Navigate to Treatments through the side menu.");
-	System.out.println("Step " + step + " : Navigating to Treatments through the side menu.");
+	Report_Listen.log_print_in_report().info("<b>Step 2:</b> Navigate to Treatments through the side menu.");
+	System.out.println("Step 2 : Navigating to Treatments through the side menu.");
 
 	Side_Menu_Navigation("Treatments");
 
@@ -57,14 +54,12 @@ public class Treatment_Module extends Product_Module{
 	System.out.println();
 	System.out.println("Result : Treatments module navigation completed.");
 
-	step++;
-
 	// Verify Treatment Module Navigation Bar
 	System.out.println();
 	System.out.println("---------------- TREATMENT NAVIGATION BAR ----------------");
 
-	Report_Listen.log_print_in_report().info("<b>Step " + step + ":</b> Verify the Treatment Module top navigation bar.");
-	System.out.println("Step " + step + " : Verifying Treatment Module top navigation bar.");
+	Report_Listen.log_print_in_report().info("<b>Step 3:</b> Verify the Treatment Module top navigation bar.");
+	System.out.println("Step 3 : Verifying Treatment Module top navigation bar.");
 
 	p.Top_Navigation_bar();
 
@@ -72,14 +67,12 @@ public class Treatment_Module extends Product_Module{
 	System.out.println();
 	System.out.println("Result : Treatment Module navigation bar verified.");
 
-	step++;
-
 	// Verify Treatments Module and Retrieve Rows
 	System.out.println();
 	System.out.println("---------------- TREATMENT LIST ACCESS ----------------");
 
-	Report_Listen.log_print_in_report().info("<b>Step " + step + ":</b> Verify Treatments module visibility and retrieve treatment rows.");
-	System.out.println("Step " + step + " : Checking Treatments module visibility.");
+	Report_Listen.log_print_in_report().info("<b>Step 4:</b> Verify Treatments module visibility and retrieve treatment rows.");
+	System.out.println("Step 4 : Checking Treatments module visibility.");
 
 	Boolean is_Visible = rp.check_element_visibility(p.Landed_In_Treatment_Module, 6);
 
@@ -476,12 +469,7 @@ public class Treatment_Module extends Product_Module{
 		Expected_Data.put("Phone", Patient_Data.get("Phone").replaceAll("\\D", ""));
 		Expected_Data.put("Date of Birth", Patient_Data.get("Date of Birth"));
 		Expected_Data.put("Gender", Patient_Data.get("Biological Sex at Birth"));
-
-		if(Expected_Status != null && Expected_Status.isBlank() == false){
-
-			Expected_Data.put("Status", Expected_Status.trim());
-
-		}
+		Expected_Data.put("Status", Expected_Status.trim());
 
 		if(Payload_Doctor_Name.isBlank()){
 
@@ -507,7 +495,7 @@ public class Treatment_Module extends Product_Module{
 			String Actual_Value = Actual_Data.get(Label_text);
 			String Comparison = "Label: " + Label_text + " | Expected: " + Expected_Value + " | Actual: " + Actual_Value;
 
-			if(Expected_Value != null && Expected_Value.equals(Actual_Value)){
+			if(Expected_Value.equals(Actual_Value)){
 
 				System.out.println();
 				System.out.println("PASS | " + Comparison);
@@ -649,7 +637,7 @@ public class Treatment_Module extends Product_Module{
 			System.out.println("Expected : " + Expected_Value);
 			System.out.println("Actual   : " + Actual_Values);
 
-			if(Expected_Value != null && Actual_Values.contains(Expected_Value.replaceAll("\\s+", " ").trim())){
+			if(Actual_Values.contains(Expected_Value.replaceAll("\\s+", " ").trim())){
 
 				System.out.println("Result   : PASS");
 				Report_Listen.log_print_in_report().pass(Comparison);

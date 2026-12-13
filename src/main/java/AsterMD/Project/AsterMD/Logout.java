@@ -16,8 +16,6 @@ public class Logout extends Base {
 	@Test
 	public void logout() throws IOException {
 
-		int step = 1;
-
 		try {
 
 			Report_Listen.log_print_in_report().info("──────────────────── 🚪 USER LOGOUT ────────────────────");
@@ -38,7 +36,7 @@ public class Logout extends Base {
 			System.out.println("🧩 LOGOUT FLOW INITIALIZATION");
 			System.out.println();
 
-			System.out.println("🔹 Step " + step + ": Initializing Login and Logout locators.");
+			System.out.println("🔹 Step 1: Initializing Login and Logout locators.");
 			System.out.println();
 
 			Login_Locaters lgin = new Login_Locaters(d);
@@ -48,15 +46,13 @@ public class Logout extends Base {
 			System.out.println("✅ Login and Logout locator classes initialized successfully.");
 			System.out.println();
 
-			step++;
-
 			Report_Listen.log_print_in_report().info("──────────────────── 🔑 LOGIN CREDENTIAL RETRIEVAL ────────────────────");
 			Report_Listen.log_print_in_report().info("<b>Action:</b> Retrieve the configured Login ID and Password required to establish an authenticated session.");
 
 			System.out.println("🔑 LOGIN CREDENTIAL RETRIEVAL");
 			System.out.println();
 
-			System.out.println("🔹 Step " + step + ": Retrieving configured login credentials.");
+			System.out.println("🔹 Step 2: Retrieving configured login credentials.");
 			System.out.println();
 
 			Data_Reader f = new Data_Reader();
@@ -68,8 +64,6 @@ public class Logout extends Base {
 			System.out.println("✅ Login credentials retrieved successfully.");
 			System.out.println();
 
-			step++;
-
 			Report_Listen.log_print_in_report().info("──────────────────── 🌐 APPLICATION ACCESS ────────────────────");
 			Report_Listen.log_print_in_report().info("<b>Action:</b> Navigate to the configured AsterMD application URL.");
 			Report_Listen.log_print_in_report().info("<b>Target URL:</b> " + Target_url);
@@ -77,7 +71,7 @@ public class Logout extends Base {
 			System.out.println("🌐 APPLICATION ACCESS");
 			System.out.println();
 
-			System.out.println("🔹 Step " + step + ": Navigating to application URL: " + Target_url);
+			System.out.println("🔹 Step 3: Navigating to application URL: " + Target_url);
 			System.out.println();
 
 			d.get(Target_url);
@@ -86,15 +80,13 @@ public class Logout extends Base {
 			System.out.println("✅ Target application URL opened successfully.");
 			System.out.println();
 
-			step++;
-
 			Report_Listen.log_print_in_report().info("──────────────────── 🔐 USER AUTHENTICATION ────────────────────");
 			Report_Listen.log_print_in_report().info("<b>Action:</b> Verify the Login page, enter the configured credentials and authenticate the user.");
 
 			System.out.println("🔐 USER AUTHENTICATION");
 			System.out.println();
 
-			System.out.println("🔹 Step " + step + ": Verifying Login page.");
+			System.out.println("🔹 Step 4: Verifying Login page.");
 			System.out.println();
 
 			lgin.Landed_in_Login_Page();
@@ -103,10 +95,8 @@ public class Logout extends Base {
 			System.out.println("✅ Login page verified successfully.");
 			System.out.println();
 
-			step++;
-
 			Report_Listen.log_print_in_report().info("<b>Action:</b> Enter the configured Login ID.");
-			System.out.println("🔹 Step " + step + ": Entering configured Login ID.");
+			System.out.println("🔹 Step 5: Entering configured Login ID.");
 			System.out.println();
 
 			WebElement Login_ID_Field = lgin.id_field();
@@ -116,10 +106,8 @@ public class Logout extends Base {
 			System.out.println("✅ Login ID entered successfully.");
 			System.out.println();
 
-			step++;
-
 			Report_Listen.log_print_in_report().info("<b>Action:</b> Enter the configured Password.");
-			System.out.println("🔹 Step " + step + ": Entering configured Password.");
+			System.out.println("🔹 Step 6: Entering configured Password.");
 			System.out.println();
 
 			WebElement Password_Field = lgin.password_field();
@@ -129,10 +117,8 @@ public class Logout extends Base {
 			System.out.println("✅ Password entered successfully.");
 			System.out.println();
 
-			step++;
-
 			Report_Listen.log_print_in_report().info("<b>Action:</b> Click the Login button.");
-			System.out.println("🔹 Step " + step + ": Clicking the Login button.");
+			System.out.println("🔹 Step 7: Clicking the Login button.");
 			System.out.println();
 
 			WebElement Login_Button = lgin.Login_button();
@@ -142,15 +128,13 @@ public class Logout extends Base {
 			System.out.println("✅ Login button clicked successfully.");
 			System.out.println();
 
-			step++;
-
 			Report_Listen.log_print_in_report().info("──────────────────── ✅ LOGIN SESSION VERIFICATION ────────────────────");
 			Report_Listen.log_print_in_report().info("<b>Action:</b> Verify successful authentication before attempting Logout.");
 
 			System.out.println("✅ LOGIN SESSION VERIFICATION");
 			System.out.println();
 
-			System.out.println("🔹 Step " + step + ": Verifying successful login confirmation.");
+			System.out.println("🔹 Step 8: Verifying successful login confirmation.");
 			System.out.println();
 
 			lgin.login_confirmation();
@@ -159,15 +143,13 @@ public class Logout extends Base {
 			System.out.println("✅ Authenticated application session established successfully.");
 			System.out.println();
 
-			step++;
-
 			Report_Listen.log_print_in_report().info("──────────────────── 🚪 LOGOUT ACTION ────────────────────");
 			Report_Listen.log_print_in_report().info("<b>Action:</b> Locate and click the Logout button to terminate the current application session.");
 
 			System.out.println("🚪 LOGOUT ACTION");
 			System.out.println();
 
-			System.out.println("🔹 Step " + step + ": Clicking the Logout button.");
+			System.out.println("🔹 Step 9: Clicking the Logout button.");
 			System.out.println();
 
 			WebElement Logout_Button = lg.logout_button();
@@ -177,15 +159,13 @@ public class Logout extends Base {
 			System.out.println("✅ Logout button clicked successfully.");
 			System.out.println();
 
-			step++;
-
 			Report_Listen.log_print_in_report().info("──────────────────── ✅ LOGOUT RESULT VERIFICATION ────────────────────");
 			Report_Listen.log_print_in_report().info("<b>Action:</b> Verify that the authenticated user session has been terminated successfully.");
 
 			System.out.println("✅ LOGOUT RESULT VERIFICATION");
 			System.out.println();
 
-			System.out.println("🔹 Step " + step + ": Verifying Logout confirmation.");
+			System.out.println("🔹 Step 10: Verifying Logout confirmation.");
 			System.out.println();
 
 			lg.logout_confirmation();

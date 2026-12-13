@@ -1479,34 +1479,40 @@ public Object[][] combined_data_provider(){
 		String Product_Category = Product.get("Category");
 		String Required_Lab = Lab_Mapping.get(Product.get("Condition Treated"));
 
-		for(Object[] Category_Row : Categories){
+		Category_Loop:{
 
-			@SuppressWarnings("unchecked")
-			TreeMap<String,String> Category = (TreeMap<String,String>)Category_Row[0];
+			for(Object[] Category_Row : Categories){
 
-			if(Product_Category.equals(Category.get("Category Name"))){
-				Matched_Category = Category;
-				break;
+				@SuppressWarnings("unchecked")
+				TreeMap<String,String> Category = (TreeMap<String,String>)Category_Row[0];
+
+				if(Product_Category.equals(Category.get("Category Name"))){
+					Matched_Category = Category;
+					break Category_Loop;
+				}
 			}
-		}
 
-		if(Matched_Category==null){
 			throw new IllegalStateException("Category DataProvider not found for: " + Product_Category);
+
 		}
 
-		for(Object[] Lab_Row : Labs){
+		Lab_Loop:{
 
-			@SuppressWarnings("unchecked")
-			TreeMap<String,String> Lab = (TreeMap<String,String>)Lab_Row[0];
+			for(Object[] Lab_Row : Labs){
 
-			if(Lab.get("Lab Test Name").equals(Required_Lab)){
-				Matched_Lab = Lab;
-				break;
+				@SuppressWarnings("unchecked")
+				TreeMap<String,String> Lab = (TreeMap<String,String>)Lab_Row[0];
+
+				if(Lab.get("Lab Test Name").equals(Required_Lab)){
+					Matched_Lab = Lab;
+					break Lab_Loop;
+				}
 			}
-		}
 
-		if("Yes".equalsIgnoreCase(Product.get("Lab Test")) && Matched_Lab.isEmpty()){
-			System.out.println("No matching Lab Test dataset configured for: " + Product.get("Product Name"));
+			if("Yes".equalsIgnoreCase(Product.get("Lab Test"))){
+				System.out.println("No matching Lab Test dataset configured for: " + Product.get("Product Name"));
+			}
+
 		}
 
 		Combined_Data.add(new Object[]{Matched_Category, Matched_Lab, Product});
@@ -2480,8 +2486,13 @@ public void Product_Add(TreeMap<String, String> Category_Create_Data, TreeMap<St
 
 			List<WebElement> Single_Item_Options = p.Pricing_Section().findElements(By.xpath(".//label[.//input[@type='radio' and @value='single']]"));
 
-			if(Single_Item_Options.size()>0 && Single_Item_Options.get(0).isDisplayed() == true){
-				Product_Pricing_Type_Selector(Pricing_Type);
+			if(Single_Item_Options.size()>0){
+
+				WebElement Single_Item_Option = Single_Item_Options.get(0);
+
+				if(Single_Item_Option.isDisplayed() == true){
+					Product_Pricing_Type_Selector(Pricing_Type);
+				}
 			}
 		}
 		else{
@@ -2928,57 +2939,31 @@ public ArrayList<WebElement> search_a_product_in_list(TreeMap<String, String> Pr
 			Thread.sleep(650);
 
 			WebElement Tooltip = p.tooltip();
-			String list_names = Tooltip.getText().trim();
-
-			Report_Listen.log_print_in_report().info("🔹 Searched Product: " + Product_Name + " | Fetched Product: " + list_names);
-			System.out.println("🔹 Searched Product: " + Product_Name);
-			System.out.println("🔹 Fetched Product: " + list_names);
-			System.out.println();
-
-			if(list_names.contains(Product_Name)){
-
-				Report_Listen.log_print_in_report().pass("✅ Product search validation passed. Searched Product: " + Product_Name + " | Fetched Product: " + list_names);
-				System.out.println("✅ Product search validation passed.");
-				System.out.println("✅ Searched Product: " + Product_Name);
-				System.out.println("✅ Fetched Product: " + list_names);
-				System.out.println();
-				Product_Cell.add(name);
-				break;
-			}
-			else{
-
-				Report_Listen.log_print_in_report().fail("❌ Product search validation failed. Searched Product: " + Product_Name + " | Fetched Product: " + list_names);
-				System.out.println("❌ Product search validation failed.");
-				System.out.println("❌ Searched Product: " + Product_Name);
-				System.out.println("❌ Fetched Product: " + list_names);
-				System.out.println();
-			}
+			name_text = Tooltip.getText().trim();
 		}
-		else {
 
-			Report_Listen.log_print_in_report().info("🔹 Searched Product: " + Product_Name + " | Fetched Product: " + name_text);
-			System.out.println("🔹 Searched Product: " + Product_Name);
-			System.out.println("🔹 Fetched Product: " + name_text);
+		Report_Listen.log_print_in_report().info("🔹 Searched Product: " + Product_Name + " | Fetched Product: " + name_text);
+		System.out.println("🔹 Searched Product: " + Product_Name);
+		System.out.println("🔹 Fetched Product: " + name_text);
+		System.out.println();
+
+		if(name_text.contains(Product_Name)){
+
+			Report_Listen.log_print_in_report().pass("✅ Product search validation passed. Searched Product: " + Product_Name + " | Fetched Product: " + name_text);
+			System.out.println("✅ Product search validation passed.");
+			System.out.println("✅ Searched Product: " + Product_Name);
+			System.out.println("✅ Fetched Product: " + name_text);
 			System.out.println();
+			Product_Cell.add(name);
+			break;
+		}
+		else{
 
-			if(name_text.contains(Product_Name)){
-
-				Report_Listen.log_print_in_report().pass("✅ Product search validation passed. Searched Product: " + Product_Name + " | Fetched Product: " + name_text);
-				System.out.println("✅ Product search validation passed.");
-				System.out.println("✅ Searched Product: " + Product_Name);
-				System.out.println("✅ Fetched Product: " + name_text);
-				System.out.println();
-				Product_Cell.add(name);
-				break;
-			}
-			else{
-
-				Report_Listen.log_print_in_report().fail("❌ Product search validation failed. Searched Product: " + Product_Name + " | Fetched Product: " + name_text);
-				System.out.println("❌ Product search validation failed.");
-				System.out.println("❌ Searched Product: " + Product_Name);
-				System.out.println("❌ Fetched Product: " + name_text);
-				System.out.println();
-			}
+			Report_Listen.log_print_in_report().fail("❌ Product search validation failed. Searched Product: " + Product_Name + " | Fetched Product: " + name_text);
+			System.out.println("❌ Product search validation failed.");
+			System.out.println("❌ Searched Product: " + Product_Name);
+			System.out.println("❌ Fetched Product: " + name_text);
+			System.out.println();
 		}
 	}
 	return Product_Cell;
@@ -3025,7 +3010,7 @@ public void Negative_Validation_Check_for_Product_Add(List<WebElement> inputs, T
 	// Retrieve Existing Product Form Fields
 	List<WebElement> Field_Inputs = inputs;
 
-	if(Field_Inputs==null || Field_Inputs.isEmpty()){
+	if(Field_Inputs.isEmpty()){
 		Field_Inputs = p.Product_Add_Form_Inputs(p.Form());
 	}
 
@@ -3265,7 +3250,7 @@ public void Negative_Validation_Check_for_Product_Add(List<WebElement> inputs, T
 		System.out.println("Expected : Empty Product Name");
 		System.out.println("Actual   : " + Actual_Name_After_Reset);
 
-		if(Actual_Name_After_Reset!=null && !Actual_Name_After_Reset.isEmpty()){
+		if(!Actual_Name_After_Reset.isEmpty()){
 
 			System.out.println("Result : FAIL");
 			System.out.println("Reason : Previous Product Name was restored after form reset");

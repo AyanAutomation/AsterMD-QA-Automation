@@ -120,54 +120,54 @@ public class Settings_Module extends Product_Module{
 		WebElement Patient_Portal_Radio = p.Verify_in_Patient_Portal_Radio();
 		Boolean Patient_Portal_Checked = Patient_Portal_Radio.isSelected();
 
-		Boolean Existing_Configuration_Matches = false;
+		Configuration_Check:{
 
-		if(Patient_Portal_Checked == true){
+			if(Patient_Portal_Checked == true){
 
-			WebElement Existing_ID_Upload_Checkbox = p.ID_Upload_Checkbox();
-			Boolean Existing_ID_Upload_Checked = Existing_ID_Upload_Checkbox.isSelected();
+				WebElement Existing_ID_Upload_Checkbox = p.ID_Upload_Checkbox();
+				Boolean Existing_ID_Upload_Checked = Existing_ID_Upload_Checkbox.isSelected();
 
-			if(Existing_ID_Upload_Checked == true){
+				if(Existing_ID_Upload_Checked == true){
 
-				WebElement Existing_SSN_Input_Checkbox = p.SSN_Input_Checkbox();
-				Boolean Existing_SSN_Input_Checked = Existing_SSN_Input_Checkbox.isSelected();
+					WebElement Existing_SSN_Input_Checkbox = p.SSN_Input_Checkbox();
+					Boolean Existing_SSN_Input_Checked = Existing_SSN_Input_Checkbox.isSelected();
 
-				if(Existing_SSN_Input_Checked == true){
+					if(Existing_SSN_Input_Checked == true){
 
-					WebElement Existing_Verification_Form_Dropdown = p.Verification_Form_Dropdown();
-					String Existing_Verification_Form = Existing_Verification_Form_Dropdown.getText().trim();
-					Existing_Configuration_Matches = Existing_Verification_Form.equals(Expected_Verification_Form);
+						WebElement Existing_Verification_Form_Dropdown = p.Verification_Form_Dropdown();
+						String Existing_Verification_Form = Existing_Verification_Form_Dropdown.getText().trim();
+
+						if(Existing_Verification_Form.equals(Expected_Verification_Form)){
+
+							System.out.println();
+							System.out.println("---------------- EXISTING CONFIGURATION ----------------");
+							System.out.println("Verification Process : Verify in Patient Portal");
+							System.out.println("ID Upload            : Checked");
+							System.out.println("SSN Input            : Checked");
+							System.out.println("Verification Form    : " + Expected_Verification_Form);
+							System.out.println("Action               : All settings already match. Closing with Cancel.");
+
+							Report_Listen.log_print_in_report().info("All Identity Verification settings already match | Action: Click Cancel | Save: Skipped");
+
+							WebElement Cancel_Button = p.Cancel_Button();
+							rp.movetoelement(Cancel_Button);
+							Cancel_Button.click();
+
+							rp.wait_for_invisibilty_of_theElement(Form);
+
+							System.out.println("Popup                : Closed");
+							System.out.println("Result               : PASS");
+
+							Report_Listen.log_print_in_report().pass("Identity Verification configuration is correct | Process: Verify in Patient Portal | ID Upload: Checked | SSN Input: Checked | Verification Form: " + Expected_Verification_Form + " | Popup closed using Cancel | Result: PASS");
+							break Configuration_Check;
+
+						}
+
+					}
 
 				}
 
 			}
-
-		}
-
-		if(Existing_Configuration_Matches == true){
-
-			System.out.println();
-			System.out.println("---------------- EXISTING CONFIGURATION ----------------");
-			System.out.println("Verification Process : Verify in Patient Portal");
-			System.out.println("ID Upload            : Checked");
-			System.out.println("SSN Input            : Checked");
-			System.out.println("Verification Form    : " + Expected_Verification_Form);
-			System.out.println("Action               : All settings already match. Closing with Cancel.");
-
-			Report_Listen.log_print_in_report().info("All Identity Verification settings already match | Action: Click Cancel | Save: Skipped");
-
-			WebElement Cancel_Button = p.Cancel_Button();
-			rp.movetoelement(Cancel_Button);
-			Cancel_Button.click();
-
-			rp.wait_for_invisibilty_of_theElement(Form);
-
-			System.out.println("Popup                : Closed");
-			System.out.println("Result               : PASS");
-
-			Report_Listen.log_print_in_report().pass("Identity Verification configuration is correct | Process: Verify in Patient Portal | ID Upload: Checked | SSN Input: Checked | Verification Form: " + Expected_Verification_Form + " | Popup closed using Cancel | Result: PASS");
-		}
-		else{
 
 			System.out.println();
 			System.out.println("---------------- VERIFICATION PROCESS ----------------");

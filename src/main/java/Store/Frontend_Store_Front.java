@@ -2825,7 +2825,7 @@ public void Treatment_Variant_Selector(TreeMap<String, String> Form_Data){
 		return;
 	}
 
-	if(Expected_Variant == null || Expected_Variant.isBlank()){
+	if(Expected_Variant.isBlank()){
 
 		System.out.println();
 		System.out.println("Treatment Variant : Keeping default selection");
@@ -2868,7 +2868,7 @@ public void Treatment_Variant_Selector(TreeMap<String, String> Form_Data){
 
 			Report_Listen.log_print_in_report().pass("Treatment variant selected successfully: " + Product_Name + " | " + Actual_Variant);
 
-			if(Expected_Subscription != null && Expected_Subscription.contains("Recurring") && Actual_Billing.equalsIgnoreCase("Billed once")){
+			if(Expected_Subscription.contains("Recurring") && Actual_Billing.equalsIgnoreCase("Billed once")){
 
 				System.out.println();
 				System.out.println("WARNING : Storefront billing label differs from Admin subscription mapping.");
