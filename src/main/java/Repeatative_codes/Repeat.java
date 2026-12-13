@@ -9,6 +9,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebDriverException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.interactions.Actions;
@@ -166,6 +167,7 @@ public class Repeat {
 		 
 	     
 	   	 WebDriverWait w = new WebDriverWait(d,Duration.ofSeconds(20));
+	   	 w.ignoring(WebDriverException.class);
 	   	 w.until(ExpectedConditions.invisibilityOf(element));
 	   	 
 		 }
