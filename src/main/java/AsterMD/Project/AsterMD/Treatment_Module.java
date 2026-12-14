@@ -575,7 +575,7 @@ public class Treatment_Module extends Product_Module{
 			List<WebElement> Intake_Popup_Rows = p.Intake_Popup_Rows();
 			Boolean Intake_Popup_Rows_Visibility = rp.check_element_visibility(Intake_Popup_Rows, 10);
 			Assert.assertTrue(Intake_Popup_Rows_Visibility == true, "Intake Form popup rows did not load | Intake Form: " + Form_Row_Text);
-            rp.wait_for_theElement(Intake_Form_Rows);
+            rp.wait_for_theElement(Intake_Popup_Rows);
             Thread.sleep(750);
 			for(WebElement Intake_Popup_Row : Intake_Popup_Rows){
 
