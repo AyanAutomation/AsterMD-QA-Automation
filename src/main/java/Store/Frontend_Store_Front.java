@@ -475,9 +475,16 @@ public class Frontend_Store_Front extends Patient_Module {
 	Patient_20.put("Phone", "6175550330");
 	Patient_20.put("Date of Birth", "03/26/1994");
 	Patient_20.put("Biological Sex at Birth", "Male");
+	Patient_20.put("State", "West Virginia");
+	Patient_20.put("Residential State", "WV");
+	Patient_20.put("Current Location State", "WV");
 	Patient_20.put("Height", "65");
 	Patient_20.put("Weight", "150");
 	Patient_20.put("Address", "1420 QA Marlborough Street");
+	Patient_20.put("City", "Charleston");
+	Patient_20.put("Delivery State", "West Virginia");
+	Patient_20.put("Zipcode", "25301");
+	Patient_20.put("ZIP Code", "25301");
 	Patient_20.put("Cardholder Name", "Hamish Hurst");
 	Patient_20.put("Doctor Name", "Dr. Cynthia Collins");
 	Patient_20.put("ID Verification Image", "ID_Verification_data16.png");
@@ -1173,10 +1180,10 @@ public class Frontend_Store_Front extends Patient_Module {
 		{ Patient_14 },  
 		{ Patient_15 },
 		{ Patient_16 },
-		{ Patient_17 },   */
-		{ Patient_18 },  /*
-		{ Patient_19 },
-		{ Patient_20 }, 
+		{ Patient_17 },
+		{ Patient_18 },
+		{ Patient_19 },   */
+		{ Patient_20 }, /*
 		{ Patient_21 },  
 		{ Patient_22 },  
 		{ Patient_23 },  
