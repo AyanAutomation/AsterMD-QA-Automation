@@ -88,10 +88,12 @@ public class Treatment_Module extends Product_Module{
 		
 
 		System.out.println();
-		System.out.println("Treatment Rows Retrieved : " + rows.size());
+		int Retrieved_Rows_Count = rows.size();
+		System.out.println("Treatment Rows Retrieved : " + Retrieved_Rows_Count);
 		System.out.println("Result : PASS - Treatment list accessed successfully.");
 
-		Report_Listen.log_print_in_report().pass("Treatment Module is visible. Treatment rows retrieved: " + rows.size());
+		int Reported_Rows_Count = rows.size();
+		Report_Listen.log_print_in_report().pass("Treatment Module is visible. Treatment rows retrieved: " + Reported_Rows_Count);
 		
 		if(row_visibilty==true) {
 
@@ -119,11 +121,13 @@ public class Treatment_Module extends Product_Module{
    @Test(dataProvider="Storefront_Product_Data", dataProviderClass=Frontend_Store_Front.class)
    public void Treatment_Patient_Details_Check(TreeMap<String,String> Patient_Data, TreeMap<String,String> Product_Data) throws Exception{
 
-    Boolean Checkout_Only = Boolean.parseBoolean(Product_Data.get("Checkout Only"));
+    String Checkout_Only_Value = Product_Data.get("Checkout Only");
+    Boolean Checkout_Only = Boolean.parseBoolean(Checkout_Only_Value);
 
     if(Checkout_Only == true){
 
-        String Skip_Message = "Treatment Patient Details Check | Product: " + Product_Data.get("Product Name") + " | Result: SKIPPED | Reason: Checkout-only product";
+        String Skipped_Product_Name = Product_Data.get("Product Name");
+        String Skip_Message = "Treatment Patient Details Check | Product: " + Skipped_Product_Name + " | Result: SKIPPED | Reason: Checkout-only product";
 
         System.out.println();
         System.out.println(Skip_Message);
@@ -136,7 +140,9 @@ public class Treatment_Module extends Product_Module{
         Product_Module_Locaters p = new Product_Module_Locaters(d);
         Treatment_Module_Locaters pp = new Treatment_Module_Locaters(d);
 
-        String Patient_Name = Patient_Data.get("First Name") + " " + Patient_Data.get("Last Name");
+        String First_Name = Patient_Data.get("First Name");
+        String Last_Name = Patient_Data.get("Last Name");
+        String Patient_Name = First_Name + " " + Last_Name;
         String Product_Name = Product_Data.get("Product Name");
         String Doctor_Name = Patient_Data.get("Doctor Name");
         String Expected_Status = "Prescription Issued";
@@ -157,7 +163,8 @@ public class Treatment_Module extends Product_Module{
         System.out.println();
         System.out.println("---------- TREATMENT PATIENT SEARCH ----------");
         System.out.println("Expected Patient : " + Patient_Name);
-        System.out.println("Total Rows       : " + Rows.size());
+        int Rows_Count = Rows.size();
+        System.out.println("Total Rows       : " + Rows_Count);
 
         Main_row_loop:
         for(WebElement Row : Rows){
@@ -231,11 +238,13 @@ public class Treatment_Module extends Product_Module{
 	@Test(dataProvider="Storefront_Product_Data", dataProviderClass=Frontend_Store_Front.class)
 	public void Intake_form_Admin_Check(TreeMap<String,String> Patient_Data, TreeMap<String,String> Product_Data) throws Exception{
 
-		Boolean Checkout_Only = Boolean.parseBoolean(Product_Data.get("Checkout Only"));
+		String Checkout_Only_Value = Product_Data.get("Checkout Only");
+		Boolean Checkout_Only = Boolean.parseBoolean(Checkout_Only_Value);
 
 		if(Checkout_Only == true){
 
-			String Skip_Message = "Admin Intake Check | Product: " + Product_Data.get("Product Name") + " | Result: SKIPPED | Reason: Checkout-only product";
+			String Skipped_Product_Name = Product_Data.get("Product Name");
+			String Skip_Message = "Admin Intake Check | Product: " + Skipped_Product_Name + " | Result: SKIPPED | Reason: Checkout-only product";
 
 			System.out.println();
 			System.out.println(Skip_Message);
@@ -248,7 +257,9 @@ public class Treatment_Module extends Product_Module{
 			Repeat rp = new Repeat(d);
 			List<String> Mismatches = new ArrayList<String>();
 
-			String Patient_Name = Patient_Data.get("First Name") + " " + Patient_Data.get("Last Name");
+			String First_Name = Patient_Data.get("First Name");
+			String Last_Name = Patient_Data.get("Last Name");
+			String Patient_Name = First_Name + " " + Last_Name;
 			String Product_Name = Product_Data.get("Product Name");
 			String Scenario = "Admin Intake Check | Patient: " + Patient_Name + " | Product: " + Product_Name;
 
@@ -294,7 +305,9 @@ public class Treatment_Module extends Product_Module{
 
 			}
 
-			Assert.assertTrue(Mismatches.size() == 0, Scenario + "\n" + String.join("\n", Mismatches));
+			int Mismatches_Count = Mismatches.size();
+			String Mismatch_Details = String.join("\n", Mismatches);
+			Assert.assertTrue(Mismatches_Count == 0, Scenario + "\n" + Mismatch_Details);
 			System.out.println();
 			System.out.println("Admin Intake : PASS");
 			Report_Listen.log_print_in_report().pass(Scenario + " | Result: PASS");
@@ -312,7 +325,9 @@ public class Treatment_Module extends Product_Module{
 		TreeMap<String,String> Actual_Data = new TreeMap<String,String>();
 		List<String> Mismatches = new ArrayList<String>();
 
-		String Patient_Name = Patient_Data.get("First Name") + " " + Patient_Data.get("Last Name");
+		String First_Name = Patient_Data.get("First Name");
+		String Last_Name = Patient_Data.get("Last Name");
+		String Patient_Name = First_Name + " " + Last_Name;
 		String Product_Name = Product_Data.get("Product Name");
 
 		WebElement Details_Title = p.Admin_Patient_Details_Title();
@@ -457,19 +472,27 @@ public class Treatment_Module extends Product_Module{
 
 			}
 
-			Actual_Data.put(Label_text, Value_text.replaceAll("\\s+", " ").trim());
+			String Normalized_Value_Text = Value_text.replaceAll("\\s+", " ").trim();
+			Actual_Data.put(Label_text, Normalized_Value_Text);
 
 		} }
 
 		//Assert.assertEquals(Actual_Data.get("Case ID"), Case_ID, "The reopened Admin order has a different Case ID.");
 
-		Expected_Data.put("First Name", Patient_Data.get("First Name"));
-		Expected_Data.put("Last Name", Patient_Data.get("Last Name"));
-		Expected_Data.put("Email", Patient_Data.get("Email"));
-		Expected_Data.put("Phone", Patient_Data.get("Phone").replaceAll("\\D", ""));
-		Expected_Data.put("Date of Birth", Patient_Data.get("Date of Birth"));
-		Expected_Data.put("Gender", Patient_Data.get("Biological Sex at Birth"));
-		Expected_Data.put("Status", Expected_Status.trim());
+		String Expected_First_Name = Patient_Data.get("First Name");
+		Expected_Data.put("First Name", Expected_First_Name);
+		String Expected_Last_Name = Patient_Data.get("Last Name");
+		Expected_Data.put("Last Name", Expected_Last_Name);
+		String Expected_Email = Patient_Data.get("Email");
+		Expected_Data.put("Email", Expected_Email);
+		String Expected_Phone = Patient_Data.get("Phone").replaceAll("\\D", "");
+		Expected_Data.put("Phone", Expected_Phone);
+		String Expected_Date_of_Birth = Patient_Data.get("Date of Birth");
+		Expected_Data.put("Date of Birth", Expected_Date_of_Birth);
+		String Expected_Gender = Patient_Data.get("Biological Sex at Birth");
+		Expected_Data.put("Gender", Expected_Gender);
+		String Expected_Status_Value = Expected_Status.trim();
+		Expected_Data.put("Status", Expected_Status_Value);
 
 		if(Payload_Doctor_Name.isBlank()){
 
@@ -480,7 +503,8 @@ public class Treatment_Module extends Product_Module{
 		}
 		else{
 
-			Expected_Data.put("Doctor", Payload_Doctor_Name.replaceAll("\\s+", " ").trim());
+			String Expected_Doctor_Name = Payload_Doctor_Name.replaceAll("\\s+", " ").trim();
+			Expected_Data.put("Doctor", Expected_Doctor_Name);
 
 		}
 
@@ -521,7 +545,9 @@ public class Treatment_Module extends Product_Module{
 		}
 
 		Admin_Intake_Data_Verification(Product_Data, Mismatches);
-		Assert.assertTrue(Mismatches.size() == 0, "Admin verification failed | Patient: " + Patient_Name + " | Product: " + Product_Name + "\n" + String.join("\n", Mismatches));
+		int Mismatches_Count = Mismatches.size();
+		String Mismatch_Details = String.join("\n", Mismatches);
+		Assert.assertTrue(Mismatches_Count == 0, "Admin verification failed | Patient: " + Patient_Name + " | Product: " + Product_Name + "\n" + Mismatch_Details);
 
 	}
 
@@ -543,7 +569,8 @@ public class Treatment_Module extends Product_Module{
 			if(Key.startsWith("Intake Q&A - ") || Key.equals("Intake Reason") || Key.equals("Notes")){
 
 				String Label_text = Key.replaceFirst("^Intake Q&A - ", "").replaceFirst("^\\d+[.)]\\s*", "").replaceAll("[\\s:*]+$", "").replaceAll("\\s+", " ").trim();
-				Expected_Intake_Data.put(Label_text, Product_Data.get(Key));
+				String Expected_Intake_Value = Product_Data.get(Key);
+				Expected_Intake_Data.put(Label_text, Expected_Intake_Value);
 
 			}
 
@@ -582,9 +609,11 @@ public class Treatment_Module extends Product_Module{
 				List<WebElement> Labels = Intake_Popup_Row.findElements(By.xpath(".//span[contains(@class,'flex-grow-')]"));
 				List<WebElement> Values = p.Intake_Popup_Values(Intake_Popup_Row);
 
-				if(Labels.size() == Values.size()){
+				int Labels_Count = Labels.size();
+				int Values_Count = Values.size();
+				if(Labels_Count == Values_Count){
 
-					for(int i=0; i<Labels.size(); i++){
+					for(int i=0; i<Labels_Count; i++){
 
 						WebElement Intake_Label = Labels.get(i);
 						String Label_text = Intake_Label.getText().trim().replaceFirst("(?i)^Intake Q&A\\s*-\\s*", "").replaceFirst("^\\d+[.)]\\s*", "").replaceAll("[\\s:*]+$", "").replaceAll("\\s+", " ").trim();
@@ -604,11 +633,13 @@ public class Treatment_Module extends Product_Module{
 
 						if(Actual_Intake_Data.containsKey(Label_text) == false){
 
-							Actual_Intake_Data.put(Label_text, new ArrayList<String>());
+							List<String> New_Label_Values = new ArrayList<String>();
+							Actual_Intake_Data.put(Label_text, New_Label_Values);
 
 						}
 
-						Actual_Intake_Data.get(Label_text).add(Value_text);
+						List<String> Label_Values = Actual_Intake_Data.get(Label_text);
+						Label_Values.add(Value_text);
 
 					}
 
@@ -629,7 +660,8 @@ public class Treatment_Module extends Product_Module{
 		for(String Label_text : Expected_Intake_Data.keySet()){
 
 			String Expected_Value = Expected_Intake_Data.get(Label_text);
-			List<String> Actual_Values = Actual_Intake_Data.getOrDefault(Label_text, List.of());
+			List<String> Empty_Actual_Values = List.of();
+			List<String> Actual_Values = Actual_Intake_Data.getOrDefault(Label_text, Empty_Actual_Values);
 			String Comparison = "Intake Label: " + Label_text + " | Expected: " + Expected_Value + " | Actual: " + Actual_Values;
 
 			System.out.println();
@@ -637,7 +669,8 @@ public class Treatment_Module extends Product_Module{
 			System.out.println("Expected : " + Expected_Value);
 			System.out.println("Actual   : " + Actual_Values);
 
-			if(Actual_Values.contains(Expected_Value.replaceAll("\\s+", " ").trim())){
+			String Normalized_Expected_Value = Expected_Value.replaceAll("\\s+", " ").trim();
+			if(Actual_Values.contains(Normalized_Expected_Value)){
 
 				System.out.println("Result   : PASS");
 				Report_Listen.log_print_in_report().pass(Comparison);

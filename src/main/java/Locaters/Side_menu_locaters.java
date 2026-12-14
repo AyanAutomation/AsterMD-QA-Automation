@@ -39,7 +39,8 @@ public class Side_menu_locaters extends Repeat{
 	wait_for_theElement(Side_menu);
 	return Side_menu;} 
 	public List<WebElement> options(){
-	List<WebElement> options = Side_menu().findElements(By.xpath(".//li[contains(@class,'ant-menu-item')]"));
+	WebElement Side_Menu_Container = Side_menu();
+	List<WebElement> options = Side_Menu_Container.findElements(By.xpath(".//li[contains(@class,'ant-menu-item')]"));
 	wait_for_theElement(options);
 	return options;} 
 	public WebElement Menu_Expander(){

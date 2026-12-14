@@ -265,7 +265,8 @@ public class Vrio_Master_Locaters extends Repeat {
 	wait_for_theElement(Navigation_Menu);
 	return Navigation_Menu;}
 	public List<WebElement> Nav_options(){
-	List<WebElement> Nav_options=Navigation_Menu().findElements(By.xpath(".//span"));
+	WebElement Navigation_Menu_Container=Navigation_Menu();
+	List<WebElement> Nav_options=Navigation_Menu_Container.findElements(By.xpath(".//span"));
 	wait_for_theElement(Nav_options);
 	return Nav_options;}
 	public WebElement Campaign_Add_Button(){

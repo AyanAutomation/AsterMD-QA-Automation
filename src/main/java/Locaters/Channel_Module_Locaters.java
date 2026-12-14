@@ -408,7 +408,8 @@ public class Channel_Module_Locaters extends Repeat{
 	wait_for_theElement(Tooltip);
 	return Tooltip;}
 	public WebElement Modal_Submit_button(){
-	WebElement Modal_Submit_button=Pop_up().findElement(By.xpath(".//button[@type='button' and contains(@class,'ant-btn-primary ant-btn-color-primary ant-btn-variant-solid')]"));
+	WebElement Pop_up_Dialog=Pop_up();
+	WebElement Modal_Submit_button=Pop_up_Dialog.findElement(By.xpath(".//button[@type='button' and contains(@class,'ant-btn-primary ant-btn-color-primary ant-btn-variant-solid')]"));
 	wait_for_theElement(Modal_Submit_button);
 	return Modal_Submit_button;}
 	public WebElement Pop_up(){

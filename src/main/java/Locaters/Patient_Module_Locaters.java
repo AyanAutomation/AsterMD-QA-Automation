@@ -333,11 +333,13 @@ public class Patient_Module_Locaters extends Repeat{
 	public WebElement Today_Button_Calender(int calender_index) {
 
 		if (calender_index == 0) {
-			WebElement Today_Button_Calender_One = First_Popup_Calendar().findElement(By.xpath(".//li[@class='ant-picker-now']"));
+			WebElement First_Popup_Calendar_Panel = First_Popup_Calendar();
+			WebElement Today_Button_Calender_One = First_Popup_Calendar_Panel.findElement(By.xpath(".//li[@class='ant-picker-now']"));
 			wait_for_theElement(Today_Button_Calender_One);
 			return Today_Button_Calender_One;
 		} else {
-			WebElement Today_Button_Calender_Two = Second_Popup_Calendar().findElement(By.xpath(".//li[@class='ant-picker-now']"));
+			WebElement Second_Popup_Calendar_Panel = Second_Popup_Calendar();
+			WebElement Today_Button_Calender_Two = Second_Popup_Calendar_Panel.findElement(By.xpath(".//li[@class='ant-picker-now']"));
 			wait_for_theElement(Today_Button_Calender_Two);
 			return Today_Button_Calender_Two;
 		}
@@ -355,7 +357,8 @@ public class Patient_Module_Locaters extends Repeat{
 	wait_for_theElement(Table);
 	return Table;} 
 	public List<WebElement> Table_Rows(){
-	List<WebElement> Table_Rows =Table().findElements(By.xpath(".//tr[contains(@class,'ant-table-row-level-')]"));
+	WebElement Patient_Table = Table();
+	List<WebElement> Table_Rows =Patient_Table.findElements(By.xpath(".//tr[contains(@class,'ant-table-row-level-')]"));
 	wait_for_theElement(Table_Rows);
 	return Table_Rows;} 
 	public WebElement Patient_Details_Edit_Button(){

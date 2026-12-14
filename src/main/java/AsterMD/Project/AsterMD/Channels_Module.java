@@ -3567,7 +3567,9 @@ public Object[][] Patient_Portal_Combined_Data(){
 	Object[][] Patient_Portal_datas = Patient_Portal_Create_Data();
 	Object[][] FAQ_Section_datas = FAQ_Section_Create_Data();
 
-	int n = Math.min(Patient_Portal_datas.length, FAQ_Section_datas.length);
+	int Patient_Portal_Data_Count = Patient_Portal_datas.length;
+	int FAQ_Section_Data_Count = FAQ_Section_datas.length;
+	int n = Math.min(Patient_Portal_Data_Count, FAQ_Section_Data_Count);
 
 	Object[][] combined_data = new Object[n][2];
 
@@ -3727,7 +3729,8 @@ public void Channel_Add(TreeMap<String, String> Channel_data) throws Exception{
 	WebElement API_Mail_Input = p.API_Contact_Mail_input();
 	API_Mail_Input.sendKeys(API_Contact_Mail);
 	
-	p.Done_Button().click();
+	WebElement Done_Button = p.Done_Button();
+	Done_Button.click();
 	
 	WebElement Confirmation_Message = p.Success_Toast();
 	String Confirmation_Message_Text = Confirmation_Message.getText().trim();
@@ -3828,7 +3831,8 @@ public void Channel_Add(TreeMap<String, String> Channel_data) throws Exception{
 
 	for(WebElement Card : Cards){
 
-		String Channel_Name = Card.findElement(By.xpath(".//*[contains(@class,'text-dark')]")).getText().trim();
+		WebElement Channel_Name_Element = Card.findElement(By.xpath(".//*[contains(@class,'text-dark')]"));
+		String Channel_Name = Channel_Name_Element.getText().trim();
 
 		if(Channel_Name.equalsIgnoreCase(ChannelName)){
 
@@ -3872,7 +3876,8 @@ public void Channel_Add(TreeMap<String, String> Channel_data) throws Exception{
 	System.out.println("---------------- CURRENT DOCTOR NETWORK SELECTION ----------------");
 	System.out.println("Channel                : " + ChannelName);
 	System.out.println("Required Selection     : My Beluga only");
-	System.out.println("Current Selected Count : " + Dr_Networks.size());
+	int Dr_Networks_Count = Dr_Networks.size();
+	System.out.println("Current Selected Count : " + Dr_Networks_Count);
 
 	for(WebElement Dr_Network : Dr_Networks){
 
@@ -3881,20 +3886,22 @@ public void Channel_Add(TreeMap<String, String> Channel_data) throws Exception{
 
 		System.out.println("Selected Network       : " + Dr_Network_Selected);
 
-		Report_Listen.log_print_in_report().info("Current doctor network selection | Channel: " + ChannelName + " | Network: " + Dr_Network_Selected + " | Selected Count: " + Dr_Networks.size());
+		Report_Listen.log_print_in_report().info("Current doctor network selection | Channel: " + ChannelName + " | Network: " + Dr_Network_Selected + " | Selected Count: " + Dr_Networks_Count);
 	}
 
-	if(Selected_Dr_Network_Names.size() == 1 && Selected_Dr_Network_Names.contains("My Beluga")){
+	int Selected_Dr_Network_Names_Count = Selected_Dr_Network_Names.size();
+	if(Selected_Dr_Network_Names_Count == 1 && Selected_Dr_Network_Names.contains("My Beluga")){
 
 		System.out.println();
 		System.out.println("---------------- DOCTOR NETWORK RESULT ----------------");
 		System.out.println("Expected       : My Beluga only");
-		System.out.println("Actual         : " + Selected_Dr_Network_Names.get(0));
-		System.out.println("Selected Count : " + Dr_Networks.size());
+		String First_Selected_Dr_Network = Selected_Dr_Network_Names.get(0);
+		System.out.println("Actual         : " + First_Selected_Dr_Network);
+		System.out.println("Selected Count : " + Dr_Networks_Count);
 		System.out.println("Action         : Configuration already correct. Save skipped.");
 		System.out.println("Result         : PASS");
 
-		Report_Listen.log_print_in_report().pass("Doctor network configuration already correct | Channel: " + ChannelName + " | Expected: My Beluga only | Actual: " + Selected_Dr_Network_Names.get(0) + " | Selected Count: " + Dr_Networks.size() + " | Save: Skipped | Reason: No changes required.");
+		Report_Listen.log_print_in_report().pass("Doctor network configuration already correct | Channel: " + ChannelName + " | Expected: My Beluga only | Actual: " + First_Selected_Dr_Network + " | Selected Count: " + Dr_Networks_Count + " | Save: Skipped | Reason: No changes required.");
 	}
 	else{
 
@@ -4002,9 +4009,11 @@ public void Channel_Add(TreeMap<String, String> Channel_data) throws Exception{
 
 			List<WebElement> Selected_Dr_Networks = p.Dr_Network_Chips(Provider_Section);
 
-			Assert_Check.assertEquals(Selected_Dr_Networks.size(), 1, "After updating the selection, only My Beluga should remain selected.");
+			int Selected_Dr_Networks_Count = Selected_Dr_Networks.size();
+			Assert_Check.assertEquals(Selected_Dr_Networks_Count, 1, "After updating the selection, only My Beluga should remain selected.");
 
-			String Actual_Dr_Network = Selected_Dr_Networks.get(0).getText().trim();
+			WebElement First_Selected_Dr_Network_Chip = Selected_Dr_Networks.get(0);
+			String Actual_Dr_Network = First_Selected_Dr_Network_Chip.getText().trim();
 
 			Assert_Check.assertEquals(Actual_Dr_Network, "My Beluga", "The remaining selected doctor network should be My Beluga.");
 
@@ -4012,10 +4021,10 @@ public void Channel_Add(TreeMap<String, String> Channel_data) throws Exception{
 			System.out.println("---------------- VERIFY UPDATED SELECTION ----------------");
 			System.out.println("Expected       : My Beluga only");
 			System.out.println("Actual         : " + Actual_Dr_Network);
-			System.out.println("Selected Count : " + Selected_Dr_Networks.size());
+			System.out.println("Selected Count : " + Selected_Dr_Networks_Count);
 			System.out.println("Selection Check: PASS");
 
-			Report_Listen.log_print_in_report().info("Updated selection verified before saving | Channel: " + ChannelName + " | Expected: My Beluga only | Actual: " + Actual_Dr_Network + " | Selected Count: " + Selected_Dr_Networks.size());
+			Report_Listen.log_print_in_report().info("Updated selection verified before saving | Channel: " + ChannelName + " | Expected: My Beluga only | Actual: " + Actual_Dr_Network + " | Selected Count: " + Selected_Dr_Networks_Count);
 
 			WebElement Save_Button = p.Save_Button();
 			rp.movetoelement(Save_Button);
@@ -4035,7 +4044,7 @@ public void Channel_Add(TreeMap<String, String> Channel_data) throws Exception{
 			System.out.println();
 
 			Report_Listen.log_print_in_report().info("Channel configuration confirmation | Message: " + Confirmation_Message_Text);
-			Report_Listen.log_print_in_report().pass("Doctor network configuration saved successfully | Channel: " + ChannelName + " | Doctor Network: " + Actual_Dr_Network + " | Selected Count: " + Selected_Dr_Networks.size() + " | Result: PASS");
+			Report_Listen.log_print_in_report().pass("Doctor network configuration saved successfully | Channel: " + ChannelName + " | Doctor Network: " + Actual_Dr_Network + " | Selected Count: " + Selected_Dr_Networks_Count + " | Result: PASS");
 		}
 		else{
 
@@ -4158,7 +4167,8 @@ public void Channel_Add(TreeMap<String, String> Channel_data) throws Exception{
 			rp.wait_for_invisibilty_of_theElement(p.First_Virtual_List_holder);
 
 			Auth_feild = p.Two_Factor_Authentication_Field();
-			int Remaining_Auth_Count = Auth_feild.findElements(By.xpath(Auth_Option_XPath)).size();
+			List<WebElement> Remaining_Auth_Options = Auth_feild.findElements(By.xpath(Auth_Option_XPath));
+			int Remaining_Auth_Count = Remaining_Auth_Options.size();
 
 			System.out.println("Action   : Authentication dropdown closed.");
 			System.out.println("Expected : 0 selected options");
@@ -4369,11 +4379,12 @@ public void Product_Assign_in_Channel_Add(TreeMap<String, String> Product_data) 
 		System.out.println("---------------- PRODUCT ASSIGNMENT FAILED ----------------");
 		System.out.println("Product : " + Product_Name);
 		System.out.println("Result  : FAIL");
-		System.out.println("Reason  : " + e.getMessage());
+		String Failure_Reason = e.getMessage();
+		System.out.println("Reason  : " + Failure_Reason);
 		System.out.println();
 
 		Report_Listen.log_print_in_report().fail("Product assignment failed: " + Product_Name);
-		Report_Listen.log_print_in_report().fail("Reason: " + e.getMessage());
+		Report_Listen.log_print_in_report().fail("Reason: " + Failure_Reason);
 
 		throw e;
 	}
@@ -4385,7 +4396,8 @@ public void Patient_Portal_FAQ_Add(TreeMap<String, String> FAQ_data) throws Exce
 	Channel_Module_Locaters p = new Channel_Module_Locaters(d);
 	Repeat rp = new Repeat(d);
 
-	int Section_count = Integer.parseInt(FAQ_data.get("Section Count"));
+	String Section_Count_Value = FAQ_data.get("Section Count");
+	int Section_count = Integer.parseInt(Section_Count_Value);
 
 	System.out.println();
 	System.out.println("============================================================");
@@ -4397,7 +4409,8 @@ public void Patient_Portal_FAQ_Add(TreeMap<String, String> FAQ_data) throws Exce
 	Report_Listen.log_print_in_report().info("---------------- PATIENT PORTAL FAQ ----------------");
 	Report_Listen.log_print_in_report().info("Section Count: " + Section_count);
 
-	boolean visiblitiy = rp.check_element_visibility(p.Form(), 5);
+	WebElement Form = p.Form();
+	boolean visiblitiy = rp.check_element_visibility(Form, 5);
 
 	if(!visiblitiy){
 
@@ -4415,7 +4428,8 @@ public void Patient_Portal_FAQ_Add(TreeMap<String, String> FAQ_data) throws Exce
 		List<WebElement> Buttons = Patient_portal_section_in_list.findElements(By.xpath(".//button[contains(@class,'ant-btn-variant-outlined')]"));
 		rp.wait_for_theElement(Buttons);
 
-		Buttons.get(0).click();
+		WebElement Config_Button = Buttons.get(0);
+		Config_Button.click();
 
 		new FluentWait<WebDriver>(d)
 			.withTimeout(Duration.ofSeconds(80))
@@ -4445,7 +4459,8 @@ public void Patient_Portal_FAQ_Add(TreeMap<String, String> FAQ_data) throws Exce
 		WebElement Card_Text_element = Card.findElement(By.xpath(".//*[contains(@class,'ant-typography text-dark')]"));
 		rp.wait_for_theElement(Card_Text_element);
 
-		if(Card_Text_element.getText().trim().contains("Treatment FAQs")){
+		String Card_Text = Card_Text_element.getText().trim();
+		if(Card_Text.contains("Treatment FAQs")){
 
 			WebElement Toggle_Button = Card.findElement(By.xpath(".//button"));
 			rp.wait_for_theElement(Toggle_Button);
@@ -4486,10 +4501,12 @@ public void Patient_Portal_FAQ_Add(TreeMap<String, String> FAQ_data) throws Exce
 	List<WebElement> Question_Sections = p.Question_Sections();
 	rp.wait_for_theElement(Question_Sections);
 
-	System.out.println("Created Sections  : " + Question_Sections.size());
+	int Created_Sections_Count = Question_Sections.size();
+	System.out.println("Created Sections  : " + Created_Sections_Count);
 	System.out.println();
 
-	Report_Listen.log_print_in_report().info("Created FAQ Sections: " + Question_Sections.size());
+	int Created_FAQ_Sections_Count = Question_Sections.size();
+	Report_Listen.log_print_in_report().info("Created FAQ Sections: " + Created_FAQ_Sections_Count);
 
 	for(int s=0;s<Section_count;s++){
 
@@ -4498,7 +4515,8 @@ public void Patient_Portal_FAQ_Add(TreeMap<String, String> FAQ_data) throws Exce
 
 		String Group_Title = FAQ_data.get(Section_Key + "Group Name");
 		String Group_Description = FAQ_data.get(Section_Key + "Group Description");
-		int Question_Answer_Count = Integer.parseInt(FAQ_data.get(Section_Key + "Question Count"));
+		String Question_Count_Value = FAQ_data.get(Section_Key + "Question Count");
+		int Question_Answer_Count = Integer.parseInt(Question_Count_Value);
 
 		WebElement Question_Section = Question_Sections.get(s);
 
@@ -4536,14 +4554,18 @@ public void Patient_Portal_FAQ_Add(TreeMap<String, String> FAQ_data) throws Exce
 
 			int Question_Number = q+1;
 
+			WebElement Question_Input = All_Question_input.get(q);
+			String Question_Text = FAQ_data.get(Section_Key + "Question " + Question_Number);
 			rp.React_Input_Value_Setter(
-				All_Question_input.get(q),
-				FAQ_data.get(Section_Key + "Question " + Question_Number)
+				Question_Input,
+				Question_Text
 			);
 
+			WebElement Answer_Input = All_Answers_input.get(q);
+			String Answer_Text = FAQ_data.get(Section_Key + "Answer " + Question_Number);
 			rp.React_Input_Value_Setter(
-				All_Answers_input.get(q),
-				FAQ_data.get(Section_Key + "Answer " + Question_Number)
+				Answer_Input,
+				Answer_Text
 			);
 		}
 
@@ -4608,7 +4630,8 @@ public void Patient_Portal_FAQ_Validator(TreeMap<String, String> FAQ_data, SoftA
 	Report_Listen.log_print_in_report().info("---------------- PATIENT PORTAL FAQ VALIDATION ----------------");
 	Report_Listen.log_print_in_report().info("Expected Section Count: " + Section_count);
 
-	Boolean visiblitiy = rp.check_element_visibility(p.Form(), 5);
+	WebElement Configuration_Form = p.Form();
+	Boolean visiblitiy = rp.check_element_visibility(Configuration_Form, 5);
 
 	if(visiblitiy!=true){
 
@@ -4846,7 +4869,8 @@ public void Patient_Portal_FAQ_Validator(TreeMap<String, String> FAQ_data, SoftA
 
 		System.out.println("---------------- SECTION " + Section_Number + " INDIVIDUAL FAQ VALIDATION ----------------");
 
-		int Validation_Count = Math.min(Question_Answer_Count, Math.min(Actual_Question_Count, Actual_Answer_Count));
+		int Actual_Question_Answer_Count = Math.min(Actual_Question_Count, Actual_Answer_Count);
+		int Validation_Count = Math.min(Question_Answer_Count, Actual_Question_Answer_Count);
 
 		for(int q=0;q<Validation_Count;q++){
 

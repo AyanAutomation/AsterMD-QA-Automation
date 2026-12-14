@@ -340,34 +340,66 @@ public class Pateint_Portal extends Frontend_Store_Front{
     	
        Patient_Portal_Locaters p = new Patient_Portal_Locaters(d);
    	   Repeat rp = new Repeat(d);
+
+   	   String Patient_Name = Patient_Data.get("First Name") + " " + Patient_Data.get("Last Name");
+   	   String Patient_Email = Patient_Data.get("Email");
+   	   String Product_Name = Product_Data.get("Product Name");
+
+   	   System.out.println();
+   	   System.out.println("---------- SWAP TREATMENT ----------");
+   	   System.out.println("Patient : " + Patient_Name);
+   	   System.out.println("Email   : " + Patient_Email);
+   	   System.out.println("Product : " + Product_Name);
+   	   Report_Listen.log_print_in_report().info("Starting Swap Treatment | Patient: " + Patient_Name + " | Email: " + Patient_Email + " | Product: " + Product_Name);
     	
        Patient_portal_header_menu_navigator("Treatments", Patient_Data, Product_Data);
        WebElement Completed_Treatment_Section = p.Completed_Treatment_section();
        rp.movetoelement(Completed_Treatment_Section);
+       System.out.println();
+       System.out.println("Action : Treatments page opened. Completed Treatments section in view.");
+       Report_Listen.log_print_in_report().info("Swap Treatment | Treatments page opened | Patient: " + Patient_Name);
        Boolean Loader_visilibility = rp.check_element_visibility(p.Loaders(), 4);
+       
        if(Loader_visilibility==true){
+    	   
     	   List<WebElement> loader= p.Loaders();
     	   rp.wait_for_invisibilty_of_theElement(loader);
+    	   System.out.println("Action : Treatment cards loader finished.");
+    	   Report_Listen.log_print_in_report().info("Swap Treatment | Treatment cards loader finished");
        }
        List<WebElement> Active_TreatmentCards = p.Active_Treatment_Cards();
+       int Active_TreatmentCards_Count = Active_TreatmentCards.size();
+       System.out.println();
+       System.out.println("Active Treatment Cards : " + Active_TreatmentCards_Count);
+       Report_Listen.log_print_in_report().info("Swap Treatment | Active treatment cards found: " + Active_TreatmentCards_Count);
        
        for(WebElement Active_TreatmentCard:Active_TreatmentCards ){
     	    
     	   WebElement Button = Active_TreatmentCard.findElement(By.xpath(".//button"));
     	   rp.wait_for_theElement(Button);
     	   rp.movetoelement(Button);
+    	   String Button_Text = Button.getText().trim();
     	   Button.click();
+    	   System.out.println();
+    	   System.out.println("Action : '" + Button_Text + "' clicked on an active treatment card.");
+    	   Report_Listen.log_print_in_report().info("Swap Treatment | Treatment card button clicked: " + Button_Text);
     	   
     	   Boolean SwapTreatment_Button_Visibilty=rp.check_element_visibility(p.Swap_treatment_button, 8);
+    	   
     	   if(SwapTreatment_Button_Visibilty==true){
     		   
     		   WebElement Swap_Button = p.Swap_treatment_button;
     		   rp.movetoelement(Swap_Button);
     		   Swap_Button.click();
+    		   System.out.println("Result : Swap Treatment button clicked.");
+    		   Report_Listen.log_print_in_report().pass("Swap Treatment | Swap Treatment button clicked | Patient: " + Patient_Name + " | Result: PASS");
     		   
     	   }
     	   
        }
+       System.out.println();
+       System.out.println("Result : Swap Treatment steps written so far completed (script in progress).");
+       Report_Listen.log_print_in_report().info("Swap Treatment | Steps written so far completed | Patient: " + Patient_Name);
        
        
        

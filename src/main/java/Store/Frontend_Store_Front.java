@@ -1703,14 +1703,22 @@ public Object[][] Storefront_Product_Data(){
     Object[][] Patient_Datas = Storefront_Patient_Details_Data();
     Object[][] Product_Intake_Datas = Storefront_Product_Variant_And_Intake_Data();
 
-    int n = Math.min(Patient_Datas.length, Product_Intake_Datas.length);
+    int Patient_Count = Patient_Datas.length;
+    int Product_Count = Product_Intake_Datas.length;
+    int n = Math.min(Patient_Count, Product_Count);
     Object[][] combined_data = new Object[n][2];
     int i = 0;
 
     while(i < n){
 
-        combined_data[i][0] = new TreeMap<String,String>((TreeMap<String,String>) Patient_Datas[i][0]);
-        combined_data[i][1] = new TreeMap<String,String>((TreeMap<String,String>) Product_Intake_Datas[i][0]);
+        Object Patient_Object = Patient_Datas[i][0];
+        TreeMap<String,String> Patient_Record = (TreeMap<String,String>) Patient_Object;
+        TreeMap<String,String> Patient_Data = new TreeMap<String,String>(Patient_Record);
+        combined_data[i][0] = Patient_Data;
+        Object Product_Object = Product_Intake_Datas[i][0];
+        TreeMap<String,String> Product_Record = (TreeMap<String,String>) Product_Object;
+        TreeMap<String,String> Product_Data = new TreeMap<String,String>(Product_Record);
+        combined_data[i][1] = Product_Data;
         i++;
 
     }
@@ -1895,14 +1903,22 @@ public Object[][] Patient_Profile_Edit_Data(){
     Object[][] Patient_Datas = Storefront_Patient_Details_Data();
     Object[][] Edit_Patient_Datas = Patient_Details_Edit_Data();
 
-    int n = Math.min(Patient_Datas.length, Edit_Patient_Datas.length);
+    int Patient_Count = Patient_Datas.length;
+    int Edit_Patient_Count = Edit_Patient_Datas.length;
+    int n = Math.min(Patient_Count, Edit_Patient_Count);
     Object[][] combined_data = new Object[n][2];
     int i = 0;
 
     while(i < n){
 
-        combined_data[i][0] = new TreeMap<String,String>((TreeMap<String,String>) Patient_Datas[i][0]);
-        combined_data[i][1] = new TreeMap<String,String>((TreeMap<String,String>) Edit_Patient_Datas[i][0]);
+        Object Patient_Object = Patient_Datas[i][0];
+        TreeMap<String,String> Patient_Record = (TreeMap<String,String>) Patient_Object;
+        TreeMap<String,String> Patient_Data = new TreeMap<String,String>(Patient_Record);
+        combined_data[i][0] = Patient_Data;
+        Object Edit_Patient_Object = Edit_Patient_Datas[i][0];
+        TreeMap<String,String> Edit_Patient_Record = (TreeMap<String,String>) Edit_Patient_Object;
+        TreeMap<String,String> Edit_Patient_Data = new TreeMap<String,String>(Edit_Patient_Record);
+        combined_data[i][1] = Edit_Patient_Data;
         i++;
 
     }
@@ -1927,8 +1943,10 @@ public Object[][] Patient_Profile_Edit_Data(){
 	ch.Target_url = Target_url;
 
 	String Product_Name = Product_Data.get("Product Name");
-	Boolean Proceed_To_Checkout_Directly = Boolean.parseBoolean(Product_Data.get("Proceed to Checkout Directly"));
-	Boolean Checkout_Only = Boolean.parseBoolean(Product_Data.get("Checkout Only"));
+	String Proceed_To_Checkout_Value = Product_Data.get("Proceed to Checkout Directly");
+	Boolean Proceed_To_Checkout_Directly = Boolean.parseBoolean(Proceed_To_Checkout_Value);
+	String Checkout_Only_Value = Product_Data.get("Checkout Only");
+	Boolean Checkout_Only = Boolean.parseBoolean(Checkout_Only_Value);
 
 	System.out.println();
 	System.out.println("============================================================");
@@ -1960,7 +1978,8 @@ public Object[][] Patient_Profile_Edit_Data(){
 
 		for(WebElement Medicine_Card : Medicine_Cards){
 
-			String Medicine_Name = Medicine_Card.findElement(By.xpath(".//h2")).getText().trim();
+			WebElement Medicine_Name_Heading = Medicine_Card.findElement(By.xpath(".//h2"));
+			String Medicine_Name = Medicine_Name_Heading.getText().trim();
 
 			if(Medicine_Name.equalsIgnoreCase(Product_Name)){
 
@@ -2046,19 +2065,24 @@ public Object[][] Patient_Profile_Edit_Data(){
 
 				System.out.println();
 				System.out.println("---------------- ORDER DETAILS ----------------");
-				System.out.println("Order Number : " + Actual_Order_Details.get("Order Number"));
-				System.out.println("Product      : " + Actual_Order_Details.get("Product Name"));
-				System.out.println("Total        : " + Actual_Order_Details.get("Total"));
+				String Collected_Order_Number = Actual_Order_Details.get("Order Number");
+				System.out.println("Order Number : " + Collected_Order_Number);
+				String Collected_Product_Name = Actual_Order_Details.get("Product Name");
+				System.out.println("Product      : " + Collected_Product_Name);
+				String Collected_Total = Actual_Order_Details.get("Total");
+				System.out.println("Total        : " + Collected_Total);
 				System.out.println("Result       : COLLECTION COMPLETED");
 
-				Report_Listen.log_print_in_report().info("Order Details collected for Order: " + Actual_Order_Details.get("Order Number"));
+				String Report_Order_Number = Actual_Order_Details.get("Order Number");
+				Report_Listen.log_print_in_report().info("Order Details collected for Order: " + Report_Order_Number);
 
 				System.out.println();
 				System.out.println("============================================================");
 				System.out.println("                 STOREFRONT FLOW COMPLETED");
 				System.out.println("============================================================");
 				System.out.println("Product : " + Product_Name);
-				System.out.println("Order   : " + Actual_Order_Details.get("Order Number"));
+				String Completed_Order_Number = Actual_Order_Details.get("Order Number");
+				System.out.println("Order   : " + Completed_Order_Number);
 				System.out.println("Result  : PASS");
 
 				Report_Listen.log_print_in_report().pass("Storefront flow completed for Product: " + Product_Name);
@@ -2067,7 +2091,10 @@ public Object[][] Patient_Profile_Edit_Data(){
 
 			}
 
-			if(Medicine_Card.equals(Medicine_Cards.get(Medicine_Cards.size() - 1))){
+			int Medicine_Card_Count = Medicine_Cards.size();
+			int Last_Medicine_Card_Index = Medicine_Card_Count - 1;
+			WebElement Last_Medicine_Card = Medicine_Cards.get(Last_Medicine_Card_Index);
+			if(Medicine_Card.equals(Last_Medicine_Card)){
 
 				System.out.println();
 				System.out.println("Result : FAIL");
@@ -2614,7 +2641,8 @@ public Object[][] Patient_Profile_Edit_Data(){
 
 			WebElement Checkbox_Input = Checkbox.findElement(By.xpath(".//input[@type='checkbox']"));
 
-			if(!Checkbox_Input.isSelected()){
+			Boolean Checkbox_Selected = Checkbox_Input.isSelected();
+			if(Checkbox_Selected == false){
 				rp.movetoelement(Checkbox);
 				Checkbox.click();
 			}
@@ -2796,52 +2824,81 @@ public TreeMap<String, String> Order_Details_Collector(){
 	// Collect Order Confirmation
 	rp.movetoelement(Order_Status);
 
-	Order_Details.put("Order Number", Order_Number.getText().trim());
-	Order_Details.put("Thank You Message", Thank_You_Message.getText().trim());
-	Order_Details.put("Order Status", Order_Status.getText().trim());
-	Order_Details.put("Doctor Review Status", Doctor_Review_Status.getText().trim());
-	Order_Details.put("Prescription Status", Prescription_Status.getText().trim());
+	String Actual_Order_Number = Order_Number.getText().trim();
+	Order_Details.put("Order Number", Actual_Order_Number);
+	String Actual_Thank_You_Message = Thank_You_Message.getText().trim();
+	Order_Details.put("Thank You Message", Actual_Thank_You_Message);
+	String Actual_Order_Status = Order_Status.getText().trim();
+	Order_Details.put("Order Status", Actual_Order_Status);
+	String Actual_Doctor_Review_Status = Doctor_Review_Status.getText().trim();
+	Order_Details.put("Doctor Review Status", Actual_Doctor_Review_Status);
+	String Actual_Prescription_Status = Prescription_Status.getText().trim();
+	Order_Details.put("Prescription Status", Actual_Prescription_Status);
 
 	// Collect Customer and Address Details
 	rp.movetoelement(Order_Email);
 
-	Order_Details.put("Email", Order_Email.getText().trim());
-	Order_Details.put("Phone", Order_Phone.getText().trim());
-	Order_Details.put("Payment Method", Payment_Method.getText().trim());
-	Order_Details.put("Shipping Address", Shipping_Address.getText().trim());
-	Order_Details.put("Billing Address", Billing_Address.getText().trim());
+	String Actual_Order_Email = Order_Email.getText().trim();
+	Order_Details.put("Email", Actual_Order_Email);
+	String Actual_Order_Phone = Order_Phone.getText().trim();
+	Order_Details.put("Phone", Actual_Order_Phone);
+	String Actual_Payment_Method = Payment_Method.getText().trim();
+	Order_Details.put("Payment Method", Actual_Payment_Method);
+	String Actual_Shipping_Address = Shipping_Address.getText().trim();
+	Order_Details.put("Shipping Address", Actual_Shipping_Address);
+	String Actual_Billing_Address = Billing_Address.getText().trim();
+	Order_Details.put("Billing Address", Actual_Billing_Address);
 
 	// Collect Product Details
 	rp.movetoelement(Order_Product);
 
-	Order_Details.put("Product Name", Order_Product.getText().trim());
-	Order_Details.put("Quantity", Order_Quantity.getText().trim());
-	Order_Details.put("Item Price", Order_Item_Price.getText().trim());
+	String Actual_Order_Product = Order_Product.getText().trim();
+	Order_Details.put("Product Name", Actual_Order_Product);
+	String Actual_Order_Quantity = Order_Quantity.getText().trim();
+	Order_Details.put("Quantity", Actual_Order_Quantity);
+	String Actual_Order_Item_Price = Order_Item_Price.getText().trim();
+	Order_Details.put("Item Price", Actual_Order_Item_Price);
 
 	// Collect Order Payment Details
 	rp.movetoelement(Order_Total);
 
-	Order_Details.put("Subtotal", Order_Subtotal.getText().trim());
-	Order_Details.put("Consultation Fee", Consultation_Fee.getText().trim());
-	Order_Details.put("Total", Order_Total.getText().trim());
-	Order_Details.put("Payment Notice", Payment_Notice.getText().trim());
+	String Actual_Order_Subtotal = Order_Subtotal.getText().trim();
+	Order_Details.put("Subtotal", Actual_Order_Subtotal);
+	String Actual_Consultation_Fee = Consultation_Fee.getText().trim();
+	Order_Details.put("Consultation Fee", Actual_Consultation_Fee);
+	String Actual_Order_Total = Order_Total.getText().trim();
+	Order_Details.put("Total", Actual_Order_Total);
+	String Actual_Payment_Notice = Payment_Notice.getText().trim();
+	Order_Details.put("Payment Notice", Actual_Payment_Notice);
 
 	System.out.println();
 	System.out.println("---------------- COLLECTED ORDER DETAILS ----------------");
-	System.out.println("Order Number        : " + Order_Details.get("Order Number"));
-	System.out.println("Product             : " + Order_Details.get("Product Name"));
-	System.out.println("Quantity            : " + Order_Details.get("Quantity"));
-	System.out.println("Total               : " + Order_Details.get("Total"));
-	System.out.println("Order Status        : " + Order_Details.get("Order Status"));
-	System.out.println("Doctor Review       : " + Order_Details.get("Doctor Review Status"));
-	System.out.println("Prescription Status : " + Order_Details.get("Prescription Status"));
-	System.out.println("Fields Collected    : " + Order_Details.size());
+	String Collected_Order_Number = Order_Details.get("Order Number");
+	System.out.println("Order Number        : " + Collected_Order_Number);
+	String Collected_Product_Name = Order_Details.get("Product Name");
+	System.out.println("Product             : " + Collected_Product_Name);
+	String Collected_Quantity = Order_Details.get("Quantity");
+	System.out.println("Quantity            : " + Collected_Quantity);
+	String Collected_Total = Order_Details.get("Total");
+	System.out.println("Total               : " + Collected_Total);
+	String Collected_Order_Status = Order_Details.get("Order Status");
+	System.out.println("Order Status        : " + Collected_Order_Status);
+	String Collected_Doctor_Review_Status = Order_Details.get("Doctor Review Status");
+	System.out.println("Doctor Review       : " + Collected_Doctor_Review_Status);
+	String Collected_Prescription_Status = Order_Details.get("Prescription Status");
+	System.out.println("Prescription Status : " + Collected_Prescription_Status);
+	int Fields_Collected_Count = Order_Details.size();
+	System.out.println("Fields Collected    : " + Fields_Collected_Count);
 	System.out.println("Result              : COLLECTION COMPLETED");
 
-	Report_Listen.log_print_in_report().info("Order Number: " + Order_Details.get("Order Number"));
-	Report_Listen.log_print_in_report().info("Product: " + Order_Details.get("Product Name"));
-	Report_Listen.log_print_in_report().info("Total: " + Order_Details.get("Total"));
-	Report_Listen.log_print_in_report().info("Order details collected successfully. Fields: " + Order_Details.size());
+	String Report_Order_Number = Order_Details.get("Order Number");
+	Report_Listen.log_print_in_report().info("Order Number: " + Report_Order_Number);
+	String Report_Product_Name = Order_Details.get("Product Name");
+	Report_Listen.log_print_in_report().info("Product: " + Report_Product_Name);
+	String Report_Total = Order_Details.get("Total");
+	Report_Listen.log_print_in_report().info("Total: " + Report_Total);
+	int Report_Fields_Count = Order_Details.size();
+	Report_Listen.log_print_in_report().info("Order details collected successfully. Fields: " + Report_Fields_Count);
 
 	return Order_Details;
 }
@@ -2901,9 +2958,11 @@ public void Treatment_Variant_Selector(TreeMap<String, String> Form_Data){
 
 		if(Normalized_Actual_Variant.equalsIgnoreCase(Normalized_Expected_Variant)){
 
-			String Actual_Billing = Treatment_Plan.findElement(By.xpath(".//span[contains(@class,'block') and contains(@class,'text-muted')]")).getText().trim();
+			WebElement Billing_Label = Treatment_Plan.findElement(By.xpath(".//span[contains(@class,'block') and contains(@class,'text-muted')]"));
+			String Actual_Billing = Billing_Label.getText().trim();
 
-			if(!"true".equalsIgnoreCase(Treatment_Plan.getAttribute("aria-pressed"))){
+			String Aria_Pressed_Value = Treatment_Plan.getAttribute("aria-pressed");
+			if(!"true".equalsIgnoreCase(Aria_Pressed_Value)){
 
 				rp.movetoelement(Treatment_Plan);
 				Treatment_Plan.click();

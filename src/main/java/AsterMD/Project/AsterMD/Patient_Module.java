@@ -62,7 +62,8 @@ public class Patient_Module extends Product_Module {
 			System.out.println("❌ Patient Module access failed.");
 			System.out.println();
 
-			System.out.println("❌ Failure reason: " + e.getMessage());
+			String Failure_Reason = e.getMessage();
+			System.out.println("❌ Failure reason: " + Failure_Reason);
 			System.out.println();
 
 			throw e;
@@ -731,7 +732,8 @@ public void Add_Patient(TreeMap<String, String> Patient_data) throws Exception {
 
 		for(WebElement option : Country_list_options) {
 
-			if(option.getText().equals(Country)) {
+			String Country_Option_Text = option.getText();
+			if(Country_Option_Text.equals(Country)) {
 
 				option.click();
 
@@ -763,7 +765,8 @@ public void Add_Patient(TreeMap<String, String> Patient_data) throws Exception {
 
 		for(WebElement option : State_type_list_options) {
 
-			if(option.getText().equals(State)) {
+			String State_Option_Text = option.getText();
+			if(State_Option_Text.equals(State)) {
 
 				option.click();
 
@@ -843,7 +846,8 @@ public void Add_Patient(TreeMap<String, String> Patient_data) throws Exception {
 		System.out.println("❌ Patient creation failed for: " + First_Name + " " + Last_Name);
 		System.out.println();
 
-		System.out.println("❌ Failure reason: " + e.getMessage());
+		String Failure_Reason = e.getMessage();
+		System.out.println("❌ Failure reason: " + Failure_Reason);
 		System.out.println();
 
 		throw e;
@@ -857,7 +861,8 @@ public void Patient_Edit(TreeMap<String, String> Patient_data) throws Exception 
 	Patient_Module_Locaters p = new Patient_Module_Locaters(d);
 	Repeat rp = new Repeat(d);
 
-	int Row_Number = Integer.parseInt(Patient_data.get("Row Number"));
+	String Row_Number_Value = Patient_data.get("Row Number");
+	int Row_Number = Integer.parseInt(Row_Number_Value);
 
 	Patient_Module_Accessor();
 
@@ -868,11 +873,13 @@ public void Patient_Edit(TreeMap<String, String> Patient_data) throws Exception 
 	System.out.println();
 	System.out.println("━━━━━━━━━━━━━━ 👤 PATIENT EDIT EXECUTION ━━━━━━━━━━━━━━");
 	System.out.println();
-	System.out.println("📋 Patient Rows Found = " + Rows.size());
+	int Rows_Count = Rows.size();
+	System.out.println("📋 Patient Rows Found = " + Rows_Count);
 	System.out.println("🎯 Selected Patient Row = " + Row_Number);
 	System.out.println();
 
-	WebElement Patient_Details_Eye_Button = Rows.get(Row_Number - 1).findElement(By.xpath(".//a"));
+	WebElement Selected_Patient_Row = Rows.get(Row_Number - 1);
+	WebElement Patient_Details_Eye_Button = Selected_Patient_Row.findElement(By.xpath(".//a"));
 
 	rp.wait_for_theElement_to_be_clickable(Patient_Details_Eye_Button);
 	Patient_Details_Eye_Button.click();
@@ -890,7 +897,8 @@ public void Patient_Details_Form_Filler(TreeMap<String, String> Patient_data) th
 	Patient_Module_Locaters p = new Patient_Module_Locaters(d);
 	Repeat rp = new Repeat(d);
 
-	int Row_Number = Integer.parseInt(Patient_data.get("Row Number"));
+	String Row_Number_Value = Patient_data.get("Row Number");
+	int Row_Number = Integer.parseInt(Row_Number_Value);
 	String First_Name = Patient_data.get("First Name");
 	String Middle_Name = Patient_data.get("Middle Name");
 	String Last_Name = Patient_data.get("Last Name");
@@ -917,10 +925,14 @@ public void Patient_Details_Form_Filler(TreeMap<String, String> Patient_data) th
 	System.out.println();
 	System.out.println("📋 Patient Row = " + Row_Number);
 	System.out.println();
-	System.out.println("📌 Existing First Name  = " + First_Name_Field.getAttribute("value"));
-	System.out.println("📌 Existing Middle Name = " + Middle_Name_Field.getAttribute("value"));
-	System.out.println("📌 Existing Last Name   = " + Last_Name_Field.getAttribute("value"));
-	System.out.println("📌 Existing Email       = " + Email_Field.getAttribute("value"));
+	String Existing_First_Name = First_Name_Field.getAttribute("value");
+	System.out.println("📌 Existing First Name  = " + Existing_First_Name);
+	String Existing_Middle_Name = Middle_Name_Field.getAttribute("value");
+	System.out.println("📌 Existing Middle Name = " + Existing_Middle_Name);
+	String Existing_Last_Name = Last_Name_Field.getAttribute("value");
+	System.out.println("📌 Existing Last Name   = " + Existing_Last_Name);
+	String Existing_Email = Email_Field.getAttribute("value");
+	System.out.println("📌 Existing Email       = " + Existing_Email);
 	System.out.println();
 
 	rp.React_Input_Value_Setter(First_Name_Field, First_Name);
@@ -934,16 +946,20 @@ public void Patient_Details_Form_Filler(TreeMap<String, String> Patient_data) th
 	System.out.println("✅ New Email       = " + Email);
 	System.out.println();
 
-	if (!First_Name.equals(First_Name_Field.getDomProperty("value"))) {
+	String Updated_First_Name = First_Name_Field.getDomProperty("value");
+	if (!First_Name.equals(Updated_First_Name)) {
 		throw new AssertionError("Patient Row " + Row_Number + ": Updated field values do not match the provided data.");
 	}
-	if (!Middle_Name.equals(Middle_Name_Field.getDomProperty("value"))) {
+	String Updated_Middle_Name = Middle_Name_Field.getDomProperty("value");
+	if (!Middle_Name.equals(Updated_Middle_Name)) {
 		throw new AssertionError("Patient Row " + Row_Number + ": Updated field values do not match the provided data.");
 	}
-	if (!Last_Name.equals(Last_Name_Field.getDomProperty("value"))) {
+	String Updated_Last_Name = Last_Name_Field.getDomProperty("value");
+	if (!Last_Name.equals(Updated_Last_Name)) {
 		throw new AssertionError("Patient Row " + Row_Number + ": Updated field values do not match the provided data.");
 	}
-	if (!Email.equals(Email_Field.getDomProperty("value"))) {
+	String Updated_Email = Email_Field.getDomProperty("value");
+	if (!Email.equals(Updated_Email)) {
 		throw new AssertionError("Patient Row " + Row_Number + ": Updated field values do not match the provided data.");
 	}
 
