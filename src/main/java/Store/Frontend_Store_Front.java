@@ -1376,7 +1376,7 @@ public class Frontend_Store_Front extends Patient_Module {
 	Product_6.putAll(Sleep_Intake_Data);
 
 	TreeMap<String,String> Product_7 = new TreeMap<String,String>(Shared_Intake_Data);
-	Product_7.put("Proceed to Checkout Directly", "false");
+	Product_7.put("Proceed to Checkout Directly", "true");
 	Product_7.put("Product Name", "AsterSomnera Sleep Support Tablets");
 	Product_7.put("Treatment Variant", "30 Tablet Supply");
 	Product_7.put("Subscription Type", "One-Time Sale");
@@ -1673,9 +1673,9 @@ public class Frontend_Store_Front extends Patient_Module {
 		{ Product_2 },
 		{ Product_3 },
 		{ Product_4 },
-		{ Product_5 },
-		{ Product_6 },
-		{ Product_7 }, 
+		{ Product_5 }, 
+		{ Product_6 },  */
+		{ Product_7 },  /*
 		{ Product_8 }, 
 		{ Product_9 },
 		{ Product_10 },
@@ -1683,9 +1683,9 @@ public class Frontend_Store_Front extends Patient_Module {
 		{ Product_12 },
 		{ Product_13 }, 
 		{ Product_14 },  
-		{ Product_15 },  */
+		{ Product_15 },  
 		
-		{ Product_21 },   /*
+		{ Product_21 },   
 		
 		{ Product_22 },  
 		{ Product_23 },  

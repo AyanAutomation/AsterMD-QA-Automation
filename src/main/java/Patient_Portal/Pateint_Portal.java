@@ -333,6 +333,47 @@ public class Pateint_Portal extends Frontend_Store_Front{
 	   
 
 }
+   
+   
+      @Test(dataProvider="Storefront_Product_Data", dataProviderClass=Frontend_Store_Front.class)
+      public void swap_treatment(TreeMap<String,String> Patient_Data, TreeMap<String,String> Product_Data) throws Exception{
+    	
+       Patient_Portal_Locaters p = new Patient_Portal_Locaters(d);
+   	   Repeat rp = new Repeat(d);
+    	
+       Patient_portal_header_menu_navigator("Treatments", Patient_Data, Product_Data);
+       WebElement Completed_Treatment_Section = p.Completed_Treatment_section();
+       rp.movetoelement(Completed_Treatment_Section);
+       Boolean Loader_visilibility = rp.check_element_visibility(p.Loaders(), 4);
+       if(Loader_visilibility==true){
+    	   List<WebElement> loader= p.Loaders();
+    	   rp.wait_for_invisibilty_of_theElement(loader);
+       }
+       List<WebElement> Active_TreatmentCards = p.Active_Treatment_Cards();
+       
+       for(WebElement Active_TreatmentCard:Active_TreatmentCards ){
+    	    
+    	   WebElement Button = Active_TreatmentCard.findElement(By.xpath(".//button"));
+    	   rp.wait_for_theElement(Button);
+    	   rp.movetoelement(Button);
+    	   Button.click();
+    	   
+    	   Boolean SwapTreatment_Button_Visibilty=rp.check_element_visibility(p.Swap_treatment_button, 8);
+    	   if(SwapTreatment_Button_Visibilty==true){
+    		   
+    		   WebElement Swap_Button = p.Swap_treatment_button;
+    		   rp.movetoelement(Swap_Button);
+    		   Swap_Button.click();
+    		   
+    	   }
+    	   
+       }
+       
+       
+       
+       
+       
+       }
 
    
    @Test(dataProvider="Patient_Profile_Edit_Data", dataProviderClass=Frontend_Store_Front.class)

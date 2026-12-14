@@ -180,6 +180,57 @@ public class Patient_Portal_Locaters extends Repeat {
 	private WebElement Yopmail_Verification_Shadow_Host;
     @FindBy(xpath="//div[@id='r_dialog'][.//div[contains(@class,'r_message') and contains(normalize-space(.),'human to continue')]]")
 	public WebElement Yopmail_Human_Verification_Dialog;
+    @FindBy(xpath="//div[contains(@class,'__summaryCard')]")
+	private List <WebElement> Active_Treatment_Cards; 
+    @FindBy(xpath="(//h1[text()='Treatments']/../..//div[contains(@class,'ant-row css-')])[1]")
+	private WebElement Completed_Treatment_section; 
+    @FindBy(xpath="//*[name()='svg' and @aria-labelledby='treatment-summary-skeleton-aria']")
+	private List<WebElement> Loaders; 
+    @FindBy(xpath="//div[text()='Swap Treatment']/..")
+	public WebElement Swap_treatment_button; /*
+    @FindBy(xpath="")
+	private WebElement ;
+    @FindBy(xpath="")
+	private WebElement ;
+    @FindBy(xpath="")
+	private WebElement ;
+    @FindBy(xpath="")
+	private WebElement ;
+    @FindBy(xpath="")
+	private WebElement ;
+    @FindBy(xpath="")
+	private WebElement ;
+    @FindBy(xpath="")
+	private WebElement ;
+    @FindBy(xpath="")
+	private WebElement ;
+    @FindBy(xpath="")
+	private WebElement ;
+    @FindBy(xpath="")
+	private WebElement ;
+    @FindBy(xpath="")
+	private WebElement ;
+    @FindBy(xpath="")
+	private WebElement ;
+    @FindBy(xpath="")
+	private WebElement ;
+    @FindBy(xpath="")
+	private WebElement ;
+    @FindBy(xpath="")
+	private WebElement ;
+    @FindBy(xpath="")
+	private WebElement ;
+    @FindBy(xpath="")
+	private WebElement ;
+    @FindBy(xpath="")
+	private WebElement ;
+    @FindBy(xpath="")
+	private WebElement ;
+    @FindBy(xpath="")
+	private WebElement ;
+    @FindBy(xpath="")
+	private WebElement ;
+	*/
     
     
     
@@ -445,4 +496,80 @@ public class Patient_Portal_Locaters extends Repeat {
 		return w.<WebElement>until(driver -> Yopmail_Verification_Shadow_Host.getShadowRoot().findElement(By.cssSelector("iframe[title*='Cloudflare']")));
 
 	}
+	public List <WebElement> Active_Treatment_Cards(){
+	wait_for_theElement(Active_Treatment_Cards);
+	return Active_Treatment_Cards;} 
+	public WebElement Completed_Treatment_section(){
+	wait_for_theElement(Completed_Treatment_section);
+	return Completed_Treatment_section;} 
+	public List<WebElement> Loaders(){
+	
+	return Loaders;} /*
+	public WebElement (){
+	wait_for_theElement();
+	return ;}
+	public WebElement (){
+	wait_for_theElement();
+	return ;}
+	public WebElement (){
+	wait_for_theElement();
+	return ;}
+	public WebElement (){
+	wait_for_theElement();
+	return ;}
+	public WebElement (){
+	wait_for_theElement();
+	return ;}
+	public WebElement (){
+	wait_for_theElement();
+	return ;}
+	public WebElement (){
+	wait_for_theElement();
+	return ;}
+	public WebElement (){
+	wait_for_theElement();
+	return ;}
+	public WebElement (){
+	wait_for_theElement();
+	return ;}
+	public WebElement (){
+	wait_for_theElement();
+	return ;}
+	public WebElement (){
+	wait_for_theElement();
+	return ;}
+	public WebElement (){
+	wait_for_theElement();
+	return ;}
+	public WebElement (){
+	wait_for_theElement();
+	return ;}
+	public WebElement (){
+	wait_for_theElement();
+	return ;}
+	public WebElement (){
+	wait_for_theElement();
+	return ;}
+	public WebElement (){
+	wait_for_theElement();
+	return ;}
+	public WebElement (){
+	wait_for_theElement();
+	return ;}
+	public WebElement (){
+	wait_for_theElement();
+	return ;}
+	public WebElement (){
+	wait_for_theElement();
+	return ;}
+	public WebElement (){
+	wait_for_theElement();
+	return ;}
+	public WebElement (){
+	wait_for_theElement();
+	return ;}
+	public WebElement (){
+	wait_for_theElement();
+	return ;}
+	*/
 }

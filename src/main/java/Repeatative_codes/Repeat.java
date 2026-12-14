@@ -172,6 +172,15 @@ public class Repeat {
 	   	 
 		 }
 	
+	public void wait_for_invisibilty_of_theElement(List<WebElement> elements){
+		 
+	     
+	   	 WebDriverWait w = new WebDriverWait(d,Duration.ofSeconds(20));
+	   	 w.ignoring(WebDriverException.class);
+	   	 w.until(ExpectedConditions.invisibilityOfAllElements(elements));
+	   	 
+		 }
+	
 	public boolean check_element_visibility(WebElement element, int Wait_Time) {
 
 		try {
