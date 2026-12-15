@@ -1213,9 +1213,9 @@ public class Frontend_Store_Front extends Patient_Module {
 		{ Patient_5 },   
 		{ Patient_6 },   
 		{ Patient_7 },
-		{ Patient_8 },       */
-		{ Patient_9 },      /*
-		{ Patient_10 },    
+		{ Patient_8 },
+		{ Patient_9 },      
+		{ Patient_10 },
 		{ Patient_11 },    
 		{ Patient_12 },   
 		{ Patient_13 },
@@ -1225,11 +1225,11 @@ public class Frontend_Store_Front extends Patient_Module {
 		{ Patient_17 },
 		{ Patient_18 },
 		{ Patient_19 },
-		{ Patient_20 },
-		{ Patient_21 },
-		{ Patient_22 },
-		{ Patient_23 },   
-		{ Patient_24 }, 
+		{ Patient_20 },  
+		{ Patient_21 },  
+		{ Patient_22 },   
+		{ Patient_23 },     */
+		{ Patient_24 },   /*
 		{ Patient_25 },
 		{ Patient_26 },
 		{ Patient_27 }, 
@@ -1279,6 +1279,9 @@ public class Frontend_Store_Front extends Patient_Module {
 	Sleep_Intake_Data.put("Intake Q&A - How much does poor sleep affect your daytime activities?", "Mildly");
 	Sleep_Intake_Data.put("Intake Q&A - Do you snore loudly, wake up gasping, or have a diagnosis of sleep apnea?", "No");
 	Sleep_Intake_Data.put("Intake Q&A - Describe the treatments or changes you have tried for sleep and how they worked. Enter None if you have tried none.", "Tried a regular bedtime and reduced evening screen time; sleep difficulty continues.");
+	Sleep_Intake_Data.put("Swap Treatment Effectiveness", "It has helped somewhat");
+	Sleep_Intake_Data.put("Swap Side Effects", "Mild morning grogginess on a few days in the first week. No headaches, nausea, or unusual dreams.");
+	Sleep_Intake_Data.put("Swap Health Changes", "No new allergies, diagnoses, or medicines since I started this treatment.");
 
 	TreeMap<String,String> Migraine_Intake_Data = new TreeMap<String,String>();
 	Migraine_Intake_Data.put("Intake Reason", "Migraine or recurring headaches");
@@ -1309,6 +1312,8 @@ public class Frontend_Store_Front extends Patient_Module {
 	Product_1.put(Medication_Question_Key, "Melatonin");
 	Product_1.put(Medication_Details_Key, "Melatonin, dose unknown, taken on some nights.");
 	Product_1.putAll(Sleep_Intake_Data);
+	Product_1.put("Swap Desired Product", "AsterSomnera Sleep Support Tablets - 60 Tablet Supply");
+	Product_1.put("Swap Reason", "The 30-tablet supply runs out before my refill date in weeks with poor sleep. I would like the 60-tablet supply.");
 
 	TreeMap<String,String> Product_2 = new TreeMap<String,String>(Shared_Intake_Data);
 	Product_2.put("Proceed to Checkout Directly", "true");
@@ -1322,6 +1327,8 @@ public class Frontend_Store_Front extends Patient_Module {
 	Product_2.put(Medication_Question_Key, "Diphenhydramine");
 	Product_2.put(Medication_Details_Key, "Diphenhydramine, dose unknown, taken occasionally.");
 	Product_2.putAll(Sleep_Intake_Data);
+	Product_2.put("Swap Desired Product", "AsterSomnera Sleep Support Tablets - 30 Tablet Supply");
+	Product_2.put("Swap Reason", "I only need a tablet on some nights, so the 60-tablet supply is more than I use. The 30-tablet supply is enough.");
 
 	TreeMap<String,String> Product_3 = new TreeMap<String,String>(Shared_Intake_Data);
 	Product_3.put("Proceed to Checkout Directly", "false");
@@ -1335,6 +1342,8 @@ public class Frontend_Store_Front extends Patient_Module {
 	Product_3.put(Medication_Question_Key, "Doxylamine");
 	Product_3.put(Medication_Details_Key, "Doxylamine, dose unknown, taken as needed at night.");
 	Product_3.putAll(Sleep_Intake_Data);
+	Product_3.put("Swap Desired Product", "AsterSomnera Sleep Support Tablets - 60 Tablet Supply");
+	Product_3.put("Swap Reason", "I use fewer tablets than expected between refills. The 60-tablet supply matches how often I take it.");
 
 	TreeMap<String,String> Product_4 = new TreeMap<String,String>(Shared_Intake_Data);
 	Product_4.put("Proceed to Checkout Directly", "false");
@@ -1348,6 +1357,8 @@ public class Frontend_Store_Front extends Patient_Module {
 	Product_4.put(Medication_Question_Key, "Zolpidem");
 	Product_4.put(Medication_Details_Key, "Zolpidem, dose unknown, taken at bedtime as needed.");
 	Product_4.putAll(Sleep_Intake_Data);
+	Product_4.put("Swap Desired Product", "AsterSomnera Sleep Support Tablets - 60 Tablet Supply");
+	Product_4.put("Swap Reason", "The 30-tablet supply runs out before my refill date in weeks with poor sleep. I would like the 60-tablet supply.");
 
 	TreeMap<String,String> Product_5 = new TreeMap<String,String>(Shared_Intake_Data);
 	Product_5.put("Proceed to Checkout Directly", "false");
@@ -1361,6 +1372,8 @@ public class Frontend_Store_Front extends Patient_Module {
 	Product_5.put(Medication_Question_Key, "Other medicine or supplement (list it in the next question)");
 	Product_5.put(Medication_Details_Key, "Eszopiclone, dose unknown, taken at bedtime on some nights.");
 	Product_5.putAll(Sleep_Intake_Data);
+	Product_5.put("Swap Desired Product", "AsterSomnera Sleep Support Tablets - 30 Tablet Supply");
+	Product_5.put("Swap Reason", "I only need a tablet on some nights, so the 60-tablet supply is more than I use. The 30-tablet supply is enough.");
 
 	TreeMap<String,String> Product_6 = new TreeMap<String,String>(Shared_Intake_Data);
 	Product_6.put("Proceed to Checkout Directly", "false");
@@ -1374,6 +1387,8 @@ public class Frontend_Store_Front extends Patient_Module {
 	Product_6.put(Medication_Question_Key, "Famotidine");
 	Product_6.put(Medication_Details_Key, "Famotidine, dose unknown, taken as needed.");
 	Product_6.putAll(Sleep_Intake_Data);
+	Product_6.put("Swap Desired Product", "AsterSomnera Sleep Support Tablets - 60 Tablet Supply");
+	Product_6.put("Swap Reason", "I use fewer tablets than expected between refills. The 60-tablet supply matches how often I take it.");
 
 	TreeMap<String,String> Product_7 = new TreeMap<String,String>(Shared_Intake_Data);
 	Product_7.put("Proceed to Checkout Directly", "true");
@@ -1387,6 +1402,8 @@ public class Frontend_Store_Front extends Patient_Module {
 	Product_7.put(Medication_Question_Key, "Pantoprazole");
 	Product_7.put(Medication_Details_Key, "Pantoprazole, dose unknown, taken daily.");
 	Product_7.putAll(Sleep_Intake_Data);
+	Product_7.put("Swap Desired Product", "AsterSomnera Sleep Support Tablets - 60 Tablet Supply");
+	Product_7.put("Swap Reason", "The 30-tablet supply runs out before my refill date in weeks with poor sleep. I would like the 60-tablet supply.");
 
 	TreeMap<String,String> Product_8 = new TreeMap<String,String>(Shared_Intake_Data);
 	Product_8.put("Proceed to Checkout Directly", "false");
@@ -1573,6 +1590,11 @@ public class Frontend_Store_Front extends Patient_Module {
 	AsterMigraNova_Shared_Data.put("Subscription Type", "One-Time Sale");
 	AsterMigraNova_Shared_Data.put("VRIO Offer ID", "");
 	AsterMigraNova_Shared_Data.put("VRIO Product ID", "");
+	AsterMigraNova_Shared_Data.put("Swap Desired Product", "AsterMigraEase Headache Support Tablets - AsterMigraEase Headache Support Tablets (Single item)");
+	AsterMigraNova_Shared_Data.put("Swap Reason", "My migraine days have dropped to one or two a month. I would like to move to a lighter headache support product for the occasional tension headache.");
+	AsterMigraNova_Shared_Data.put("Swap Treatment Effectiveness", "It has helped somewhat");
+	AsterMigraNova_Shared_Data.put("Swap Side Effects", "Mild drowsiness for a few hours after a dose on two occasions. No nausea, rash, or dizziness.");
+	AsterMigraNova_Shared_Data.put("Swap Health Changes", "No new allergies or diagnoses. I started a magnesium glycinate supplement, 200 mg nightly, three weeks ago.");
 
 	TreeMap<String,String> Product_21 = new TreeMap<String,String>(AsterMigraNova_Shared_Data);
 	Product_21.put("Proceed to Checkout Directly", "false");
@@ -1674,18 +1696,18 @@ public class Frontend_Store_Front extends Patient_Module {
 		{ Product_3 },
 		{ Product_4 },
 		{ Product_5 }, 
-		{ Product_6 },  
-		{ Product_7 }, 
-		{ Product_8 }, 
+		{ Product_6 },  */
+		{ Product_7 }, /*
+		{ Product_8 },
 		{ Product_9 },
 		{ Product_10 },
 		{ Product_11 },
 		{ Product_12 },
 		{ Product_13 }, 
 		{ Product_14 },  
-		{ Product_15 },  */
+		{ Product_15 },  
 
-		{ Product_21 },   /*
+		{ Product_21 },  
 
 		{ Product_22 },
 		{ Product_23 },  

@@ -191,9 +191,9 @@ public class Patient_Portal_Locaters extends Repeat {
     @FindBy(xpath="//form[contains(@class,'ant-form ant-form-vertical ')]")
 	private WebElement Popup_Form; 
     @FindBy(xpath="//*[text()='Submit']/..")
-	private WebElement Submit_Button; /*
-    @FindBy(xpath="")
-	private WebElement ;
+	private WebElement Submit_Button;
+    @FindBy(xpath="//form[contains(@class,'ant-form ant-form-vertical ')]//div[@role='radiogroup']")
+	public WebElement Swap_Question_Radio_Group; /*
     @FindBy(xpath="")
 	private WebElement ;
     @FindBy(xpath="")

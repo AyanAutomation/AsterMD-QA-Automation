@@ -67,7 +67,7 @@ public class Patient_Module_Locaters extends Repeat{
     @FindBy(xpath="//*[text()='Copied Portal Access URL']")
 	public WebElement Text_Copy_Complete; 
     @FindBy(xpath="//div[contains(@class,'ant-progress-status-active')]")
-	private WebElement patient_login_progress; /*
+	public WebElement patient_login_progress; /*
     @FindBy(xpath="")
 	private WebElement ; 
     @FindBy(xpath="")

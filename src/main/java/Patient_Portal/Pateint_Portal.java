@@ -258,8 +258,11 @@ public class Pateint_Portal extends Frontend_Store_Front{
 	 Report_Listen.log_print_in_report().info("Admin Portal Access URL | Patient: " + Patient_mailid + " | Copied URL: " + Portal_URL_For_Log);
 	 d.switchTo().newWindow(WindowType.TAB);
 	 d.navigate().to(Portal_URL);
+	 Boolean Login_Progress_Visibility = rp.check_element_visibility(p.patient_login_progress, 5);
+	 if(Login_Progress_Visibility == true){
 	 WebElement Progress_Element = p.patient_login_progress();
 	 rp.wait_for_invisibilty_of_theElement(Progress_Element);
+	 }
 	 
 	 
 	 }
@@ -400,15 +403,105 @@ public class Pateint_Portal extends Frontend_Store_Front{
     	   
     	WebElement popupForm = p.Popup_Form();   
     	WebElement Desired_Product_Dropdown_Field =   popupForm.findElement(By.xpath(".//div[contains(@class,'ant-select-single ant-select-show-arrow ant-select-show-search')]"));
+    	Boolean Swap_Question_Radio_Group_Visibility = rp.check_element_visibility(p.Swap_Question_Radio_Group, 10);
+    	Assert.assertTrue(Swap_Question_Radio_Group_Visibility == true, "Swap Treatment form questions did not load.");
     	WebElement Radio_button_section =   popupForm.findElement(By.xpath(".//div[contains(@role,'radiogroup')]"));
     	List<WebElement> Radio_options = Radio_button_section.findElements(By.xpath(".//label"));
     	List<WebElement> TextAreas = popupForm.findElements(By.xpath(".//textarea"));
     	WebElement Submit_Button =p.Submit_Button();
+
+    	String Swap_Desired_Product = Product_Data.get("Swap Desired Product");
+    	String Swap_Reason = Product_Data.get("Swap Reason");
+    	String Swap_Treatment_Effectiveness = Product_Data.get("Swap Treatment Effectiveness");
+    	String Swap_Side_Effects = Product_Data.get("Swap Side Effects");
+    	String Swap_Health_Changes = Product_Data.get("Swap Health Changes");
+
+    	rp.movetoelement(Desired_Product_Dropdown_Field);
+    	Desired_Product_Dropdown_Field.click();
+    	List<WebElement> Desired_Product_Options = p.Intake_Dropdown_Options();
+
+    	for(WebElement Desired_Product_Option : Desired_Product_Options){
+
+    		String Desired_Product_Option_Text = Desired_Product_Option.getText().trim();
+
+    		if(Desired_Product_Option_Text.contains(Swap_Desired_Product)){
+
+    			Boolean Desired_Product_Option_Visibility = rp.check_element_visibility(Desired_Product_Option, 5);
+    			Assert.assertTrue(Desired_Product_Option_Visibility == true, "Desired product option is not visible: " + Swap_Desired_Product);
+    			rp.movetoelement(Desired_Product_Option);
+    			Desired_Product_Option.click();
+    			break;
+    		}
+    	}
+
+    	String Selected_Desired_Product = Desired_Product_Dropdown_Field.getText().trim();
+
+    	if(Selected_Desired_Product.contains(Swap_Desired_Product)){
+
+    		System.out.println();
+    		System.out.println("Action : Desired product selected: " + Selected_Desired_Product);
+    		Report_Listen.log_print_in_report().info("Swap Treatment | Desired product selected: " + Selected_Desired_Product);
+    	}
+    	else{
+
+    		System.out.println();
+    		System.out.println("Expected : " + Swap_Desired_Product);
+    		System.out.println("Actual   : " + Selected_Desired_Product);
+    		System.out.println("Result   : FAIL");
+    		Report_Listen.log_print_in_report().fail("Swap Treatment | Desired product not selected | Expected: " + Swap_Desired_Product + " | Actual: " + Selected_Desired_Product);
+    		Assert.fail("Desired product not selected | Expected: " + Swap_Desired_Product + " | Actual: " + Selected_Desired_Product);
+    	}
+
+    	WebElement Swap_Reason_Field = TextAreas.get(0);
+    	Boolean Swap_Reason_Field_Visibility = rp.check_element_visibility(Swap_Reason_Field, 5);
+    	Assert.assertTrue(Swap_Reason_Field_Visibility == true, "Swap reason field is not visible.");
+    	rp.movetoelement(Swap_Reason_Field);
+    	Swap_Reason_Field.sendKeys(Swap_Reason);
+    	System.out.println("Action : Reason for the change entered.");
+    	Report_Listen.log_print_in_report().info("Swap Treatment | Reason entered: " + Swap_Reason);
+
+    	for(WebElement Radio_option : Radio_options){
+
+    		String Radio_option_Text = Radio_option.getText().trim();
+
+    		if(Radio_option_Text.equals(Swap_Treatment_Effectiveness)){
+
+    			rp.movetoelement(Radio_option);
+    			Radio_option.click();
+    			System.out.println("Action : How well the current treatment worked: " + Radio_option_Text);
+    			Report_Listen.log_print_in_report().info("Swap Treatment | How well the current treatment worked: " + Radio_option_Text);
+    			break;
+    		}
+    	}
+
+    	WebElement Side_Effects_Field = TextAreas.get(1);
+    	Boolean Side_Effects_Field_Visibility = rp.check_element_visibility(Side_Effects_Field, 5);
+    	Assert.assertTrue(Side_Effects_Field_Visibility == true, "Side effects field is not visible.");
+    	rp.movetoelement(Side_Effects_Field);
+    	Side_Effects_Field.sendKeys(Swap_Side_Effects);
+    	System.out.println("Action : Side effects entered.");
+    	Report_Listen.log_print_in_report().info("Swap Treatment | Side effects entered: " + Swap_Side_Effects);
+
+    	WebElement Health_Changes_Field = TextAreas.get(2);
+    	Boolean Health_Changes_Field_Visibility = rp.check_element_visibility(Health_Changes_Field, 5);
+    	Assert.assertTrue(Health_Changes_Field_Visibility == true, "Health changes field is not visible.");
+    	rp.movetoelement(Health_Changes_Field);
+    	Health_Changes_Field.sendKeys(Swap_Health_Changes);
+    	System.out.println("Action : Health changes entered.");
+    	Report_Listen.log_print_in_report().info("Swap Treatment | Health changes entered: " + Swap_Health_Changes);
+
+    	rp.movetoelement(Submit_Button);
+    	Submit_Button.click();
+    	rp.wait_for_invisibilty_of_theElement(popupForm);
+
+    	System.out.println();
+    	System.out.println("Result : Swap request submitted. Swap Treatment form closed.");
+    	Report_Listen.log_print_in_report().pass("Swap Treatment | Swap request submitted | Patient: " + Patient_Name + " | From: " + Product_Name + " | To: " + Swap_Desired_Product + " | Result: PASS");
     	   
        }
        System.out.println();
-       System.out.println("Result : Swap Treatment steps written so far completed (script in progress).");
-       Report_Listen.log_print_in_report().info("Swap Treatment | Steps written so far completed | Patient: " + Patient_Name);
+       System.out.println("Result : Swap Treatment flow completed.");
+       Report_Listen.log_print_in_report().info("Swap Treatment | Flow completed | Patient: " + Patient_Name);
        
        
        

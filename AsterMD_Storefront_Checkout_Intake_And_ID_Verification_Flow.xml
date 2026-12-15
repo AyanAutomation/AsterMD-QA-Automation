@@ -45,4 +45,15 @@
         </classes>
     </test>
 
+    <!-- Step 5 - Patient portal swap treatment after the prescription is written -->
+    <test name="Step 5 - Patient Portal Swap Treatment" preserve-order="true">
+        <classes>
+            <class name="Patient_Portal.Pateint_Portal">
+                <methods>
+                    <include name="swap_treatment"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
 </suite>
