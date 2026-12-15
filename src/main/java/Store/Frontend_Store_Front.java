@@ -1228,9 +1228,9 @@ public class Frontend_Store_Front extends Patient_Module {
 		{ Patient_20 },  
 		{ Patient_21 },  
 		{ Patient_22 },   
-		{ Patient_23 },     */
-		{ Patient_24 },   /*
-		{ Patient_25 },
+		{ Patient_23 },     
+		{ Patient_24 },   */
+		{ Patient_25 },   /*
 		{ Patient_26 },
 		{ Patient_27 }, 
 		{ Patient_28 },
@@ -1391,7 +1391,7 @@ public class Frontend_Store_Front extends Patient_Module {
 	Product_6.put("Swap Reason", "I use fewer tablets than expected between refills. The 60-tablet supply matches how often I take it.");
 
 	TreeMap<String,String> Product_7 = new TreeMap<String,String>(Shared_Intake_Data);
-	Product_7.put("Proceed to Checkout Directly", "true");
+	Product_7.put("Proceed to Checkout Directly", "false");
 	Product_7.put("Product Name", "AsterSomnera Sleep Support Tablets");
 	Product_7.put("Treatment Variant", "30 Tablet Supply");
 	Product_7.put("Subscription Type", "One-Time Sale");

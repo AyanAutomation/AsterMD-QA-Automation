@@ -349,6 +349,26 @@ public class Treatment_Module extends Product_Module{
 		Boolean Patient_Details_Card_Rows_Visibility = rp.check_element_visibility(Patient_Details_Rows, 10);
 		Assert.assertTrue(Patient_Details_Card_Rows_Visibility == true, "Patient Details card rows did not load.");
 
+		String Patient_Details_Text = Patient_Details_Card.getText();
+
+		if(Patient_Details_Text.contains("Master ID") == false){
+
+			System.out.println();
+			System.out.println("Action : Master ID not shown yet. Waiting for the 5-minute Case Creation Delay, then reloading the treatment details.");
+			Report_Listen.log_print_in_report().info("Case not created yet | Waiting 5 minutes (Case Creation Delay) | Patient: " + Patient_Name);
+			Thread.sleep(300000);
+			d.navigate().refresh();
+			Treatment_Details_Cards = p.Treatment_Details_cards();
+			Treatment_Details_Cards_Visibility = rp.check_element_visibility(Treatment_Details_Cards, 10);
+			Assert.assertTrue(Treatment_Details_Cards_Visibility == true, "Treatment details cards did not load.");
+			Patient_Details_Card = Treatment_Details_Cards.get(0);
+			Patient_Details_Card_Visibility = rp.check_element_visibility(Patient_Details_Card, 10);
+			Assert.assertTrue(Patient_Details_Card_Visibility == true, "Patient Details card is not visible.");
+			Patient_Details_Rows = p.Admin_Patient_Details_Rows(Patient_Details_Card);
+			Patient_Details_Card_Rows_Visibility = rp.check_element_visibility(Patient_Details_Rows, 10);
+			Assert.assertTrue(Patient_Details_Card_Rows_Visibility == true, "Patient Details card rows did not load.");
+		}
+
 		String Case_ID = "";
 
 		for(WebElement Patient_Details_Row : Patient_Details_Rows){
