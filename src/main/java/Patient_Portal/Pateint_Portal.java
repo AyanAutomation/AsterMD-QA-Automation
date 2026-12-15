@@ -363,9 +363,11 @@ public class Pateint_Portal extends Frontend_Store_Front{
        if(Loader_visilibility==true){
     	   
     	   List<WebElement> loader= p.Loaders();
+    	   
+    	   if(!loader.isEmpty()) {
     	   rp.wait_for_invisibilty_of_theElement(loader);
     	   System.out.println("Action : Treatment cards loader finished.");
-    	   Report_Listen.log_print_in_report().info("Swap Treatment | Treatment cards loader finished");
+    	   Report_Listen.log_print_in_report().info("Swap Treatment | Treatment cards loader finished");}
        }
        List<WebElement> Active_TreatmentCards = p.Active_Treatment_Cards();
        int Active_TreatmentCards_Count = Active_TreatmentCards.size();
@@ -395,6 +397,13 @@ public class Pateint_Portal extends Frontend_Store_Front{
     		   Report_Listen.log_print_in_report().pass("Swap Treatment | Swap Treatment button clicked | Patient: " + Patient_Name + " | Result: PASS");
     		   
     	   }
+    	   
+    	WebElement popupForm = p.Popup_Form();   
+    	WebElement Desired_Product_Dropdown_Field =   popupForm.findElement(By.xpath(".//div[contains(@class,'ant-select-single ant-select-show-arrow ant-select-show-search')]"));
+    	WebElement Radio_button_section =   popupForm.findElement(By.xpath(".//div[contains(@role,'radiogroup')]"));
+    	List<WebElement> Radio_options = Radio_button_section.findElements(By.xpath(".//label"));
+    	List<WebElement> TextAreas = popupForm.findElements(By.xpath(".//textarea"));
+    	WebElement Submit_Button =p.Submit_Button();
     	   
        }
        System.out.println();

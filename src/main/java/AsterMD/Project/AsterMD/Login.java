@@ -258,7 +258,17 @@ public void Google_Login(String Url, WebElement Sign_In_With_Google_Button, Stri
 	System.out.println("Result : Email entered and 'Next' clicked.");
 	Report_Listen.log_print_in_report().pass("Google account email entered and 'Next' clicked. The credential value is not logged.");
 
-	WebElement Password_input = lg.Google_Password_field();
+	WebElement Password_input;
+
+	try{
+		Password_input = lg.Google_Password_field();
+	}
+	catch(StaleElementReferenceException Password_Field_Stale){
+		System.out.println();
+		System.out.println("Action : Google password field went stale while the password page loaded. Locating it again.");
+		Report_Listen.log_print_in_report().info("Google password field went stale while the password page loaded | Retrying the locate step.");
+		Password_input = lg.Google_Password_field();
+	}
 
 	System.out.println();
 	System.out.println("Action : Password page displayed. Entering the Google account password.");

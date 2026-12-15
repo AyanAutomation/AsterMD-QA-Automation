@@ -1205,16 +1205,16 @@ public class Frontend_Store_Front extends Patient_Module {
 	Patient_50.put("SSN", "1234");
 	Patient_50.put("ID Verification Image", "ID_Verification_data16.png");
 
-	return new Object[][] { /*
+	return new Object[][] {  /*
 		{ Patient_1 }, 
 		{ Patient_2 },  
-		{ Patient_3 },    
+		{ Patient_3 },
 		{ Patient_4 },    
 		{ Patient_5 },   
 		{ Patient_6 },   
 		{ Patient_7 },
-		{ Patient_8 },  
-		{ Patient_9 },    
+		{ Patient_8 },       */
+		{ Patient_9 },      /*
 		{ Patient_10 },    
 		{ Patient_11 },    
 		{ Patient_12 },   
@@ -1228,8 +1228,8 @@ public class Frontend_Store_Front extends Patient_Module {
 		{ Patient_20 },
 		{ Patient_21 },
 		{ Patient_22 },
-		{ Patient_23 },   */
-		{ Patient_24 }, /*
+		{ Patient_23 },   
+		{ Patient_24 }, 
 		{ Patient_25 },
 		{ Patient_26 },
 		{ Patient_27 }, 
@@ -1575,7 +1575,7 @@ public class Frontend_Store_Front extends Patient_Module {
 	AsterMigraNova_Shared_Data.put("VRIO Product ID", "");
 
 	TreeMap<String,String> Product_21 = new TreeMap<String,String>(AsterMigraNova_Shared_Data);
-	Product_21.put("Proceed to Checkout Directly", "true");
+	Product_21.put("Proceed to Checkout Directly", "false");
 	Product_21.put("Treatment Variant", "AsterMigraNova - 15 Tablets");
 	Product_21.put("Expected Price", "18.00");
 	Product_21.put("Notes", "A missed meal sometimes precedes a headache. I would like to discuss the recurring visual changes with the clinician.");
@@ -1674,8 +1674,8 @@ public class Frontend_Store_Front extends Patient_Module {
 		{ Product_3 },
 		{ Product_4 },
 		{ Product_5 }, 
-		{ Product_6 },  */
-		{ Product_7 },  /*
+		{ Product_6 },  
+		{ Product_7 }, 
 		{ Product_8 }, 
 		{ Product_9 },
 		{ Product_10 },
@@ -1683,11 +1683,11 @@ public class Frontend_Store_Front extends Patient_Module {
 		{ Product_12 },
 		{ Product_13 }, 
 		{ Product_14 },  
-		{ Product_15 },  
-		
-		{ Product_21 },   
-		
-		{ Product_22 },  
+		{ Product_15 },  */
+
+		{ Product_21 },   /*
+
+		{ Product_22 },
 		{ Product_23 },  
 		{ Product_24 },
 		

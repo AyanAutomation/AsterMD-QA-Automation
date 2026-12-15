@@ -187,11 +187,11 @@ public class Patient_Portal_Locaters extends Repeat {
     @FindBy(xpath="//*[name()='svg' and @aria-labelledby='treatment-summary-skeleton-aria']")
 	private List<WebElement> Loaders; 
     @FindBy(xpath="//div[text()='Swap Treatment']/..")
-	public WebElement Swap_treatment_button; /*
-    @FindBy(xpath="")
-	private WebElement ;
-    @FindBy(xpath="")
-	private WebElement ;
+	public WebElement Swap_treatment_button; 
+    @FindBy(xpath="//form[contains(@class,'ant-form ant-form-vertical ')]")
+	private WebElement Popup_Form; 
+    @FindBy(xpath="//*[text()='Submit']/..")
+	private WebElement Submit_Button; /*
     @FindBy(xpath="")
 	private WebElement ;
     @FindBy(xpath="")
@@ -504,13 +504,13 @@ public class Patient_Portal_Locaters extends Repeat {
 	return Completed_Treatment_section;} 
 	public List<WebElement> Loaders(){
 	
-	return Loaders;} /*
-	public WebElement (){
-	wait_for_theElement();
-	return ;}
-	public WebElement (){
-	wait_for_theElement();
-	return ;}
+	return Loaders;} 
+	public WebElement Popup_Form(){
+	wait_for_theElement(Popup_Form);
+	return Popup_Form;} 
+	public WebElement Submit_Button(){
+	wait_for_theElement(Submit_Button);
+	return Submit_Button;}/*
 	public WebElement (){
 	wait_for_theElement();
 	return ;}
