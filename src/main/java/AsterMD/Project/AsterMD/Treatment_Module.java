@@ -13,6 +13,7 @@ import org.testng.annotations.Test;
 
 import Doctor_network.Doctor_network;
 import Listerners.Report_Listen;
+import Locaters.Dr_Network_locaters;
 import Locaters.Product_Module_Locaters;
 import Locaters.Treatment_Module_Locaters;
 import Repeatative_codes.Repeat;
@@ -231,8 +232,287 @@ public class Treatment_Module extends Product_Module{
     }
 
 }
-   
-   
+
+
+   @Test(dataProvider="Storefront_Product_Data", dataProviderClass=Frontend_Store_Front.class)
+   public void Swap_Treatment_Approval(TreeMap<String,String> Patient_Data, TreeMap<String,String> Product_Data) throws Exception{
+
+    String Checkout_Only_Value = Product_Data.get("Checkout Only");
+    Boolean Checkout_Only = Boolean.parseBoolean(Checkout_Only_Value);
+
+    if(Checkout_Only == true){
+
+        String Skipped_Product_Name = Product_Data.get("Product Name");
+        String Skip_Message = "Swap Treatment Approval | Product: " + Skipped_Product_Name + " | Result: SKIPPED | Reason: Checkout-only product";
+
+        System.out.println();
+        System.out.println(Skip_Message);
+        Report_Listen.log_print_in_report().info(Skip_Message);
+
+        }
+    else{
+
+        Repeat rp = new Repeat(d);
+        Product_Module_Locaters p = new Product_Module_Locaters(d);
+        Treatment_Module_Locaters pp = new Treatment_Module_Locaters(d);
+        Dr_Network_locaters dp = new Dr_Network_locaters(d);
+        Doctor_network Dr_Network = new Doctor_network();
+
+        String First_Name = Patient_Data.get("First Name");
+        String Last_Name = Patient_Data.get("Last Name");
+        String Patient_Name = First_Name + " " + Last_Name;
+        String Product_Name = Product_Data.get("Product Name");
+        String Swap_Desired_Product = Product_Data.get("Swap Desired Product");
+        String Doctor_Name = Patient_Data.get("Doctor Name");
+        String Network = "Beluga Health";
+        String Target_Endpoint = "My Beluga ( Ayan )";
+        String Swap_Pending_Status = "Swap Pending";
+
+        System.out.println();
+        System.out.println("============================================================");
+        System.out.println("                  SWAP TREATMENT APPROVAL");
+        System.out.println("============================================================");
+        System.out.println("Patient          : " + Patient_Name);
+        System.out.println("Current Product  : " + Product_Name);
+        System.out.println("Swap To          : " + Swap_Desired_Product);
+        System.out.println("Doctor           : " + Doctor_Name);
+
+        Report_Listen.log_print_in_report().info("Starting Swap Treatment Approval | Patient: " + Patient_Name + " | From: " + Product_Name + " | To: " + Swap_Desired_Product);
+
+        List<WebElement> Rows = Treatment_Module_Accessor();
+
+        Main_row_loop:
+        for(WebElement Row : Rows){
+
+            List<WebElement> Text_Cells = pp.Treatment_Row_Text_Cells(Row);
+            String Row_Text = Row.getText().replaceAll("\\s+", " ").trim();
+
+            for(WebElement Text_Cell : Text_Cells){
+
+                String Cell_Text = Text_Cell.getText().replaceAll("\\s+", " ").trim();
+
+                if(Cell_Text.equalsIgnoreCase(Patient_Name) && Row_Text.contains(Product_Name)){
+
+                    WebElement View_Button = pp.Row_View_Button(Row);
+                    rp.movetoelement(View_Button);
+                    View_Button.click();
+
+                    break Main_row_loop;
+
+                }
+                else{
+
+                    WebElement Patient_Search = p.Search();
+                    Patient_Search.clear();
+                    Patient_Search.sendKeys(Patient_Name);
+                    Thread.sleep(1990);
+
+                    List<WebElement> Filtered_Rows = pp.Rows();
+
+                    for(WebElement Filtered_Row : Filtered_Rows){
+
+                        List<WebElement> Filtered_Text_Cells = pp.Treatment_Row_Text_Cells(Filtered_Row);
+                        String Filtered_Row_Text = Filtered_Row.getText().replaceAll("\\s+", " ").trim();
+
+                        for(WebElement Filtered_Text_Cell : Filtered_Text_Cells){
+
+                            String Filtered_Cell_Text = Filtered_Text_Cell.getText().replaceAll("\\s+", " ").trim();
+
+                            if(Filtered_Cell_Text.equalsIgnoreCase(Patient_Name) && Filtered_Row_Text.contains(Product_Name)){
+
+                                WebElement View_Button = pp.Row_View_Button(Filtered_Row);
+                                rp.movetoelement(View_Button);
+                                View_Button.click();
+
+                                break Main_row_loop;
+
+                            }
+
+                        }
+
+                    }
+
+                    break Main_row_loop;
+
+                }
+
+            }
+
+        }
+
+        WebElement Details_Title = pp.Admin_Patient_Details_Title();
+        String Actual_Details_Title = Details_Title.getText().trim();
+        Assert.assertEquals(Actual_Details_Title, "Patient Details", "Admin order of the swapped treatment not opened | Patient: " + Patient_Name + " | Product: " + Product_Name);
+        String Treatment_Details_URL = d.getCurrentUrl();
+
+        List<WebElement> Treatment_Details_Cards = pp.Treatment_Details_cards();
+        Boolean Treatment_Details_Cards_Visibility = rp.check_element_visibility(Treatment_Details_Cards, 10);
+        Assert.assertTrue(Treatment_Details_Cards_Visibility == true, "Treatment details cards did not load.");
+        WebElement Patient_Details_Card = Treatment_Details_Cards.get(0);
+        Boolean Patient_Details_Card_Visibility = rp.check_element_visibility(Patient_Details_Card, 10);
+        Assert.assertTrue(Patient_Details_Card_Visibility == true, "Patient Details card is not visible.");
+        List<WebElement> Patient_Details_Rows = pp.Admin_Patient_Details_Rows(Patient_Details_Card);
+        Boolean Patient_Details_Rows_Visibility = rp.check_element_visibility(Patient_Details_Rows, 10);
+        Assert.assertTrue(Patient_Details_Rows_Visibility == true, "Patient Details card rows did not load.");
+
+        String Status_Before_Approval = "";
+
+        for(WebElement Patient_Details_Row : Patient_Details_Rows){
+
+            WebElement Patient_Details_Label = pp.Admin_Patient_Details_Label(Patient_Details_Row);
+            String Label_text = Patient_Details_Label.getText().trim();
+
+            if(Label_text.equals("Status")){
+
+                WebElement Value = pp.Admin_Patient_Details_Value(Patient_Details_Row);
+                Status_Before_Approval = Value.getText().trim();
+                break;
+
+            }
+
+        }
+
+        System.out.println();
+        System.out.println("Status Before Approval : " + Status_Before_Approval);
+        Report_Listen.log_print_in_report().info("Swap Treatment Approval | Order status before approval: " + Status_Before_Approval + " | Patient: " + Patient_Name);
+        Assert.assertEquals(Status_Before_Approval, Swap_Pending_Status, "No pending swap on this order | Patient: " + Patient_Name);
+
+        Dr_Network.Dr_network_Accessor(Network, "Visits", d);
+        dp.Visit_Table();
+
+        WebElement Search_Input = dp.Search();
+        rp.movetoelement(Search_Input);
+        Search_Input.clear();
+        Search_Input.sendKeys(Patient_Name);
+        Thread.sleep(800);
+
+        List<WebElement> Visit_Rows = dp.Visit_Rows();
+        Boolean Visit_Rows_Visible = rp.check_element_visibility(Visit_Rows, 3);
+        Assert.assertTrue(Visit_Rows_Visible == true, "Beluga visit rows did not become visible | Patient: " + Patient_Name);
+        int Visit_Rows_Count = Visit_Rows.size();
+        Assert.assertTrue(Visit_Rows_Count >= 2, "Swap case not found: the patient has only " + Visit_Rows_Count + " Beluga visit | Patient: " + Patient_Name);
+
+        WebElement Swap_Visit_Row = Visit_Rows.get(0);
+        Boolean Swap_Visit_Row_Visibility = rp.check_element_visibility(Swap_Visit_Row, 5);
+        Assert.assertTrue(Swap_Visit_Row_Visibility == true, "Newest Beluga visit row is not visible | Patient: " + Patient_Name);
+        WebElement Swap_Visit_ID_Link = dp.Visit_ID_Cell(Swap_Visit_Row);
+        Boolean Swap_Visit_ID_Link_Visibility = rp.check_element_visibility(Swap_Visit_ID_Link, 5);
+        Assert.assertTrue(Swap_Visit_ID_Link_Visibility == true, "Swap visit ID is not visible | Patient: " + Patient_Name);
+        String Swap_Case_ID = Swap_Visit_ID_Link.getText().trim();
+
+        if(Swap_Case_ID.contains("..") || Swap_Case_ID.contains("…")){
+
+            Swap_Case_ID = Swap_Visit_ID_Link.getDomAttribute("title");
+
+        }
+
+        WebElement Swap_Visit_Patient_Cell = dp.Visit_Patient_Cell(Swap_Visit_Row);
+        Boolean Swap_Visit_Patient_Cell_Visibility = rp.check_element_visibility(Swap_Visit_Patient_Cell, 5);
+        Assert.assertTrue(Swap_Visit_Patient_Cell_Visibility == true, "Swap visit patient cell is not visible | Patient: " + Patient_Name);
+        String Swap_Visit_Patient_Name = Swap_Visit_Patient_Cell.getText().trim().split("\\R", 2)[0].trim();
+        Assert.assertTrue(Swap_Visit_Patient_Name.equalsIgnoreCase(Patient_Name), "Newest Beluga visit belongs to another patient | Expected: " + Patient_Name + " | Actual: " + Swap_Visit_Patient_Name);
+
+        System.out.println();
+        System.out.println("Swap Case ID (newest Beluga visit) : " + Swap_Case_ID);
+        Report_Listen.log_print_in_report().info("Swap Treatment Approval | Swap case found | Patient: " + Patient_Name + " | Case ID: " + Swap_Case_ID);
+
+        String Payload_Doctor_Name = Dr_Network.Webhook_Event_Trigger(Network, "Prescription written", Target_Endpoint, Swap_Case_ID, Patient_Name, Doctor_Name, d);
+        Dr_Network.Webhook_Event_Trigger(Network, "Consult concluded", Target_Endpoint, Swap_Case_ID, Patient_Name, Doctor_Name, d);
+
+        System.out.println();
+        System.out.println("Action : Prescription written and Consult concluded sent for the swap case | docName: " + Payload_Doctor_Name);
+        Report_Listen.log_print_in_report().info("Swap Treatment Approval | Prescription written and Consult concluded sent | Case ID: " + Swap_Case_ID + " | docName: " + Payload_Doctor_Name);
+
+        d.navigate().to(Treatment_Details_URL);
+
+        Details_Title = pp.Admin_Patient_Details_Title();
+        Actual_Details_Title = Details_Title.getText().trim();
+        Assert.assertEquals(Actual_Details_Title, "Patient Details", "Admin Patient Details section not found after the swap approval.");
+        Treatment_Details_Cards = pp.Treatment_Details_cards();
+        Treatment_Details_Cards_Visibility = rp.check_element_visibility(Treatment_Details_Cards, 10);
+        Assert.assertTrue(Treatment_Details_Cards_Visibility == true, "Treatment details cards did not load after the swap approval.");
+        Patient_Details_Card = Treatment_Details_Cards.get(0);
+        Patient_Details_Card_Visibility = rp.check_element_visibility(Patient_Details_Card, 10);
+        Assert.assertTrue(Patient_Details_Card_Visibility == true, "Patient Details card is not visible after the swap approval.");
+        Patient_Details_Rows = pp.Admin_Patient_Details_Rows(Patient_Details_Card);
+        Patient_Details_Rows_Visibility = rp.check_element_visibility(Patient_Details_Rows, 10);
+        Assert.assertTrue(Patient_Details_Rows_Visibility == true, "Patient Details card rows did not load after the swap approval.");
+
+        String Status_After_Approval = "";
+
+        for(WebElement Patient_Details_Row : Patient_Details_Rows){
+
+            WebElement Patient_Details_Label = pp.Admin_Patient_Details_Label(Patient_Details_Row);
+            String Label_text = Patient_Details_Label.getText().trim();
+
+            if(Label_text.equals("Status")){
+
+                WebElement Value = pp.Admin_Patient_Details_Value(Patient_Details_Row);
+                Status_After_Approval = Value.getText().trim();
+                break;
+
+            }
+
+        }
+
+        if(Status_After_Approval.equals(Swap_Pending_Status) == true){
+
+            System.out.println();
+            System.out.println("Action : Swap still pending. Waiting 2 minutes for the swap to be processed, then reloading the order.");
+            Report_Listen.log_print_in_report().info("Swap still pending | Waiting 2 minutes | Patient: " + Patient_Name);
+            Thread.sleep(120000);
+            d.navigate().refresh();
+            Treatment_Details_Cards = pp.Treatment_Details_cards();
+            Treatment_Details_Cards_Visibility = rp.check_element_visibility(Treatment_Details_Cards, 10);
+            Assert.assertTrue(Treatment_Details_Cards_Visibility == true, "Treatment details cards did not load.");
+            Patient_Details_Card = Treatment_Details_Cards.get(0);
+            Patient_Details_Card_Visibility = rp.check_element_visibility(Patient_Details_Card, 10);
+            Assert.assertTrue(Patient_Details_Card_Visibility == true, "Patient Details card is not visible.");
+            Patient_Details_Rows = pp.Admin_Patient_Details_Rows(Patient_Details_Card);
+            Patient_Details_Rows_Visibility = rp.check_element_visibility(Patient_Details_Rows, 10);
+            Assert.assertTrue(Patient_Details_Rows_Visibility == true, "Patient Details card rows did not load.");
+
+            for(WebElement Patient_Details_Row : Patient_Details_Rows){
+
+                WebElement Patient_Details_Label = pp.Admin_Patient_Details_Label(Patient_Details_Row);
+                String Label_text = Patient_Details_Label.getText().trim();
+
+                if(Label_text.equals("Status")){
+
+                    WebElement Value = pp.Admin_Patient_Details_Value(Patient_Details_Row);
+                    Status_After_Approval = Value.getText().trim();
+                    break;
+
+                }
+
+            }
+
+        }
+
+        System.out.println();
+        System.out.println("---------- SWAP APPROVAL RESULT ----------");
+        System.out.println("Status Before : " + Status_Before_Approval);
+        System.out.println("Status After  : " + Status_After_Approval);
+
+        if(Status_After_Approval.equals(Swap_Pending_Status) == false){
+
+            System.out.println("Result        : PASS");
+            Report_Listen.log_print_in_report().pass("Swap Treatment Approval | Patient: " + Patient_Name + " | Case ID: " + Swap_Case_ID + " | Status: " + Status_Before_Approval + " -> " + Status_After_Approval + " | Result: PASS");
+
+        }
+        else{
+
+            System.out.println("Result        : FAIL");
+            Report_Listen.log_print_in_report().fail("Swap Treatment Approval | Patient: " + Patient_Name + " | Case ID: " + Swap_Case_ID + " | Reason: Order still Swap Pending after approval");
+            Assert.fail("Swap still pending after approval | Patient: " + Patient_Name + " | Case ID: " + Swap_Case_ID);
+
+        }
+
+    }
+
+}
+
+
    
 	@Test(dataProvider="Storefront_Product_Data", dataProviderClass=Frontend_Store_Front.class)
 	public void Intake_form_Admin_Check(TreeMap<String,String> Patient_Data, TreeMap<String,String> Product_Data) throws Exception{

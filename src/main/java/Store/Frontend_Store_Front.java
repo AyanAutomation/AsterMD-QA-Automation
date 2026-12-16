@@ -1238,9 +1238,9 @@ public class Frontend_Store_Front extends Patient_Module {
 		{ Patient_30 },    
 		{ Patient_31 },    
 		{ Patient_32 },    
-		{ Patient_33 },  */
-		{ Patient_34 },  /*
-		{ Patient_35 }, 
+		{ Patient_33 },  
+		{ Patient_34 },   */
+		{ Patient_35 },  /*
 		{ Patient_36 },
 		{ Patient_37 }, 
 		{ Patient_38 },  
@@ -1660,7 +1660,7 @@ public class Frontend_Store_Front extends Patient_Module {
 	Product_23.put(MigraNova_Previous_Treatment_Key, "Sumatriptan gave partial relief on four days this month. Rest in a quiet, dark room helped me get through longer attacks.");
 
 	TreeMap<String,String> Product_24 = new TreeMap<String,String>(AsterMigraNova_Shared_Data);
-	Product_24.put("Proceed to Checkout Directly", "false");
+	Product_24.put("Proceed to Checkout Directly", "true");
 	Product_24.put("Treatment Variant", "AsterMigraNova - 90 Tablets");
 	Product_24.put("Expected Price", "69.99");
 	Product_24.put("Notes", "I would like the clinician to review the headache frequency since I started the current preventive medicine.");

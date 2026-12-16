@@ -56,4 +56,15 @@
         </classes>
     </test>
 
+    <!-- Step 6 - Doctor network approval of the swap case (Prescription written + Consult concluded) -->
+    <test name="Step 6 - Swap Treatment Approval" preserve-order="true">
+        <classes>
+            <class name="AsterMD.Project.AsterMD.Treatment_Module">
+                <methods>
+                    <include name="Swap_Treatment_Approval"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
 </suite>
