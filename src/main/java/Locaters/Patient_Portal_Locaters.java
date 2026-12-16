@@ -138,7 +138,7 @@ public class Patient_Portal_Locaters extends Repeat {
 	private WebElement Profile_Save_Button;
     @FindBy(xpath="//div[@role='alert' and contains(@class,'app-toast--success')]")
 	public WebElement Portal_Success_Toast;
-    @FindBy(xpath="//main//div[contains(@class,'fieldCard')][.//div[contains(@class,'fieldLabel')]/span[normalize-space()='SSN']]//input[@type='text']")
+    @FindBy(xpath="//input[@placeholder='Enter last 4 digits']")
 	private WebElement Teleform_SSN;
     @FindBy(xpath="//main//div[contains(@class,'fieldCard')][.//div[contains(@class,'fieldLabel')]/span[normalize-space()='File Upload']]//input[@type='file']")
 	private WebElement Teleform_ID_File_Input;
@@ -194,17 +194,17 @@ public class Patient_Portal_Locaters extends Repeat {
 	private WebElement Submit_Button;
     @FindBy(xpath="//form[contains(@class,'ant-form ant-form-vertical ')]//div[@role='radiogroup']")
 	public WebElement Swap_Question_Radio_Group;
-    @FindBy(xpath="//section[contains(@class,'canvasPreview')]//div[contains(@class,'fieldCard')][.//*[normalize-space()='Verify your identity']]")
+    @FindBy(xpath="//h2[contains(text(),'Verify your identity')]")
 	public WebElement Teleform_Identity_Heading;
-    @FindBy(xpath="//section[contains(@class,'canvasPreview')]//div[contains(@class,'fieldCard')][.//div[contains(@class,'fieldLabel')]/span[normalize-space()='ID Verification']]")
+    @FindBy(xpath="//*[contains(text(),'ID Verification')]/..")
 	private WebElement Teleform_Identity_Upload_Section;
-    @FindBy(xpath="//section[contains(@class,'canvasPreview')]//div[contains(@class,'fieldCard')][.//div[contains(@class,'fieldLabel')]/span[normalize-space()='ID Verification']]//input[@type='file']")
+    @FindBy(xpath="//input[@type='file']")
 	private WebElement Teleform_Identity_File_Input;
-    @FindBy(xpath="//section[contains(@class,'canvasPreview')]//div[contains(@class,'fieldCard')][.//div[contains(@class,'fieldLabel')]/span[normalize-space()='ID Verification']]//div[contains(@class,'fieldError') and normalize-space()='Please wait for the file upload to finish.']")
+    @FindBy(xpath="//*[@data-intake-busy='1'] | //*[contains(text(),'Please wait for the file upload to finish')]")
 	private WebElement Teleform_Identity_Upload_Pending_Message;
-    @FindBy(xpath="//section[contains(@class,'canvasPreview')]//div[contains(@class,'fieldCard')][.//div[contains(@class,'fieldLabel')]/span[normalize-space()='height']]//input[@placeholder] | //form[@data-intake-form]//div[@data-intake-page and not(@hidden)]//div[@data-intake-field][label[normalize-space(text())='height']]//input[@placeholder]")
+    @FindBy(xpath="//label[contains(text(),'height')]/..//input")
 	public WebElement Teleform_Height;
-    @FindBy(xpath="//section[contains(@class,'canvasPreview')]//div[contains(@class,'fieldCard')][.//div[contains(@class,'fieldLabel')]/span[normalize-space()='weight']]//input[@placeholder] | //form[@data-intake-form]//div[@data-intake-page and not(@hidden)]//div[@data-intake-field][label[normalize-space(text())='weight']]//input[@placeholder]")
+    @FindBy(xpath="//label[contains(text(),'weight')]/..//input")
 	private WebElement Teleform_Weight; /*
     @FindBy(xpath="")
 	private WebElement ;

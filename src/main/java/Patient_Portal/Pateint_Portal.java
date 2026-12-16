@@ -1119,9 +1119,8 @@ public class Pateint_Portal extends Frontend_Store_Front{
 
 		Report_Listen.log_print_in_report().pass("Consent " + (n + 1) + " | Expected: true | Actual: " + Consent_Selected + " | Result: PASS");
 	}
-
-	// Page 5 - Verify your identity (combined intake and ID verification form)
-	Boolean Identity_Section_Visibility = rp.check_element_visibility(p.Teleform_Identity_Heading, 3);
+    rp.Scroll_Down();	// Page 5 - Verify your identity (combined intake and ID verification form)
+	Boolean Identity_Section_Visibility = rp.check_element_visibility(p.Teleform_Identity_Heading, 3); 
 
 	if(Identity_Section_Visibility == true){
 
@@ -1156,7 +1155,7 @@ public class Pateint_Portal extends Frontend_Store_Front{
 		Report_Listen.log_print_in_report().pass("Storefront Intake submitted | Product: " + Product_Name + " | Result: PASS");
 
 	}
-
+   
 	
 }
    

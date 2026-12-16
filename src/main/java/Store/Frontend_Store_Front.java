@@ -1233,10 +1233,10 @@ public class Frontend_Store_Front extends Patient_Module {
 		{ Patient_25 },     
 		{ Patient_26 },     
 		{ Patient_27 },     
-		{ Patient_28 },     */
+		{ Patient_28 },     
 		{ Patient_29 },
-		{ Patient_30 },    /*
-		{ Patient_31 },  
+		{ Patient_30 },    */
+		{ Patient_31 },   /*
 		{ Patient_32 },  
 		{ Patient_33 },
 		{ Patient_34 }, 
@@ -1707,9 +1707,9 @@ public class Frontend_Store_Front extends Patient_Module {
 		{ Product_14 },  
 		{ Product_15 },  */
 
-		{ Product_21 },  
+		{ Product_21 },   /*
 
-		{ Product_22 }, /*
+		{ Product_22 }, 
 		{ Product_23 },  
 		{ Product_24 },
 		
@@ -2038,6 +2038,8 @@ public Object[][] Patient_Profile_Edit_Data(){
 				if(Proceed_To_Checkout_Directly == false){
 
 					Pateint_Portal Patient_Portal = new Pateint_Portal();
+					Patient_Portal.d = d;
+					Patient_Portal.Target_url = Target_url;
 
 					System.out.println();
 					System.out.println("---------------- STOREFRONT INTAKE ----------------");
@@ -2243,6 +2245,8 @@ public Object[][] Patient_Profile_Edit_Data(){
 						if(Start_Assessment_Visibility == true){
 
 							Pateint_Portal Patient_Portal = new Pateint_Portal();
+							Patient_Portal.d = d;
+							Patient_Portal.Target_url = Target_url;
 
 							WebElement Start_Button = p.Optional_Start_Assessment_Buttons();
 							rp.movetoelement(Start_Button);
