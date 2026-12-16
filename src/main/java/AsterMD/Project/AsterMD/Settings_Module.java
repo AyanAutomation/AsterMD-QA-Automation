@@ -94,7 +94,8 @@ public class Settings_Module extends Product_Module{
 
 		for(WebElement Card : Cards){
 
-			String Card_Text = Card.findElement(By.xpath(".//h3")).getText().trim();
+			WebElement Card_Heading = Card.findElement(By.xpath(".//h3"));
+			String Card_Text = Card_Heading.getText().trim();
 
 			if(Card_Text.equalsIgnoreCase(Extension_Name)){
 

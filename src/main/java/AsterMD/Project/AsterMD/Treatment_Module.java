@@ -92,8 +92,7 @@ public class Treatment_Module extends Product_Module{
 		System.out.println("Treatment Rows Retrieved : " + Retrieved_Rows_Count);
 		System.out.println("Result : PASS - Treatment list accessed successfully.");
 
-		int Reported_Rows_Count = rows.size();
-		Report_Listen.log_print_in_report().pass("Treatment Module is visible. Treatment rows retrieved: " + Reported_Rows_Count);
+		Report_Listen.log_print_in_report().pass("Treatment Module is visible. Treatment rows retrieved: " + Retrieved_Rows_Count);
 		
 		if(row_visibilty==true) {
 
@@ -358,6 +357,9 @@ public class Treatment_Module extends Product_Module{
 			Report_Listen.log_print_in_report().info("Case not created yet | Waiting 5 minutes (Case Creation Delay) | Patient: " + Patient_Name);
 			Thread.sleep(300000);
 			d.navigate().refresh();
+			Loaded_Patient_Details_Rows = p.Admin_Patient_Details_Rows();
+			Patient_Details_Rows_Visibilty = rp.check_element_visibility(Loaded_Patient_Details_Rows, 10);
+			Assert.assertTrue(Patient_Details_Rows_Visibilty == true, "Patient Details rows did not load.");
 			Treatment_Details_Cards = p.Treatment_Details_cards();
 			Treatment_Details_Cards_Visibility = rp.check_element_visibility(Treatment_Details_Cards, 10);
 			Assert.assertTrue(Treatment_Details_Cards_Visibility == true, "Treatment details cards did not load.");
@@ -404,8 +406,10 @@ public class Treatment_Module extends Product_Module{
 					}
 
 					String Full_Case_ID = Case_ID_Tooltip.getDomProperty("textContent").trim();
+					int Full_Case_ID_Length = Full_Case_ID.length();
+					int Case_ID_Prefix_Length = Case_ID_Prefix.length();
 
-					if(Full_Case_ID.startsWith(Case_ID_Prefix) == false || Full_Case_ID.length() <= Case_ID_Prefix.length() || Full_Case_ID.contains("...") || Full_Case_ID.contains("…")){
+					if(Full_Case_ID.startsWith(Case_ID_Prefix) == false || Full_Case_ID_Length <= Case_ID_Prefix_Length || Full_Case_ID.contains("...") || Full_Case_ID.contains("…")){
 
 						Assert.fail("Admin Case ID tooltip does not complete the displayed Case ID | Patient: " + Patient_Name + " | Displayed: " + Case_ID + " | Tooltip: " + Full_Case_ID);
 
@@ -459,8 +463,10 @@ public class Treatment_Module extends Product_Module{
 				rp.movetoelement(Value);
 				WebElement Case_ID_Tooltip = p.Admin_Case_ID_Tooltip();
 				String Full_Case_ID = Case_ID_Tooltip.getDomProperty("textContent").trim();
+				int Full_Case_ID_Length = Full_Case_ID.length();
+				int Case_ID_Prefix_Length = Case_ID_Prefix.length();
 
-				if(Full_Case_ID.startsWith(Case_ID_Prefix) == false || Full_Case_ID.length() <= Case_ID_Prefix.length() || Full_Case_ID.contains("...") || Full_Case_ID.contains("…")){
+				if(Full_Case_ID.startsWith(Case_ID_Prefix) == false || Full_Case_ID_Length <= Case_ID_Prefix_Length || Full_Case_ID.contains("...") || Full_Case_ID.contains("…")){
 
 					Assert.fail("Admin Case ID tooltip does not complete the displayed Case ID | Patient: " + Patient_Name + " | Displayed: " + Value_text + " | Tooltip: " + Full_Case_ID);
 
@@ -680,7 +686,7 @@ public class Treatment_Module extends Product_Module{
 		for(String Label_text : Expected_Intake_Data.keySet()){
 
 			String Expected_Value = Expected_Intake_Data.get(Label_text);
-			List<String> Empty_Actual_Values = List.of();
+			List<String> Empty_Actual_Values = new ArrayList<String>();
 			List<String> Actual_Values = Actual_Intake_Data.getOrDefault(Label_text, Empty_Actual_Values);
 			String Comparison = "Intake Label: " + Label_text + " | Expected: " + Expected_Value + " | Actual: " + Actual_Values;
 

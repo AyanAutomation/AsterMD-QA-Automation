@@ -123,9 +123,10 @@ public void Side_Menu_Navigation(String menu_option) throws Exception {
 
 		List<WebElement> menu_options = p.options();
 
-		Report_Listen.log_print_in_report().info("<b>Total Available Side Menu Options:</b> " + menu_options.size());
+		int Menu_Options_Count = menu_options.size();
+		Report_Listen.log_print_in_report().info("<b>Total Available Side Menu Options:</b> " + Menu_Options_Count);
 
-		System.out.println("ℹ️ Total Side Menu options retrieved: " + menu_options.size());
+		System.out.println("ℹ️ Total Side Menu options retrieved: " + Menu_Options_Count);
 		System.out.println();
 
 		Report_Listen.log_print_in_report().info("──────────────────── 🔎 SIDE MENU OPTION SEARCH ────────────────────");
@@ -177,12 +178,13 @@ public void Side_Menu_Navigation(String menu_option) throws Exception {
 
 	} catch(Exception e) {
 
-		if(Report_Listen.log_print_in_report() != null) Report_Listen.log_print_in_report().fail("❌ Side Menu navigation failed for option '" + menu_option + "'. Failure reason: " + e.getMessage());
+		String Failure_Reason = e.getMessage();
+		if(Report_Listen.log_print_in_report() != null) Report_Listen.log_print_in_report().fail("❌ Side Menu navigation failed for option '" + menu_option + "'. Failure reason: " + Failure_Reason);
 
 		System.out.println("❌ Side Menu navigation failed for option: " + menu_option);
 		System.out.println();
 
-		System.out.println("❌ Failure reason: " + e.getMessage());
+		System.out.println("❌ Failure reason: " + Failure_Reason);
 		System.out.println();
 
 		throw e;

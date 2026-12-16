@@ -193,19 +193,19 @@ public class Patient_Portal_Locaters extends Repeat {
     @FindBy(xpath="//*[text()='Submit']/..")
 	private WebElement Submit_Button;
     @FindBy(xpath="//form[contains(@class,'ant-form ant-form-vertical ')]//div[@role='radiogroup']")
-	public WebElement Swap_Question_Radio_Group; /*
-    @FindBy(xpath="")
-	private WebElement ;
-    @FindBy(xpath="")
-	private WebElement ;
-    @FindBy(xpath="")
-	private WebElement ;
-    @FindBy(xpath="")
-	private WebElement ;
-    @FindBy(xpath="")
-	private WebElement ;
-    @FindBy(xpath="")
-	private WebElement ;
+	public WebElement Swap_Question_Radio_Group;
+    @FindBy(xpath="//section[contains(@class,'canvasPreview')]//div[contains(@class,'fieldCard')][.//*[normalize-space()='Verify your identity']]")
+	public WebElement Teleform_Identity_Heading;
+    @FindBy(xpath="//section[contains(@class,'canvasPreview')]//div[contains(@class,'fieldCard')][.//div[contains(@class,'fieldLabel')]/span[normalize-space()='ID Verification']]")
+	private WebElement Teleform_Identity_Upload_Section;
+    @FindBy(xpath="//section[contains(@class,'canvasPreview')]//div[contains(@class,'fieldCard')][.//div[contains(@class,'fieldLabel')]/span[normalize-space()='ID Verification']]//input[@type='file']")
+	private WebElement Teleform_Identity_File_Input;
+    @FindBy(xpath="//section[contains(@class,'canvasPreview')]//div[contains(@class,'fieldCard')][.//div[contains(@class,'fieldLabel')]/span[normalize-space()='ID Verification']]//div[contains(@class,'fieldError') and normalize-space()='Please wait for the file upload to finish.']")
+	private WebElement Teleform_Identity_Upload_Pending_Message;
+    @FindBy(xpath="//section[contains(@class,'canvasPreview')]//div[contains(@class,'fieldCard')][.//div[contains(@class,'fieldLabel')]/span[normalize-space()='height']]//input[@placeholder] | //form[@data-intake-form]//div[@data-intake-page and not(@hidden)]//div[@data-intake-field][label[normalize-space(text())='height']]//input[@placeholder]")
+	public WebElement Teleform_Height;
+    @FindBy(xpath="//section[contains(@class,'canvasPreview')]//div[contains(@class,'fieldCard')][.//div[contains(@class,'fieldLabel')]/span[normalize-space()='weight']]//input[@placeholder] | //form[@data-intake-form]//div[@data-intake-page and not(@hidden)]//div[@data-intake-field][label[normalize-space(text())='weight']]//input[@placeholder]")
+	private WebElement Teleform_Weight; /*
     @FindBy(xpath="")
 	private WebElement ;
     @FindBy(xpath="")
@@ -510,22 +510,22 @@ public class Patient_Portal_Locaters extends Repeat {
 	return Popup_Form;} 
 	public WebElement Submit_Button(){
 	wait_for_theElement(Submit_Button);
-	return Submit_Button;}/*
-	public WebElement (){
-	wait_for_theElement();
-	return ;}
-	public WebElement (){
-	wait_for_theElement();
-	return ;}
-	public WebElement (){
-	wait_for_theElement();
-	return ;}
-	public WebElement (){
-	wait_for_theElement();
-	return ;}
-	public WebElement (){
-	wait_for_theElement();
-	return ;}
+	return Submit_Button;}
+	public WebElement Teleform_Identity_Upload_Section(){
+	wait_for_theElement(Teleform_Identity_Upload_Section);
+	return Teleform_Identity_Upload_Section;}
+	public WebElement Teleform_Identity_File_Input(){
+	wait_for_enabled_element(Teleform_Identity_File_Input);
+	return Teleform_Identity_File_Input;}
+	public WebElement Teleform_Identity_Upload_Pending_Message(){
+	// Optional control: absence or hidden state is valid.
+	return Teleform_Identity_Upload_Pending_Message;}
+	public WebElement Teleform_Height(){
+	wait_for_theElement_to_be_clickable(Teleform_Height);
+	return Teleform_Height;}
+	public WebElement Teleform_Weight(){
+	wait_for_theElement_to_be_clickable(Teleform_Weight);
+	return Teleform_Weight;}/*
 	public WebElement (){
 	wait_for_theElement();
 	return ;}

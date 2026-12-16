@@ -12,14 +12,16 @@ public class Base_Single_Session extends Base {
 	@BeforeClass // Runs once before the first test method of the class. Overriding setup() means Base's per-method @BeforeMethod is not used here.
 	public void setup() throws IOException {
 		super.setup(); // Base's browser launch.
-		String Test_Class_Name = getClass().getSimpleName();
+		Class<?> Test_Class = getClass();
+		String Test_Class_Name = Test_Class.getSimpleName();
 		System.out.println();
 		System.out.println("================ SINGLE SESSION | Browser launched once for " + Test_Class_Name + " ================");
 	}
 
 	@AfterClass(alwaysRun = true) // Runs once after the last test method of the class, even when tests fail.
 	public void Kill() {
-		String Test_Class_Name = getClass().getSimpleName();
+		Class<?> Test_Class = getClass();
+		String Test_Class_Name = Test_Class.getSimpleName();
 		System.out.println();
 		System.out.println("================ SINGLE SESSION | " + Test_Class_Name + " finished - running Base.Kill() (d.quit) ================");
 		super.Kill(); // Base's d.quit().

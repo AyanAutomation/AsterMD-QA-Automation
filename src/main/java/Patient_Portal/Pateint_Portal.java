@@ -1,12 +1,15 @@
 package Patient_Portal;
 
 import java.awt.Toolkit;
+import java.awt.datatransfer.Clipboard;
 import java.awt.datatransfer.DataFlavor;
 import java.io.File;
 import java.net.URI;
 import java.time.LocalDate;
+import java.time.Month;
 import java.time.format.DateTimeFormatter;
 import java.time.format.TextStyle;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.TreeMap;
@@ -46,7 +49,8 @@ public class Pateint_Portal extends Frontend_Store_Front{
 	Patient_Portal_Locaters p = new Patient_Portal_Locaters(d);
 	Repeat rp = new Repeat(d);
 
-	String Inbox_Name = Patient_Email.substring(0, Patient_Email.indexOf("@"));
+	int At_Sign_Index = Patient_Email.indexOf("@");
+	String Inbox_Name = Patient_Email.substring(0, At_Sign_Index);
 
 	System.out.println();
 	System.out.println("---------------- PATIENT PORTAL ACCESS ----------------");
@@ -243,10 +247,15 @@ public class Pateint_Portal extends Frontend_Store_Front{
 	 Boolean Copy_Confirmation= rp.check_element_visibility(p.Text_Copy_Complete, 5);	 
 	 
 	 if(Copy_Confirmation) {
-	 String Portal_URL = ((String) Toolkit.getDefaultToolkit().getSystemClipboard().getData(DataFlavor.stringFlavor)).trim();
+	 Toolkit Default_Toolkit = Toolkit.getDefaultToolkit();
+	 Clipboard System_Clipboard = Default_Toolkit.getSystemClipboard();
+	 Object Clipboard_Data = System_Clipboard.getData(DataFlavor.stringFlavor);
+	 String Portal_URL = ((String) Clipboard_Data).trim();
 	 URI Portal_Address = URI.create(Portal_URL);
 
-	 if(!"https".equalsIgnoreCase(Portal_Address.getScheme()) || Portal_Address.getHost() == null){
+	 String Portal_Scheme = Portal_Address.getScheme();
+	 String Portal_Host = Portal_Address.getHost();
+	 if(!"https".equalsIgnoreCase(Portal_Scheme) || Portal_Host == null){
 
 	 	throw new IllegalStateException("Clipboard does not contain a valid HTTPS Patient Portal URL.");
 
@@ -650,7 +659,8 @@ public class Pateint_Portal extends Frontend_Store_Front{
 		
 		String Menu_Name = Menu_Option.getText().trim();
 		
-		if(Menu_Name.equalsIgnoreCase(Option.trim())){
+		String Option_Text = Option.trim();
+		if(Menu_Name.equalsIgnoreCase(Option_Text)){
 			Boolean Menu_Visible = rp.check_element_visibility(Menu_Option, 5);
 			if(Menu_Visible){
 				rp.movetoelement(Menu_Option);
@@ -676,7 +686,8 @@ public class Pateint_Portal extends Frontend_Store_Front{
      @Test(dataProvider="Storefront_Product_Data", dataProviderClass=Frontend_Store_Front.class)
      public void Intake_form_filling(TreeMap<String,String> Patient_Data, TreeMap<String,String> Product_Data) throws Exception{
 
-    Boolean Checkout_Only = Boolean.parseBoolean(Product_Data.get("Checkout Only"));
+    String Checkout_Only_Value = Product_Data.get("Checkout Only");
+    Boolean Checkout_Only = Boolean.parseBoolean(Checkout_Only_Value);
 
     if(Checkout_Only == true){
 
@@ -696,7 +707,8 @@ public class Pateint_Portal extends Frontend_Store_Front{
         String Treatment_Variant = Product_Data.get("Treatment Variant");
         String Patient_Name = Patient_Data.get("First Name") + " " + Patient_Data.get("Last Name");
         String Button_XPath = ".//div[contains(@class,'desktopIncomplete')]//button";
-        Boolean Proceed_To_Checkout_Directly = Boolean.parseBoolean(Product_Data.get("Proceed to Checkout Directly"));
+        String Proceed_To_Checkout_Directly_Value = Product_Data.get("Proceed to Checkout Directly");
+        Boolean Proceed_To_Checkout_Directly = Boolean.parseBoolean(Proceed_To_Checkout_Directly_Value);
 
         Patient_portal_header_menu_navigator("Treatments", Patient_Data, Product_Data);
 
@@ -722,7 +734,7 @@ public class Pateint_Portal extends Frontend_Store_Front{
 
         }
 
-        List<WebElement> Treatment_Cards = List.of();
+        List<WebElement> Treatment_Cards = new ArrayList<WebElement>();
 
         try{
 
@@ -732,7 +744,9 @@ public class Pateint_Portal extends Frontend_Store_Front{
             List<WebElement> Loaded_Treatment_Cards = p.Incomplete_Treatment_Cards();
             rp.wait_for_text_in_elements(Loaded_Treatment_Cards, "Progress:");
             List<WebElement> Refreshed_Treatment_Cards = p.Incomplete_Treatment_Cards();
-            Treatment_Cards = List.copyOf(Refreshed_Treatment_Cards);
+            for(WebElement Refreshed_Treatment_Card : Refreshed_Treatment_Cards){
+                Treatment_Cards.add(Refreshed_Treatment_Card);
+            }
 
         }
         catch(TimeoutException Unavailable_Treatments){
@@ -760,7 +774,8 @@ public class Pateint_Portal extends Frontend_Store_Front{
 
                     if(Start_Intake_Visible == true){
 
-                        if(Start_Intake_Button.isEnabled() == true){
+                        Boolean Start_Intake_Enabled = Start_Intake_Button.isEnabled();
+                        if(Start_Intake_Enabled == true){
 
                             if(Button_Text.contains("Intake")){
 
@@ -790,7 +805,7 @@ public class Pateint_Portal extends Frontend_Store_Front{
                                 System.out.println("Patient Intake | Product: " + Product_Name + " | Result: COMPLETED");
                                 Report_Listen.log_print_in_report().pass("Patient Intake completed | Patient: " + Patient_Name + " | Product: " + Product_Name);
                         
-                                Veirfy_Id_form_filling(Patient_Data, Product_Data);
+                                Veirfy_Id_form_filling(Patient_Data, Product_Data, false);
                                 break Treatment_Card_Loop;
 
                             }
@@ -801,7 +816,7 @@ public class Pateint_Portal extends Frontend_Store_Front{
                                 System.out.println("Patient Intake | Product: " + Product_Name + " | Result: ALREADY COMPLETED | Proceeding to ID Verification.");
                                 Report_Listen.log_print_in_report().info("Patient Intake already completed | Patient: " + Patient_Name + " | Product: " + Product_Name + " | Variant: " + Treatment_Variant + " | Proceeding to ID Verification.");
 
-                                Veirfy_Id_form_filling(Patient_Data, Product_Data);
+                                Veirfy_Id_form_filling(Patient_Data, Product_Data, false);
 
                                 break Treatment_Card_Loop;
 
@@ -815,7 +830,9 @@ public class Pateint_Portal extends Frontend_Store_Front{
 
             }
 
-            if(Treatment_Card.equals(Treatment_Cards.get(Treatment_Cards.size() - 1))){
+            int Treatment_Cards_Count = Treatment_Cards.size();
+            WebElement Last_Treatment_Card = Treatment_Cards.get(Treatment_Cards_Count - 1);
+            if(Treatment_Card.equals(Last_Treatment_Card)){
 
                 System.out.println();
                 System.out.println("Result : NOT PERFORMED | Reason: No usable Intake or Verify Identity button matches the requested product and variant.");
@@ -833,7 +850,7 @@ public class Pateint_Portal extends Frontend_Store_Front{
     
     
    
-   public void Fill_Five_Page_Intake_Form(TreeMap<String,String> Patient_Data, TreeMap<String,String> Product_Data, WebDriver d){
+   public void Fill_Five_Page_Intake_Form(TreeMap<String,String> Patient_Data, TreeMap<String,String> Product_Data, WebDriver d) throws Exception{
 
     	Patient_Portal_Locaters p = new Patient_Portal_Locaters(d);
     	Repeat rp = new Repeat(d);
@@ -851,13 +868,18 @@ public class Pateint_Portal extends Frontend_Store_Front{
     	String Residential_State = Patient_Data.get("Residential State");
     	String Current_Location_State = Patient_Data.get("Current Location State");
     	String Patient_ZIP = Patient_Data.get("ZIP Code");
-    	Boolean Proceed_To_Checkout_Directly = Boolean.parseBoolean(Product_Data.get("Proceed to Checkout Directly"));
+    	String Patient_Height = Patient_Data.get("Height");
+    	String Patient_Weight = Patient_Data.get("Weight");
+    	String Proceed_To_Checkout_Directly_Value = Product_Data.get("Proceed to Checkout Directly");
+    	Boolean Proceed_To_Checkout_Directly = Boolean.parseBoolean(Proceed_To_Checkout_Directly_Value);
 
 	Residential_State = Residential_State.trim().toUpperCase(Locale.ENGLISH);
 	Current_Location_State = Current_Location_State.trim().toUpperCase(Locale.ENGLISH);
 	Patient_Phone = Patient_Phone.replaceAll("\\D", "");
 
-	if(Patient_Phone.length() == 11 && Patient_Phone.startsWith("1")){
+	int Patient_Phone_Length = Patient_Phone.length();
+	
+	if(Patient_Phone_Length == 11 && Patient_Phone.startsWith("1")){
 		Patient_Phone = Patient_Phone.substring(1);
 	}
 
@@ -920,6 +942,33 @@ public class Pateint_Portal extends Frontend_Store_Front{
 	Assert.assertEquals(Actual_Phone, Expected_Phone, "US mobile phone number mismatch.");
 
 	Teleform_Date_Of_Birth_Selector(Date_Of_Birth, d);
+
+	// Height and weight appear only on some intake forms (e.g. the storefront AsterMigraNova assessment).
+	Boolean Height_Field_Visibility = rp.check_element_visibility(p.Teleform_Height, 2);
+
+	if(Height_Field_Visibility == true){
+
+		WebElement Height_Field = p.Teleform_Height();
+		rp.movetoelement(Height_Field);
+		Height_Field.clear();
+		Height_Field.sendKeys(Patient_Height);
+		String Actual_Height = Height_Field.getDomProperty("value");
+		System.out.println();
+		System.out.println("Height | Expected: " + Patient_Height + " | Actual: " + Actual_Height);
+		Assert.assertEquals(Actual_Height, Patient_Height, "Height mismatch.");
+
+		WebElement Weight_Field = p.Teleform_Weight();
+		Boolean Weight_Field_Visibility = rp.check_element_visibility(Weight_Field, 5);
+		Assert.assertTrue(Weight_Field_Visibility == true, "Weight field is not visible.");
+		rp.movetoelement(Weight_Field);
+		Weight_Field.clear();
+		Weight_Field.sendKeys(Patient_Weight);
+		String Actual_Weight = Weight_Field.getDomProperty("value");
+		System.out.println();
+		System.out.println("Weight | Expected: " + Patient_Weight + " | Actual: " + Actual_Weight);
+		Assert.assertEquals(Actual_Weight, Patient_Weight, "Weight mismatch.");
+
+	}
 
 	WebElement Sex_Dropdown = p.Teleform_Sex_Dropdown();
 	String Actual_Biological_Sex = Intake_Dropdown_Option_Selector(Sex_Dropdown, Biological_Sex, d);
@@ -1043,9 +1092,10 @@ public class Pateint_Portal extends Frontend_Store_Front{
 	System.out.println("---------- PAGE 5 : REVIEW AND CONSENT ----------");
 
 	List<WebElement> Consent_Checkboxes = p.Teleform_Consent_Checkboxes();
-	Assert.assertEquals(Consent_Checkboxes.size(), 2, "Expected the adult/accuracy and telehealth consent checkboxes.");
+	int Consent_Checkboxes_Count = Consent_Checkboxes.size();
+	Assert.assertEquals(Consent_Checkboxes_Count, 2, "Expected the adult/accuracy and telehealth consent checkboxes.");
 
-	for(int n=0;n<Consent_Checkboxes.size();n++){
+	for(int n=0;n<Consent_Checkboxes_Count;n++){
 		WebElement Consent_Checkbox = Consent_Checkboxes.get(n);
 		WebElement Consent_Input = Consent_Checkbox.findElement(By.xpath(".//input[@type='radio' or @type='checkbox']"));
 
@@ -1068,6 +1118,15 @@ public class Pateint_Portal extends Frontend_Store_Front{
 		System.out.println("Result : PASS");
 
 		Report_Listen.log_print_in_report().pass("Consent " + (n + 1) + " | Expected: true | Actual: " + Consent_Selected + " | Result: PASS");
+	}
+
+	// Page 5 - Verify your identity (combined intake and ID verification form)
+	Boolean Identity_Section_Visibility = rp.check_element_visibility(p.Teleform_Identity_Heading, 3);
+
+	if(Identity_Section_Visibility == true){
+
+		Veirfy_Id_form_filling(Patient_Data, Product_Data, true);
+
 	}
 
 	// Intake Form Submission
@@ -1136,7 +1195,8 @@ public class Pateint_Portal extends Frontend_Store_Front{
 
 					String Option_Text = Answer_Option.getText().trim();
 
-					if(Answer_Option.isDisplayed()){
+					Boolean Answer_Option_Displayed = Answer_Option.isDisplayed();
+					if(Answer_Option_Displayed == true){
 
 						if(Option_Text.equalsIgnoreCase(Expected_Answer)){
 
@@ -1244,10 +1304,13 @@ public class Pateint_Portal extends Frontend_Store_Front{
 	Repeat rp = new Repeat(d);
 	DateTimeFormatter Date_Format = DateTimeFormatter.ofPattern("MM/dd/uuuu");
 	LocalDate DOB = LocalDate.parse(Date_Of_Birth, Date_Format);
-	String Year = String.valueOf(DOB.getYear());
-	String Month = DOB.getMonth().getDisplayName(TextStyle.SHORT, Locale.ENGLISH);
+	int DOB_Year = DOB.getYear();
+	String Year = String.valueOf(DOB_Year);
+	Month DOB_Month = DOB.getMonth();
+	String Month = DOB_Month.getDisplayName(TextStyle.SHORT, Locale.ENGLISH);
 	String Date = DOB.toString();
-	String Expected_DOB = DOB.format(DateTimeFormatter.ofPattern("uuuu/MM/dd"));
+	DateTimeFormatter Expected_DOB_Format = DateTimeFormatter.ofPattern("uuuu/MM/dd");
+	String Expected_DOB = DOB.format(Expected_DOB_Format);
 	System.out.println();
 	System.out.println("---------- DATE OF BIRTH ----------");
 
@@ -1266,7 +1329,8 @@ public class Pateint_Portal extends Frontend_Store_Front{
 
 		Date_Field = p.Teleform_DOB_Input();
 		String Actual_DOB = Date_Field.getDomProperty("value").trim();
-		Expected_DOB = DOB.format(DateTimeFormatter.ofPattern("MM / dd / uuuu"));
+		DateTimeFormatter Display_DOB_Format = DateTimeFormatter.ofPattern("MM / dd / uuuu");
+		Expected_DOB = DOB.format(Display_DOB_Format);
 		Assert.assertEquals(Actual_DOB, Expected_DOB, "Date of Birth mismatch.");
 		System.out.println();
 		System.out.println("Expected : " + Expected_DOB + " | Actual: " + Actual_DOB + " | Result: PASS");
@@ -1283,19 +1347,24 @@ public class Pateint_Portal extends Frontend_Store_Front{
 		List<WebElement> Year_Options = p.Teleform_DOB_Years();
 		String Previous_Years = "";
 		for(WebElement Year_Option : Year_Options){
-			if(Year_Option.isDisplayed()){
-				Previous_Years += "|" + Year_Option.getText().trim();
-				if(Year_Option.getText().trim().equals(Year)){
+			Boolean Year_Option_Displayed = Year_Option.isDisplayed();
+			if(Year_Option_Displayed == true){
+				String Year_Option_Text = Year_Option.getText().trim();
+				Previous_Years += "|" + Year_Option_Text;
+				if(Year_Option_Text.equals(Year)){
 					Boolean Year_Visible = rp.check_element_visibility(Year_Option, 5);
 					if(Year_Visible){
 						rp.movetoelement(Year_Option);
 						Year_Option.click();
 
 						List<WebElement> Month_Options = p.Teleform_DOB_Months();
-						for(int n=0; n<Month_Options.size(); n++){
+						int Month_Options_Count = Month_Options.size();
+						for(int n=0; n<Month_Options_Count; n++){
 							WebElement Month_Option = Month_Options.get(n);
-							if(Month_Option.isDisplayed()){
-								if(Month_Option.getText().trim().equalsIgnoreCase(Month)){
+							Boolean Month_Option_Displayed = Month_Option.isDisplayed();
+							if(Month_Option_Displayed == true){
+								String Month_Option_Text = Month_Option.getText().trim();
+								if(Month_Option_Text.equalsIgnoreCase(Month)){
 									Boolean Month_Visible = rp.check_element_visibility(Month_Option, 5);
 									if(Month_Visible){
 										rp.movetoelement(Month_Option);
@@ -1304,16 +1373,19 @@ public class Pateint_Portal extends Frontend_Store_Front{
 									}
 								}
 							}
-							if(n == Month_Options.size()-1){
+							if(n == Month_Options_Count-1){
 								Assert.fail("DOB month not available: " + Month);
 							}
 						}
 
 						List<WebElement> Day_Options = p.Teleform_DOB_Days();
-						for(int n=0; n<Day_Options.size(); n++){
+						int Day_Options_Count = Day_Options.size();
+						for(int n=0; n<Day_Options_Count; n++){
 							WebElement Day_Option = Day_Options.get(n);
-							if(Day_Option.isDisplayed()){
-								if(Date.equals(Day_Option.getDomAttribute("title"))){
+							Boolean Day_Option_Displayed = Day_Option.isDisplayed();
+							if(Day_Option_Displayed == true){
+								String Day_Option_Title = Day_Option.getDomAttribute("title");
+								if(Date.equals(Day_Option_Title)){
 									Boolean Day_Visible = rp.check_element_visibility(Day_Option, 5);
 									if(Day_Visible){
 										rp.movetoelement(Day_Option);
@@ -1322,7 +1394,7 @@ public class Pateint_Portal extends Frontend_Store_Front{
 									}
 								}
 							}
-							if(n == Day_Options.size()-1){
+							if(n == Day_Options_Count-1){
 								Assert.fail("DOB date not available: " + Date);
 							}
 						}
@@ -1369,15 +1441,18 @@ public class Pateint_Portal extends Frontend_Store_Front{
 		Dropdown_Value = Native_Dropdown.getFirstSelectedOption();
 	}
 	
-	if(!Dropdown_Value.getText().replaceAll("\\s+", "").equalsIgnoreCase(Expected_Value)){
+	String Selected_Value = Dropdown_Value.getText().replaceAll("\\s+", "");
+	if(!Selected_Value.equalsIgnoreCase(Expected_Value)){
 		rp.movetoelement(Dropdown);
 		Dropdown.click();
 		for(int Scroll_Attempt=1; Scroll_Attempt<=15; Scroll_Attempt++){
 			List<WebElement> Dropdown_Options = p.Intake_Dropdown_Options();
 			for(WebElement Dropdown_Option : Dropdown_Options){
-				if(Dropdown_Option.isDisplayed()){
+				Boolean Dropdown_Option_Displayed = Dropdown_Option.isDisplayed();
+				if(Dropdown_Option_Displayed == true){
 					String Option_Text = Dropdown_Option.getText().trim();
-					if(Option_Text.replaceAll("\\s+", "").equalsIgnoreCase(Expected_Value)){
+					String Option_Value = Option_Text.replaceAll("\\s+", "");
+					if(Option_Value.equalsIgnoreCase(Expected_Value)){
 						Boolean Option_Visible = rp.check_element_visibility(Dropdown_Option, 5);
 						Boolean Option_Enabled = Dropdown_Option.isEnabled();
 						if(Option_Visible && Option_Enabled){
@@ -1389,13 +1464,15 @@ public class Pateint_Portal extends Frontend_Store_Front{
 					}
 				}
 			}
-			if(Dropdown.getText().replaceAll("\\s+", "").equalsIgnoreCase(Expected_Value)){
+			String Dropdown_Selected_Value = Dropdown.getText().replaceAll("\\s+", "");
+			if(Dropdown_Selected_Value.equalsIgnoreCase(Expected_Value)){
 				break;
 			}
 			else if(Scroll_Attempt < 15){
 				List<WebElement> Scroll_Holders = p.Intake_Dropdown_Scroll_Holder();
 				for(WebElement Scroll_Holder : Scroll_Holders){
-					if(Scroll_Holder.isDisplayed()){
+					Boolean Scroll_Holder_Displayed = Scroll_Holder.isDisplayed();
+					if(Scroll_Holder_Displayed == true){
 						Boolean Holder_Visible = rp.check_element_visibility(Scroll_Holder, 5);
 						if(Holder_Visible){
 							System.out.println();
@@ -1413,7 +1490,8 @@ public class Pateint_Portal extends Frontend_Store_Front{
 	String Actual_Option = Dropdown_Value.getText().trim();
 	System.out.println();
 	System.out.println("Expected : " + Expected_Option + " | Actual: " + Actual_Option);
-	if(Actual_Option.replaceAll("\\s+", "").equalsIgnoreCase(Expected_Value)){
+	String Actual_Value = Actual_Option.replaceAll("\\s+", "");
+	if(Actual_Value.equalsIgnoreCase(Expected_Value)){
 		System.out.println();
 		System.out.println("Result : PASS");
 		Report_Listen.log_print_in_report().pass("Intake dropdown | Expected: " + Expected_Option + " | Actual: " + Actual_Option + " | Result: PASS");
@@ -1467,12 +1545,13 @@ public class Pateint_Portal extends Frontend_Store_Front{
 }
  
 
-   public void Veirfy_Id_form_filling(TreeMap<String,String> Patient_Data, TreeMap<String,String> Product_Data) throws Exception{
+   public void Veirfy_Id_form_filling(TreeMap<String,String> Patient_Data, TreeMap<String,String> Product_Data, Boolean Combined_Intake_Form) throws Exception{
 
 	Patient_Portal_Locaters p = new Patient_Portal_Locaters(d);
 	Repeat rp = new Repeat(d);
 	Assertion Assert_Check = new Assertion();
-	File ID_Verification_Folder = new File(System.getProperty("user.dir"), "Images/AsterMD_ID_Verification_QA_Fixtures_20_Images/Images/ID_Verification");
+	String User_Directory = System.getProperty("user.dir");
+	File ID_Verification_Folder = new File(User_Directory, "Images/AsterMD_ID_Verification_QA_Fixtures_20_Images/Images/ID_Verification");
 
 	String Product_Name = Product_Data.get("Product Name");
 	String Treatment_Variant = Product_Data.get("Treatment Variant");
@@ -1489,161 +1568,255 @@ public class Pateint_Portal extends Frontend_Store_Front{
 	System.out.println("ID Type : " + ID_Verification_Type);
 	Report_Listen.log_print_in_report().info("Starting ID Verification | Patient: " + Patient_Name + " | Product: " + Product_Name + " | Variant: " + Treatment_Variant + " | ID Verification Type: " + ID_Verification_Type);
 
-	WebElement Active_Section = p.Active_Tab;
-	Boolean Active_Section_Visible = rp.check_element_visibility(Active_Section, 5);
+	// Combined intake and ID verification form: the ID fields are on the last intake page, and the intake Submit sends them.
+	if(Combined_Intake_Form == true){
 
-	if(Active_Section_Visible){
+		// SSN
+		if(!ID_Verification_Type.equals("Image Only")){
 
-		rp.movetoelement(Active_Section);
-		p.Treatment_Summary_Loader();
+			String SSN = Patient_Data.get("SSN");
+			WebElement SSN_Field = p.Teleform_SSN();
+			Boolean SSN_Field_Visibility = rp.check_element_visibility(SSN_Field, 5);
+			Assert_Check.assertTrue(SSN_Field_Visibility == true, "Intake form SSN field is not visible.");
+			rp.Scroll_to_element(SSN_Field);
+			rp.movetoelement(SSN_Field);
+			SSN_Field.clear();
+			SSN_Field.sendKeys(SSN);
 
-		List<WebElement> Treatment_Cards = p.Incomplete_Treatment_Cards;
-		Boolean Treatment_Cards_Visible = rp.check_element_visibility(Treatment_Cards, 5);
+			String Actual_SSN = SSN_Field.getDomProperty("value");
+			Assert_Check.assertEquals(Actual_SSN, SSN, "Intake form SSN field does not match the DataProvider value.");
 
-		if(Treatment_Cards_Visible){
+			System.out.println();
+			System.out.println("---------------- SSN ENTRY ----------------");
+			System.out.println("Action : SSN entered on the intake form and field value verified.");
+			System.out.println("Result : PASS");
+			Report_Listen.log_print_in_report().pass("Intake form SSN entry | Patient: " + Patient_Name + " | Field value matches the DataProvider | Result: PASS");
 
-			rp.wait_for_text_in_elements(Treatment_Cards, "Progress:");
+		}
 
-			Master_Loop:{
+		if(ID_Verification_Type.equals("Image Only")){
 
-				for(WebElement Treatment_Card : Treatment_Cards){
+			System.out.println();
+			System.out.println("---------------- SSN ENTRY ----------------");
+			System.out.println("Action : SSN not entered | ID Verification Type: " + ID_Verification_Type);
+			Report_Listen.log_print_in_report().info("Intake form SSN not entered | Patient: " + Patient_Name + " | ID Verification Type: " + ID_Verification_Type);
 
-					String Treatment_Details = Treatment_Card.getText().trim();
+		}
 
-					if(Treatment_Details.contains(Product_Name) && Treatment_Details.contains(Treatment_Variant)){
+		// ID Verification Image
+		if(!ID_Verification_Type.equals("SSN Only")){
 
-						List<WebElement> Treatment_Buttons = Treatment_Card.findElements(By.xpath(Button_XPath));
+			String ID_Verification_Image = Patient_Data.get("ID Verification Image");
+			File ID_Verification_File = new File(ID_Verification_Folder, ID_Verification_Image);
+			String ID_Verification_Image_Path = ID_Verification_File.getAbsolutePath();
 
-						for(WebElement Treatment_Button : Treatment_Buttons){
+			WebElement Upload_Section = p.Teleform_Identity_Upload_Section();
+			Boolean Upload_Section_Visibility = rp.check_element_visibility(Upload_Section, 5);
+			Assert_Check.assertTrue(Upload_Section_Visibility == true, "Intake form ID Verification upload is not visible.");
+			rp.Scroll_to_element(Upload_Section);
 
-							Boolean Button_Visible = rp.check_element_visibility(Treatment_Button, 5);
+			WebElement File_Input = p.Teleform_Identity_File_Input();
+			File_Input.sendKeys(ID_Verification_Image_Path);
 
-							if(Button_Visible){
+			WebElement Pending_Message = p.Teleform_Identity_Upload_Pending_Message();
+			rp.wait_for_invisibilty_of_theElement(Pending_Message);
 
-								if(Treatment_Button.getText().trim().contains("Verify Identity")){
+			System.out.println();
+			System.out.println("---------------- ID DOCUMENT SELECTION ----------------");
+			String ID_Verification_File_Name = ID_Verification_File.getName();
+			System.out.println("Image  : " + ID_Verification_File_Name);
+			System.out.println("Action : Image supplied to the intake form ID Verification file input.");
+			Report_Listen.log_print_in_report().info("Intake form ID image selected | Patient: " + Patient_Name + " | Image: " + ID_Verification_File_Name);
 
-									rp.wait_for_theElement_to_be_clickable(Treatment_Button);
-									rp.movetoelement(Treatment_Button);
-									Treatment_Button.click();
+		}
 
-									p.ID_Verification_Form();
-									System.out.println();
-									System.out.println("Action : ID Verification form opened.");
-									Report_Listen.log_print_in_report().info("ID Verification form opened | Patient: " + Patient_Name + " | Product: " + Product_Name + " | Variant: " + Treatment_Variant);
+		if(ID_Verification_Type.equals("SSN Only")){
+
+			System.out.println();
+			System.out.println("---------------- ID DOCUMENT SELECTION ----------------");
+			System.out.println("Action : Image not uploaded | ID Verification Type: " + ID_Verification_Type);
+			Report_Listen.log_print_in_report().info("Intake form ID image not uploaded | Patient: " + Patient_Name + " | ID Verification Type: " + ID_Verification_Type);
+
+		}
+
+		System.out.println();
+		System.out.println("Action : ID details filled on the intake form. The intake Submit sends them.");
+		Report_Listen.log_print_in_report().info("ID details filled on the intake form | Patient: " + Patient_Name + " | Product: " + Product_Name + " | Sent with the intake Submit.");
+
+	}
+
+	// Separate ID Verification form, opened with the Verify Identity button on the treatment card.
+	if(Combined_Intake_Form == false){
+
+		WebElement Active_Section = p.Active_Tab;
+		Boolean Active_Section_Visible = rp.check_element_visibility(Active_Section, 5);
+
+		if(Active_Section_Visible){
+
+			rp.movetoelement(Active_Section);
+			p.Treatment_Summary_Loader();
+
+			List<WebElement> Treatment_Cards = p.Incomplete_Treatment_Cards;
+			Boolean Treatment_Cards_Visible = rp.check_element_visibility(Treatment_Cards, 5);
+
+			if(Treatment_Cards_Visible){
+
+				rp.wait_for_text_in_elements(Treatment_Cards, "Progress:");
+
+				Master_Loop:{
+
+					for(WebElement Treatment_Card : Treatment_Cards){
+
+						String Treatment_Details = Treatment_Card.getText().trim();
+
+						if(Treatment_Details.contains(Product_Name) && Treatment_Details.contains(Treatment_Variant)){
+
+							List<WebElement> Treatment_Buttons = Treatment_Card.findElements(By.xpath(Button_XPath));
+
+							for(WebElement Treatment_Button : Treatment_Buttons){
+
+								Boolean Button_Visible = rp.check_element_visibility(Treatment_Button, 5);
+
+								if(Button_Visible){
+
+									String Treatment_Button_Text = Treatment_Button.getText().trim();
+									if(Treatment_Button_Text.contains("Verify Identity")){
+
+										rp.wait_for_theElement_to_be_clickable(Treatment_Button);
+										rp.movetoelement(Treatment_Button);
+										Treatment_Button.click();
+
+										p.ID_Verification_Form();
+										System.out.println();
+										System.out.println("Action : ID Verification form opened.");
+										Report_Listen.log_print_in_report().info("ID Verification form opened | Patient: " + Patient_Name + " | Product: " + Product_Name + " | Variant: " + Treatment_Variant);
                                
-									// SSN
-									if(!ID_Verification_Type.equals("Image Only")){
+										// SSN
+										if(!ID_Verification_Type.equals("Image Only")){
 
-										String SSN = Patient_Data.get("SSN");
-										WebElement SSN_Field = p.ID_Verification_SSN();
-										rp.Scroll_to_element(SSN_Field);
-										rp.movetoelement(SSN_Field);
-										SSN_Field.clear();
-										SSN_Field.sendKeys(SSN);
+											String SSN = Patient_Data.get("SSN");
+											WebElement SSN_Field = p.ID_Verification_SSN();
+											rp.Scroll_to_element(SSN_Field);
+											rp.movetoelement(SSN_Field);
+											SSN_Field.clear();
+											SSN_Field.sendKeys(SSN);
 
-										String Actual_SSN = SSN_Field.getDomProperty("value");
-										Assert_Check.assertEquals(Actual_SSN, SSN, "ID Verification SSN field does not match the DataProvider value.");
+											String Actual_SSN = SSN_Field.getDomProperty("value");
+											Assert_Check.assertEquals(Actual_SSN, SSN, "ID Verification SSN field does not match the DataProvider value.");
+
+											System.out.println();
+											System.out.println("---------------- SSN ENTRY ----------------");
+											System.out.println("Action : SSN entered and field value verified.");
+											System.out.println("Result : PASS");
+											Report_Listen.log_print_in_report().pass("ID Verification SSN entry | Patient: " + Patient_Name + " | Field value matches the DataProvider | Result: PASS");
+
+										}
+
+										if(ID_Verification_Type.equals("Image Only")){
+
+											System.out.println();
+											System.out.println("---------------- SSN ENTRY ----------------");
+											System.out.println("Action : SSN not entered | ID Verification Type: " + ID_Verification_Type);
+											Report_Listen.log_print_in_report().info("ID Verification SSN not entered | Patient: " + Patient_Name + " | ID Verification Type: " + ID_Verification_Type);
+
+										}
+
+										// ID Verification Image
+										if(!ID_Verification_Type.equals("SSN Only")){
+
+											String ID_Verification_Image = Patient_Data.get("ID Verification Image");
+											File ID_Verification_File = new File(ID_Verification_Folder, ID_Verification_Image);
+											String ID_Verification_Image_Path = ID_Verification_File.getAbsolutePath();
+
+											WebElement Upload_Section = p.ID_Verification_Upload_Section();
+											rp.Scroll_to_element(Upload_Section);
+
+											WebElement File_Input = p.ID_Verification_File_Input();
+											File_Input.sendKeys(ID_Verification_Image_Path);
+
+											WebElement Pending_Message = p.Teleform_ID_Upload_Pending_Message();
+											rp.wait_for_invisibilty_of_theElement(Pending_Message);
+
+											System.out.println();
+											System.out.println("---------------- ID DOCUMENT SELECTION ----------------");
+											String ID_Verification_File_Name = ID_Verification_File.getName();
+											System.out.println("Image  : " + ID_Verification_File_Name);
+											System.out.println("Action : Image supplied to the ID Verification file input.");
+											Report_Listen.log_print_in_report().info("ID Verification image selected | Patient: " + Patient_Name + " | Image: " + ID_Verification_File_Name);
+
+											Thread.sleep(1000);
+
+										}
+
+										if(ID_Verification_Type.equals("SSN Only")){
+
+											System.out.println();
+											System.out.println("---------------- ID DOCUMENT SELECTION ----------------");
+											System.out.println("Action : Image not uploaded | ID Verification Type: " + ID_Verification_Type);
+											Report_Listen.log_print_in_report().info("ID Verification image not uploaded | Patient: " + Patient_Name + " | ID Verification Type: " + ID_Verification_Type);
+
+										}
+
+										// Submit
+										WebElement Submit_Button = p.ID_Verification_Submit_Button();
+										rp.Scroll_to_element(Submit_Button);
+										rp.movetoelement(Submit_Button); 
+										Submit_Button.click();
 
 										System.out.println();
-										System.out.println("---------------- SSN ENTRY ----------------");
-										System.out.println("Action : SSN entered and field value verified.");
-										System.out.println("Result : PASS");
-										Report_Listen.log_print_in_report().pass("ID Verification SSN entry | Patient: " + Patient_Name + " | Field value matches the DataProvider | Result: PASS");
+										System.out.println("---------------- ID VERIFICATION SUBMISSION ----------------");
+										System.out.println("Action : Submit button clicked.");
+										Report_Listen.log_print_in_report().info("ID Verification Submit clicked | Patient: " + Patient_Name + " | Product: " + Product_Name + " | Variant: " + Treatment_Variant);
+
+										WebElement Submission_Toast = p.Teleform_Submission_Success_Toast;
+										Boolean Submission_Success = Teleform_Toast_Detector_Printer(Submission_Toast);
+
+										if(Submission_Success){
+
+											System.out.println();
+											System.out.println("Patient : " + Patient_Name);
+											System.out.println("Product : " + Product_Name);
+											System.out.println("Expected: Action Successful | Submitted successfully.");
+											System.out.println("Result  : PASS");
+											Report_Listen.log_print_in_report().pass("ID Verification form submitted successfully | Patient: " + Patient_Name + " | Product: " + Product_Name + " | Variant: " + Treatment_Variant + " | Success notification verified | Result: PASS");
+
+											break Master_Loop;
+
+										}
+										else{
+
+											System.out.println();
+											System.out.println("Result : FAIL");
+											System.out.println("Reason : ID Verification submission success notification was not verified.");
+											Report_Listen.log_print_in_report().fail("ID Verification submission | Patient: " + Patient_Name + " | Product: " + Product_Name + " | Reason: Expected submission success notification was not verified.");
+
+											Assert_Check.fail("ID Verification submission failed: expected Action Successful | Submitted successfully.");
+
+										}  
 
 									}
 
-									if(ID_Verification_Type.equals("Image Only")){
+								} 
 
-										System.out.println();
-										System.out.println("---------------- SSN ENTRY ----------------");
-										System.out.println("Action : SSN not entered | ID Verification Type: " + ID_Verification_Type);
-										Report_Listen.log_print_in_report().info("ID Verification SSN not entered | Patient: " + Patient_Name + " | ID Verification Type: " + ID_Verification_Type);
-
-									}
-
-									// ID Verification Image
-									if(!ID_Verification_Type.equals("SSN Only")){
-
-										String ID_Verification_Image = Patient_Data.get("ID Verification Image");
-										File ID_Verification_File = new File(ID_Verification_Folder, ID_Verification_Image);
-										String ID_Verification_Image_Path = ID_Verification_File.getAbsolutePath();
-
-										WebElement Upload_Section = p.ID_Verification_Upload_Section();
-										rp.Scroll_to_element(Upload_Section);
-
-										WebElement File_Input = p.ID_Verification_File_Input();
-										File_Input.sendKeys(ID_Verification_Image_Path);
-
-										WebElement Pending_Message = p.Teleform_ID_Upload_Pending_Message();
-										rp.wait_for_invisibilty_of_theElement(Pending_Message);
-
-										System.out.println();
-										System.out.println("---------------- ID DOCUMENT SELECTION ----------------");
-										System.out.println("Image  : " + ID_Verification_File.getName());
-										System.out.println("Action : Image supplied to the ID Verification file input.");
-										Report_Listen.log_print_in_report().info("ID Verification image selected | Patient: " + Patient_Name + " | Image: " + ID_Verification_File.getName());
-
-										Thread.sleep(1000);
-
-									}
-
-									if(ID_Verification_Type.equals("SSN Only")){
-
-										System.out.println();
-										System.out.println("---------------- ID DOCUMENT SELECTION ----------------");
-										System.out.println("Action : Image not uploaded | ID Verification Type: " + ID_Verification_Type);
-										Report_Listen.log_print_in_report().info("ID Verification image not uploaded | Patient: " + Patient_Name + " | ID Verification Type: " + ID_Verification_Type);
-
-									}
-
-									// Submit
-									WebElement Submit_Button = p.ID_Verification_Submit_Button();
-									rp.Scroll_to_element(Submit_Button);
-									rp.movetoelement(Submit_Button); 
-									Submit_Button.click();
-
-									System.out.println();
-									System.out.println("---------------- ID VERIFICATION SUBMISSION ----------------");
-									System.out.println("Action : Submit button clicked.");
-									Report_Listen.log_print_in_report().info("ID Verification Submit clicked | Patient: " + Patient_Name + " | Product: " + Product_Name + " | Variant: " + Treatment_Variant);
-
-									WebElement Submission_Toast = p.Teleform_Submission_Success_Toast;
-									Boolean Submission_Success = Teleform_Toast_Detector_Printer(Submission_Toast);
-
-									if(Submission_Success){
-
-										System.out.println();
-										System.out.println("Patient : " + Patient_Name);
-										System.out.println("Product : " + Product_Name);
-										System.out.println("Expected: Action Successful | Submitted successfully.");
-										System.out.println("Result  : PASS");
-										Report_Listen.log_print_in_report().pass("ID Verification form submitted successfully | Patient: " + Patient_Name + " | Product: " + Product_Name + " | Variant: " + Treatment_Variant + " | Success notification verified | Result: PASS");
-
-										break Master_Loop;
-
-									}
-									else{
-
-										System.out.println();
-										System.out.println("Result : FAIL");
-										System.out.println("Reason : ID Verification submission success notification was not verified.");
-										Report_Listen.log_print_in_report().fail("ID Verification submission | Patient: " + Patient_Name + " | Product: " + Product_Name + " | Reason: Expected submission success notification was not verified.");
-
-										Assert_Check.fail("ID Verification submission failed: expected Action Successful | Submitted successfully.");
-
-									}  
-
-								}
-
-							} 
+							}
 
 						}
 
 					}
 
+					String Skip_Message = "ID Verification | Patient: " + Patient_Name + " | Product: " + Product_Name + " | Variant: " + Treatment_Variant + " | Result: SKIPPED | Reason: No visible Verify Identity button for the matching product and variant.";
+
+					System.out.println();
+					System.out.println(Skip_Message);
+					Report_Listen.log_print_in_report().info(Skip_Message);
+
 				}
 
-				String Skip_Message = "ID Verification | Patient: " + Patient_Name + " | Product: " + Product_Name + " | Variant: " + Treatment_Variant + " | Result: SKIPPED | Reason: No visible Verify Identity button for the matching product and variant.";
+			}
+
+			if(!Treatment_Cards_Visible){
+
+				String Skip_Message = "ID Verification | Patient: " + Patient_Name + " | Product: " + Product_Name + " | Variant: " + Treatment_Variant + " | Result: SKIPPED | Reason: No visible Incomplete Treatments cards.";
 
 				System.out.println();
 				System.out.println(Skip_Message);
@@ -1653,25 +1826,15 @@ public class Pateint_Portal extends Frontend_Store_Front{
 
 		}
 
-		if(!Treatment_Cards_Visible){
+		if(!Active_Section_Visible){
 
-			String Skip_Message = "ID Verification | Patient: " + Patient_Name + " | Product: " + Product_Name + " | Variant: " + Treatment_Variant + " | Result: SKIPPED | Reason: No visible Incomplete Treatments cards.";
+			String Skip_Message = "ID Verification | Patient: " + Patient_Name + " | Product: " + Product_Name + " | Variant: " + Treatment_Variant + " | Result: SKIPPED | Reason: Patient has already been verified. The Active Section is not visible.";
 
 			System.out.println();
 			System.out.println(Skip_Message);
 			Report_Listen.log_print_in_report().info(Skip_Message);
 
 		}
-
-	}
-
-	if(!Active_Section_Visible){
-
-		String Skip_Message = "ID Verification | Patient: " + Patient_Name + " | Product: " + Product_Name + " | Variant: " + Treatment_Variant + " | Result: SKIPPED | Reason: Patient has already been verified. The Active Section is not visible.";
-
-		System.out.println();
-		System.out.println(Skip_Message);
-		Report_Listen.log_print_in_report().info(Skip_Message);
 
 	}
 

@@ -57,12 +57,12 @@ public class Patient_Module extends Product_Module {
 
 		} catch(Exception e) {
 
-			if(Report_Listen.log_print_in_report() != null) Report_Listen.log_print_in_report().fail("❌ Patient Module access failed. Failure reason: " + e.getMessage());
+			String Failure_Reason = e.getMessage();
+			if(Report_Listen.log_print_in_report() != null) Report_Listen.log_print_in_report().fail("❌ Patient Module access failed. Failure reason: " + Failure_Reason);
 
 			System.out.println("❌ Patient Module access failed.");
 			System.out.println();
 
-			String Failure_Reason = e.getMessage();
 			System.out.println("❌ Failure reason: " + Failure_Reason);
 			System.out.println();
 
@@ -841,12 +841,12 @@ public void Add_Patient(TreeMap<String, String> Patient_data) throws Exception {
 
 	} catch(Exception e) {
 
-		if(Report_Listen.log_print_in_report() != null) Report_Listen.log_print_in_report().fail("❌ Patient creation failed for '" + First_Name + " " + Last_Name + "'. Failure reason: " + e.getMessage());
+		String Failure_Reason = e.getMessage();
+		if(Report_Listen.log_print_in_report() != null) Report_Listen.log_print_in_report().fail("❌ Patient creation failed for '" + First_Name + " " + Last_Name + "'. Failure reason: " + Failure_Reason);
 
 		System.out.println("❌ Patient creation failed for: " + First_Name + " " + Last_Name);
 		System.out.println();
 
-		String Failure_Reason = e.getMessage();
 		System.out.println("❌ Failure reason: " + Failure_Reason);
 		System.out.println();
 

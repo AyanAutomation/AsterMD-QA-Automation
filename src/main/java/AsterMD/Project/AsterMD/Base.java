@@ -27,15 +27,17 @@ public class Base {
 		String Browser = System.getProperty("Browser");
 		if (Browser == null || Browser.isBlank()) Browser = System.getProperty("Browsername");
 		if (Browser == null || Browser.isBlank()) Browser = f.Data_Fetcher("Browser");
-		Target_url = System.getProperty("url") != null ? System.getProperty("url") : f.Data_Fetcher("Url");
+		String Url_Property = System.getProperty("url");
+		Target_url = Url_Property != null ? Url_Property : f.Data_Fetcher("Url");
 
-		if (Browser.trim().toLowerCase().contains("chrome")) {
+		String Browser_Name = Browser.trim().toLowerCase();
+		if (Browser_Name.contains("chrome")) {
 			
 			WebDriverManager.chromedriver().setup(); // Automatically downloads/configures the compatible ChromeDriver.
 
 			ChromeOptions options = new ChromeOptions(); // Creates ChromeOptions object to configure Chrome before browser launch.
 
-			if(Browser.trim().toLowerCase().contains("headless")){ // Checks whether Browser value also contains "headless", e.g. "Chrome Headless".
+			if(Browser_Name.contains("headless")){ // Checks whether Browser value also contains "headless", e.g. "Chrome Headless".
 
 				options.addArguments("--headless=new"); // Starts Chrome without opening the visible browser UI.
 			}
@@ -49,24 +51,24 @@ public class Base {
 
 		} 
 		
-		if (Browser.trim().toLowerCase().contains("firefox")) {
+		if (Browser_Name.contains("firefox")) {
 			
 			WebDriverManager.firefoxdriver().setup();
 			FirefoxOptions options = new FirefoxOptions();
 			
-			if(Browser.trim().toLowerCase().contains("headless")){
+			if(Browser_Name.contains("headless")){
 				options.addArguments("-headless");
 			}
 			
 			d = new FirefoxDriver(options);
 		}
 		
-		if(Browser.trim().toLowerCase().contains("edge")){
+		if(Browser_Name.contains("edge")){
 			
 			WebDriverManager.edgedriver().setup();
 			EdgeOptions options = new EdgeOptions();
 			
-			if(Browser.trim().toLowerCase().contains("headless")){
+			if(Browser_Name.contains("headless")){
 				options.addArguments("--headless=new");
 			}
 			

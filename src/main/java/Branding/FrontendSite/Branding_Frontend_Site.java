@@ -189,8 +189,9 @@ public class Branding_Frontend_Site extends Base_Single_Session{
     	String Betaurl= f.Data_Fetcher("Beta_Branding_Url");
 	
     	String URL;
-    	if(System.getProperty("branding_url")!=null){
-    		URL = System.getProperty("branding_url");
+    	String Branding_Url_Property = System.getProperty("branding_url");
+    	if(Branding_Url_Property!=null){
+    		URL = Branding_Url_Property;
     	}
     	else{
     		URL = Betaurl;

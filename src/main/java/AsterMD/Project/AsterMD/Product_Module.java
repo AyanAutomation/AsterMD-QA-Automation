@@ -1,6 +1,7 @@
 package AsterMD.Project.AsterMD;
 
 import java.math.BigDecimal;
+import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
@@ -99,12 +100,12 @@ public WebElement Product_Module_Accessor() throws Exception {
 
 	} catch(Exception e) {
 
-		if(Report_Listen.log_print_in_report() != null) Report_Listen.log_print_in_report().fail("❌ Product Module access failed. Failure reason: " + e.getMessage());
+		String Failure_Reason = e.getMessage();
+		if(Report_Listen.log_print_in_report() != null) Report_Listen.log_print_in_report().fail("❌ Product Module access failed. Failure reason: " + Failure_Reason);
 
 		System.out.println("❌ Product Module access failed.");
 		System.out.println();
 
-		String Failure_Reason = e.getMessage();
 		System.out.println("❌ Failure reason: " + Failure_Reason);
 		System.out.println();
 
@@ -422,7 +423,9 @@ return new Object[][] {
 @DataProvider
 public static Object[][] Product_Create_Data(){
 
-	String Image_Path = Paths.get(System.getProperty("user.dir"), "Images").toString();
+	String User_Directory = System.getProperty("user.dir");
+	Path Images_Folder = Paths.get(User_Directory, "Images");
+	String Image_Path = Images_Folder.toString();
 
 	TreeMap<String, String> data1 = new TreeMap<String, String>();
 	data1.put("Product Name", "AsterVigora ED Response Tablets");
@@ -1817,12 +1820,12 @@ public void Lab_Test_ADD(TreeMap<String, String> data) throws Exception {
 
 	} catch(Exception e) {
 
-		if(Report_Listen.log_print_in_report() != null) Report_Listen.log_print_in_report().fail("❌ Lab Test creation failed for '" + Lab_Test_Name + "'. Failure reason: " + e.getMessage());
+		String Failure_Reason = e.getMessage();
+		if(Report_Listen.log_print_in_report() != null) Report_Listen.log_print_in_report().fail("❌ Lab Test creation failed for '" + Lab_Test_Name + "'. Failure reason: " + Failure_Reason);
 
 		System.out.println("❌ Lab Test creation failed for: " + Lab_Test_Name);
 		System.out.println();
 
-		String Failure_Reason = e.getMessage();
 		System.out.println("❌ Failure reason: " + Failure_Reason);
 		System.out.println();
 
@@ -1952,12 +1955,12 @@ public void Category_Add(TreeMap<String, String> data) throws Exception {
 
 	} catch(Exception e) {
 
-		if(Report_Listen.log_print_in_report() != null) Report_Listen.log_print_in_report().fail("❌ Category creation failed for Category Name '" + Category_Name_Data + "'. Failure reason: " + e.getMessage());
+		String Failure_Reason = e.getMessage();
+		if(Report_Listen.log_print_in_report() != null) Report_Listen.log_print_in_report().fail("❌ Category creation failed for Category Name '" + Category_Name_Data + "'. Failure reason: " + Failure_Reason);
 
 		System.out.println("❌ Category creation failed for Category Name: " + Category_Name_Data);
 		System.out.println();
 
-		String Failure_Reason = e.getMessage();
 		System.out.println("❌ Failure reason: " + Failure_Reason);
 		System.out.println();
 
@@ -2012,12 +2015,12 @@ public void Category_Add(TreeMap<String, String> data) throws Exception {
 
 	} catch(Exception e) {
 
-		if(Report_Listen.log_print_in_report() != null) Report_Listen.log_print_in_report().fail("❌ Failed to navigate to the '" + Tab_Option + "' tab. Failure reason: " + e.getMessage());
+		String Failure_Reason = e.getMessage();
+		if(Report_Listen.log_print_in_report() != null) Report_Listen.log_print_in_report().fail("❌ Failed to navigate to the '" + Tab_Option + "' tab. Failure reason: " + Failure_Reason);
 
 		System.out.println("❌ Failed to navigate to the " + Tab_Option + " tab.");
 		System.out.println();
 
-		String Failure_Reason = e.getMessage();
 		System.out.println("❌ Failure reason: " + Failure_Reason);
 		System.out.println();
 
@@ -2737,15 +2740,14 @@ public void Product_Add(TreeMap<String, String> Category_Create_Data, TreeMap<St
 	}
 	catch(Exception e){
 
+		String Failure_Reason = e.getMessage();
 		if(Report_Listen.log_print_in_report()!=null){
-			String Report_Failure_Reason = e.getMessage();
-			Report_Listen.log_print_in_report().fail("Product creation failed for '" + Product_Name + "'. Reason: " + Report_Failure_Reason);
+			Report_Listen.log_print_in_report().fail("Product creation failed for '" + Product_Name + "'. Reason: " + Failure_Reason);
 		}
 
 		System.out.println();
 		System.out.println("❌ PRODUCT CREATION FAILED");
 		System.out.println("Product : " + Product_Name);
-		String Failure_Reason = e.getMessage();
 		System.out.println("Reason  : " + Failure_Reason);
 
 		throw e;
@@ -2781,9 +2783,7 @@ public void Product_Pricing_Type_Selector(String Pricing_Type){
 	Boolean Pricing_Radio_Selected = Pricing_Radio.isSelected();
 	System.out.println("Selected : " + Pricing_Radio_Selected);
 
-	Boolean Pricing_Radio_Selection_Check = Pricing_Radio.isSelected();
-
-	if(Pricing_Radio_Selection_Check == false){
+	if(Pricing_Radio_Selected == false){
 
 		System.out.println("Result : FAIL");
 
@@ -2898,7 +2898,8 @@ public void Product_Variant_Pricing_Adder(TreeMap<String,String> Product_data){
 		String Actual_Price = Variant_Default_Price_Field.getDomProperty("value");
 
 		BigDecimal Expected_Price_Value = new BigDecimal(Expected_Price);
-		BigDecimal Actual_Price_Value = new BigDecimal(Actual_Price.replace(",", ""));
+		String Actual_Price_Number = Actual_Price.replace(",", "");
+		BigDecimal Actual_Price_Value = new BigDecimal(Actual_Price_Number);
 
 		System.out.println("Variant " + n + " | Name: " + Actual_Name + " | Price: " + Actual_Price);
 
@@ -2974,9 +2975,8 @@ public ArrayList<WebElement> search_a_product_in_list(TreeMap<String, String> Pr
 
 	List<WebElement> names = p.List_first_column_values();
 
-	int Product_Records_Report_Count = names.size();
-	Report_Listen.log_print_in_report().info("🔹 Total Product records returned after search: " + Product_Records_Report_Count);
 	int Product_Records_Count = names.size();
+	Report_Listen.log_print_in_report().info("🔹 Total Product records returned after search: " + Product_Records_Count);
 	System.out.println("🔹 Total Product records returned after search: " + Product_Records_Count);
 	System.out.println();
     
@@ -3358,9 +3358,7 @@ public TreeMap<String,String> Inline_Error_Checker(){
 	int Inline_Errors_Count = Inline_Errors.size();
 	System.out.println("Inline Errors Found   : " + Inline_Errors_Count);
 
-	int Required_Fields_Report_Count = Required_Fields.size();
-	int Inline_Errors_Report_Count = Inline_Errors.size();
-	Report_Listen.log_print_in_report().info("Required Fields: " + Required_Fields_Report_Count + " | Inline Errors: " + Inline_Errors_Report_Count);
+	Report_Listen.log_print_in_report().info("Required Fields: " + Required_Fields_Count + " | Inline Errors: " + Inline_Errors_Count);
 
 	int Error_Number = 0;
 
@@ -3468,12 +3466,12 @@ public void Product_Delete(TreeMap<String, String> Product_data) throws Exceptio
 
 	} catch(Exception e) {
 
-		if(Report_Listen.log_print_in_report() != null) Report_Listen.log_print_in_report().fail("❌ Product deletion failed for '" + Product_Name + "'. Failure reason: " + e.getMessage());
+		String Failure_Reason = e.getMessage();
+		if(Report_Listen.log_print_in_report() != null) Report_Listen.log_print_in_report().fail("❌ Product deletion failed for '" + Product_Name + "'. Failure reason: " + Failure_Reason);
 
 		System.out.println("❌ Product deletion failed for: " + Product_Name);
 		System.out.println();
 
-		String Failure_Reason = e.getMessage();
 		System.out.println("❌ Failure reason: " + Failure_Reason);
 		System.out.println();
 
@@ -3559,12 +3557,12 @@ public void Three_Dot_Menu_Option_Selector(List<WebElement> Number_of_Button,Str
 
 	} catch(Exception e) {
 
-		if(Report_Listen.log_print_in_report() != null) Report_Listen.log_print_in_report().fail("❌ Three-dot menu option selection failed for '" + Option_to_be_selected + "'. Failure reason: " + e.getMessage());
+		String Failure_Reason = e.getMessage();
+		if(Report_Listen.log_print_in_report() != null) Report_Listen.log_print_in_report().fail("❌ Three-dot menu option selection failed for '" + Option_to_be_selected + "'. Failure reason: " + Failure_Reason);
 
 		System.out.println("❌ Three-dot menu option selection failed for: " + Option_to_be_selected);
 		System.out.println();
 
-		String Failure_Reason = e.getMessage();
 		System.out.println("❌ Failure reason: " + Failure_Reason);
 		System.out.println();
 

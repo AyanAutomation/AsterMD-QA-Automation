@@ -21,8 +21,9 @@ public class Base_Cucumber {
 		String Browser = System.getProperty("Browser");
 		if (Browser == null || Browser.isBlank()) Browser = System.getProperty("Browsername");
 		if (Browser == null || Browser.isBlank()) Browser = f.Data_Fetcher("Browser");
-		if (System.getProperty("url") != null) {
-			Target_url = System.getProperty("url");
+		String Url_Property = System.getProperty("url");
+		if (Url_Property != null) {
+			Target_url = Url_Property;
 		} else {
 			Target_url = f.Data_Fetcher("Url");
 		}

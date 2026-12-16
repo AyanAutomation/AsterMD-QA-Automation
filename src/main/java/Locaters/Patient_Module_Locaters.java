@@ -358,6 +358,7 @@ public class Patient_Module_Locaters extends Repeat{
 	return Table;} 
 	public List<WebElement> Table_Rows(){
 	WebElement Patient_Table = Table();
+	wait_for_presence_of_theElement(By.xpath("//table//tr[contains(@class,'ant-table-row-level-')]"));
 	List<WebElement> Table_Rows =Patient_Table.findElements(By.xpath(".//tr[contains(@class,'ant-table-row-level-')]"));
 	wait_for_theElement(Table_Rows);
 	return Table_Rows;} 

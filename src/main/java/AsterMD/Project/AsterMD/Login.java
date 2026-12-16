@@ -167,24 +167,26 @@ public void login() throws IOException, InterruptedException {
 
 	} catch(IOException e) {
 
-		if(Report_Listen.log_print_in_report() != null) Report_Listen.log_print_in_report().fail("❌ Login flow failed. Failure reason: " + e.getMessage());
+		String Failure_Reason = e.getMessage();
+		if(Report_Listen.log_print_in_report() != null) Report_Listen.log_print_in_report().fail("❌ Login flow failed. Failure reason: " + Failure_Reason);
 
 		System.out.println("❌ Login flow failed.");
 		System.out.println();
 
-		System.out.println("❌ Failure reason: " + e.getMessage());
+		System.out.println("❌ Failure reason: " + Failure_Reason);
 		System.out.println();
 
 		throw e;
 
 	} catch(RuntimeException e) {
 
-		if(Report_Listen.log_print_in_report() != null) Report_Listen.log_print_in_report().fail("❌ Login flow failed. Failure reason: " + e.getMessage());
+		String Failure_Reason = e.getMessage();
+		if(Report_Listen.log_print_in_report() != null) Report_Listen.log_print_in_report().fail("❌ Login flow failed. Failure reason: " + Failure_Reason);
 
 		System.out.println("❌ Login flow failed.");
 		System.out.println();
 
-		System.out.println("❌ Failure reason: " + e.getMessage());
+		System.out.println("❌ Failure reason: " + Failure_Reason);
 		System.out.println();
 
 		throw e;

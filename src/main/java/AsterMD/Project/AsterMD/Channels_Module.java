@@ -4195,14 +4195,15 @@ public void Channel_Add(TreeMap<String, String> Channel_data) throws Exception{
 
 	}
 
-	if(!Auth_Option_visibilty && Auth_Options.size() == 0){
+	int Auth_Options_Count = Auth_Options.size();
+	if(!Auth_Option_visibilty && Auth_Options_Count == 0){
 
 		System.out.println("Status : No authentication option is selected.");
 		Report_Listen.log_print_in_report().info("Two-Factor Authentication | No authentication option is selected.");
 
 	}
 
-	softAssert.assertTrue(Auth_Option_visibilty || Auth_Options.size() == 0, "Selected authentication options were present but not visible.");
+	softAssert.assertTrue(Auth_Option_visibilty || Auth_Options_Count == 0, "Selected authentication options were present but not visible.");
 	softAssert.assertAll();
 
 }
@@ -4505,8 +4506,7 @@ public void Patient_Portal_FAQ_Add(TreeMap<String, String> FAQ_data) throws Exce
 	System.out.println("Created Sections  : " + Created_Sections_Count);
 	System.out.println();
 
-	int Created_FAQ_Sections_Count = Question_Sections.size();
-	Report_Listen.log_print_in_report().info("Created FAQ Sections: " + Created_FAQ_Sections_Count);
+	Report_Listen.log_print_in_report().info("Created FAQ Sections: " + Created_Sections_Count);
 
 	for(int s=0;s<Section_count;s++){
 
@@ -5531,7 +5531,8 @@ public void Patient_Portal_Create(TreeMap<String, String> Patient_Portal_data, T
 
 			System.out.println("Action : Enter Portal Name");
 
-			p.Portal_Name_Input().sendKeys(Portal_Name);
+			WebElement Portal_Name_Input = p.Portal_Name_Input();
+			Portal_Name_Input.sendKeys(Portal_Name);
 
 			System.out.println("Portal Name : " + Portal_Name);
 
@@ -5578,7 +5579,8 @@ public void Patient_Portal_Create(TreeMap<String, String> Patient_Portal_data, T
 
 			Add_Button.click();
 
-			p.Portal_Name_Input().sendKeys(Portal_Name);
+			WebElement Portal_Name_Input = p.Portal_Name_Input();
+			Portal_Name_Input.sendKeys(Portal_Name);
 
 			System.out.println("Portal Name : " + Portal_Name);
 			System.out.println("Action      : Submit Patient Portal creation");
@@ -5643,11 +5645,12 @@ public void Patient_Portal_Create(TreeMap<String, String> Patient_Portal_data, T
 		System.out.println("---------------- PATIENT PORTAL CREATION FAILED ----------------");
 		System.out.println("Portal : " + Portal_Name);
 		System.out.println("Result : FAIL");
-		System.out.println("Reason : " + e.getMessage());
+		String Failure_Reason = e.getMessage();
+		System.out.println("Reason : " + Failure_Reason);
 		System.out.println();
 
 		Report_Listen.log_print_in_report().fail("Patient Portal creation failed: " + Portal_Name);
-		Report_Listen.log_print_in_report().fail("Reason: " + e.getMessage());
+		Report_Listen.log_print_in_report().fail("Reason: " + Failure_Reason);
 
 		throw e;
 	}
@@ -5874,8 +5877,10 @@ public void patient_portal_configuration_validator(TreeMap<String, String> Form_
 			List<WebElement> pop_up_inputs = pop_up_form.findElements(By.xpath(".//input[@id='discount_percent' or @id='offer_cooldown_days']"));
 			rp.wait_for_theElement(pop_up_inputs);
 
-			String Discount_val = pop_up_inputs.get(0).getAttribute("value");
-			String Cooldown_val = pop_up_inputs.get(1).getAttribute("value");
+			WebElement Discount_Input = pop_up_inputs.get(0);
+			String Discount_val = Discount_Input.getAttribute("value");
+			WebElement Cooldown_Input = pop_up_inputs.get(1);
+			String Cooldown_val = Cooldown_Input.getAttribute("value");
 
 			System.out.println();
 			System.out.println("Discount Amount");
@@ -5915,7 +5920,8 @@ public void patient_portal_configuration_validator(TreeMap<String, String> Form_
 
 			System.out.println();
 
-			p.Modal_close_button().click();
+			WebElement Modal_Close_Button = p.Modal_close_button();
+			Modal_Close_Button.click();
 		}
 
 		if(Card_Text.contains("Change Refill Date")){
@@ -5975,7 +5981,8 @@ public void patient_portal_configuration_validator(TreeMap<String, String> Form_
 
 			System.out.println();
 
-			p.Modal_close_button().click();
+			WebElement Modal_Close_Button = p.Modal_close_button();
+			Modal_Close_Button.click();
 		}
 
 		if(Card_Text.contains("Emergency Contact Widget")){
@@ -6080,7 +6087,8 @@ public void patient_portal_configuration_validator(TreeMap<String, String> Form_
 
 			System.out.println();
 
-			p.Modal_close_button().click();
+			WebElement Modal_Close_Button = p.Modal_close_button();
+			Modal_Close_Button.click();
 		}
 
 		if(Card_Text.contains("Archived Treatments")){
@@ -6149,15 +6157,17 @@ public void patient_portal_configuration_validator(TreeMap<String, String> Form_
 
 			System.out.println();
 
-			p.Modal_close_button().click();
+			WebElement Modal_Close_Button = p.Modal_close_button();
+			Modal_Close_Button.click();
 		}
 	}
 
 	System.out.println("---------------- FAQ VALIDATION ----------------");
-	System.out.println("FAQ Group : " + FAQ.get("Group Name"));
+	String FAQ_Group_Name = FAQ.get("Group Name");
+	System.out.println("FAQ Group : " + FAQ_Group_Name);
 	System.out.println();
 
-	Report_Listen.log_print_in_report().info("Validating FAQ Group: " + FAQ.get("Group Name"));
+	Report_Listen.log_print_in_report().info("Validating FAQ Group: " + FAQ_Group_Name);
 
 	Patient_Portal_FAQ_Validator(FAQ, softAssert);
 
@@ -6270,7 +6280,8 @@ public void patient_portal_form_editor(TreeMap<String, String> Form_data, WebEle
 		System.out.println("---------------- PORTAL DESCRIPTION ----------------");
 		System.out.println("Action : Enter Portal description");
 
-		p.Textarea_Description_Field().sendKeys(Description);
+		WebElement Textarea_Description_Field = p.Textarea_Description_Field();
+		Textarea_Description_Field.sendKeys(Description);
 
 		System.out.println("Result : PASS");
 		System.out.println();
@@ -6406,10 +6417,13 @@ public void patient_portal_form_editor(TreeMap<String, String> Form_data, WebEle
 				List<WebElement> pop_up_inputs = pop_up_form.findElements(By.xpath(".//input[@id='discount_percent' or @id='offer_cooldown_days']"));
 				rp.wait_for_theElement(pop_up_inputs);
 
-				pop_up_inputs.get(0).sendKeys(Discount_Amount);
-				pop_up_inputs.get(1).sendKeys(Offer_Cooldown);
+				WebElement Discount_Input = pop_up_inputs.get(0);
+				Discount_Input.sendKeys(Discount_Amount);
+				WebElement Cooldown_Input = pop_up_inputs.get(1);
+				Cooldown_Input.sendKeys(Offer_Cooldown);
 
-				p.Modal_Save_Settings_Button().click();
+				WebElement Modal_Save_Settings_Button = p.Modal_Save_Settings_Button();
+				Modal_Save_Settings_Button.click();
 
 				System.out.println("Cancellation Offer : " + Cancellation_Offer);
 				System.out.println("Discount Amount    : " + Discount_Amount);
@@ -6455,7 +6469,8 @@ public void patient_portal_form_editor(TreeMap<String, String> Form_data, WebEle
 				WebElement MaximumReduction = pop_up_inputs.get(1);
 				MaximumReduction.sendKeys(Maximum_Reduction);
 
-				p.Modal_Save_Settings_Button().click();
+				WebElement Modal_Save_Settings_Button = p.Modal_Save_Settings_Button();
+				Modal_Save_Settings_Button.click();
 
 				System.out.println("Maximum Extension : " + Maximum_Extension);
 				System.out.println("Maximum Reduction : " + Maximum_Reduction);
@@ -6540,7 +6555,8 @@ public void patient_portal_form_editor(TreeMap<String, String> Form_data, WebEle
 				WebElement Emergency_Disclaimer_Field = pop_up_Textareas.get(2);
 				Emergency_Disclaimer_Field.sendKeys(Emergency_Disclaimer);
 
-				p.Modal_Save_Settings_Button().click();
+				WebElement Modal_Save_Settings_Button = p.Modal_Save_Settings_Button();
+				Modal_Save_Settings_Button.click();
 
 				System.out.println("Country Code : " + Emergency_Contact_Country_Code);
 				System.out.println("Number       : " + Emergency_Contact_Number);
@@ -6652,10 +6668,11 @@ public void patient_portal_form_editor(TreeMap<String, String> Form_data, WebEle
 		}
 
 		System.out.println("---------------- FAQ CONFIGURATION ----------------");
-		System.out.println("FAQ Group : " + FAQ.get("Group Name"));
+		String FAQ_Group_Name = FAQ.get("Group Name");
+		System.out.println("FAQ Group : " + FAQ_Group_Name);
 		System.out.println();
 
-		Report_Listen.log_print_in_report().info("Configuring FAQ Group: " + FAQ.get("Group Name"));
+		Report_Listen.log_print_in_report().info("Configuring FAQ Group: " + FAQ_Group_Name);
 
 		Patient_Portal_FAQ_Add(FAQ);
 
@@ -6674,11 +6691,12 @@ public void patient_portal_form_editor(TreeMap<String, String> Form_data, WebEle
 		System.out.println("---------------- PATIENT PORTAL CONFIGURATION FAILED ----------------");
 		System.out.println("Portal : " + Portal_Name);
 		System.out.println("Result : FAIL");
-		System.out.println("Reason : " + e.getMessage());
+		String Failure_Reason = e.getMessage();
+		System.out.println("Reason : " + Failure_Reason);
 		System.out.println();
 
 		Report_Listen.log_print_in_report().fail("Patient Portal configuration failed: " + Portal_Name);
-		Report_Listen.log_print_in_report().fail("Reason: " + e.getMessage());
+		Report_Listen.log_print_in_report().fail("Reason: " + Failure_Reason);
 
 		throw e;
 	}

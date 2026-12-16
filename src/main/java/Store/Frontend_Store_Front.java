@@ -1229,13 +1229,13 @@ public class Frontend_Store_Front extends Patient_Module {
 		{ Patient_21 },  
 		{ Patient_22 },   
 		{ Patient_23 },     
-		{ Patient_24 },   */
-		{ Patient_25 },   /*
-		{ Patient_26 },
-		{ Patient_27 }, 
-		{ Patient_28 },
+		{ Patient_24 },   
+		{ Patient_25 },     
+		{ Patient_26 },     
+		{ Patient_27 },     
+		{ Patient_28 },     */
 		{ Patient_29 },
-		{ Patient_30 }, 
+		{ Patient_30 },    /*
 		{ Patient_31 },  
 		{ Patient_32 },  
 		{ Patient_33 },
@@ -1650,7 +1650,7 @@ public class Frontend_Store_Front extends Patient_Module {
 	Product_23.put(Substance_Use_Key, "I drink one cup of coffee three mornings a week and one 12-ounce beer about once a month.");
 	Product_23.put(MigraNova_Relief_Days_Key, "1-4 days");
 	Product_23.put(MigraNova_Diagnosed_Key, "Yes");
-	Product_23.put(MigraNova_Pattern_Key, "These headactruehes began about three years ago. They have affected roughly eight days per month for the last six months.");
+	Product_23.put(MigraNova_Pattern_Key, "These headaches began about three years ago. They have affected roughly eight days per month for the last six months.");
 	Product_23.put(MigraNova_Frequency_Key, "4-14 days");
 	Product_23.put(MigraNova_Duration_Key, "More than 24 hours up to 3 days");
 	Product_23.put(MigraNova_Symptoms_Key, "I get strong pulsing pain on one side of my head, nausea, and sensitivity to both light and sound.");
@@ -1696,8 +1696,8 @@ public class Frontend_Store_Front extends Patient_Module {
 		{ Product_3 },
 		{ Product_4 },
 		{ Product_5 }, 
-		{ Product_6 },  */
-		{ Product_7 }, /*
+		{ Product_6 },  
+		{ Product_7 }, 
 		{ Product_8 },
 		{ Product_9 },
 		{ Product_10 },
@@ -1705,11 +1705,11 @@ public class Frontend_Store_Front extends Patient_Module {
 		{ Product_12 },
 		{ Product_13 }, 
 		{ Product_14 },  
-		{ Product_15 },  
+		{ Product_15 },  */
 
 		{ Product_21 },  
 
-		{ Product_22 },
+		{ Product_22 }, /*
 		{ Product_23 },  
 		{ Product_24 },
 		
@@ -2095,8 +2095,7 @@ public Object[][] Patient_Profile_Edit_Data(){
 				System.out.println("Total        : " + Collected_Total);
 				System.out.println("Result       : COLLECTION COMPLETED");
 
-				String Report_Order_Number = Actual_Order_Details.get("Order Number");
-				Report_Listen.log_print_in_report().info("Order Details collected for Order: " + Report_Order_Number);
+				Report_Listen.log_print_in_report().info("Order Details collected for Order: " + Collected_Order_Number);
 
 				System.out.println();
 				System.out.println("============================================================");
@@ -2913,14 +2912,10 @@ public TreeMap<String, String> Order_Details_Collector(){
 	System.out.println("Fields Collected    : " + Fields_Collected_Count);
 	System.out.println("Result              : COLLECTION COMPLETED");
 
-	String Report_Order_Number = Order_Details.get("Order Number");
-	Report_Listen.log_print_in_report().info("Order Number: " + Report_Order_Number);
-	String Report_Product_Name = Order_Details.get("Product Name");
-	Report_Listen.log_print_in_report().info("Product: " + Report_Product_Name);
-	String Report_Total = Order_Details.get("Total");
-	Report_Listen.log_print_in_report().info("Total: " + Report_Total);
-	int Report_Fields_Count = Order_Details.size();
-	Report_Listen.log_print_in_report().info("Order details collected successfully. Fields: " + Report_Fields_Count);
+	Report_Listen.log_print_in_report().info("Order Number: " + Collected_Order_Number);
+	Report_Listen.log_print_in_report().info("Product: " + Collected_Product_Name);
+	Report_Listen.log_print_in_report().info("Total: " + Collected_Total);
+	Report_Listen.log_print_in_report().info("Order details collected successfully. Fields: " + Fields_Collected_Count);
 
 	return Order_Details;
 }

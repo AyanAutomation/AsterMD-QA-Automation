@@ -2,6 +2,7 @@ package Doctor_network;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
@@ -44,7 +45,8 @@ public class Doctor_network extends Frontend_Store_Front{
 		System.out.println("Step 1 : Opening Doctor Network Simulator URL: " + url);
 		Report_Listen.log_print_in_report().info("<b>Step 1:</b> Open the Doctor Network Simulator URL: " + url);
 
-		Boolean check_for_already_present_in_simulator = rp.check_element_visibility(p.simulator_logout_button(), 2);
+		WebElement Simulator_Logout_Button = p.simulator_logout_button();
+		Boolean check_for_already_present_in_simulator = rp.check_element_visibility(Simulator_Logout_Button, 2);
 		
 		if(check_for_already_present_in_simulator==false) {
 			
@@ -233,7 +235,8 @@ public class Doctor_network extends Frontend_Store_Front{
 				WebElement Visit_Patient_Cell = p.Visit_Patient_Cell(Row);
 				String[] Visit_Patient_Lines = Visit_Patient_Cell.getText().trim().split("\\R");
 				String Actual_Patient_Name = Visit_Patient_Lines[0].trim();
-				String Actual_Phone_Number = Visit_Patient_Lines[Visit_Patient_Lines.length - 1].trim().replaceAll("\\D", "");
+				int Visit_Patient_Lines_Count = Visit_Patient_Lines.length;
+				String Actual_Phone_Number = Visit_Patient_Lines[Visit_Patient_Lines_Count - 1].trim().replaceAll("\\D", "");
 
 				if(Actual_Patient_Name.equalsIgnoreCase(Edited_Patient_Name)){
 
@@ -300,7 +303,8 @@ public class Doctor_network extends Frontend_Store_Front{
 		Object Payload_Data = Payload_Json.toType(Payload_Value, Json.OBJECT_TYPE);
 		String Original_Payload = Payload_Json.toJson(Payload_Data);
 
-		Boolean Override_Doctor = Doctor_Name.isBlank() == false && Doctor_Name.trim().equalsIgnoreCase("N/A") == false;
+		String Trimmed_Doctor_Name = Doctor_Name.trim();
+		Boolean Override_Doctor = Doctor_Name.isBlank() == false && Trimmed_Doctor_Name.equalsIgnoreCase("N/A") == false;
 		String Payload_Case_ID = "";
 		String Payload_Doctor_Name = "";
 
@@ -324,18 +328,20 @@ public class Doctor_network extends Frontend_Store_Front{
 
 				if(Override_Doctor == true && Payload_Fields.containsKey("docName")){
 
-					Payload_Fields.put("docName", Doctor_Name.trim());
+					Payload_Fields.put("docName", Trimmed_Doctor_Name);
 
 				}
 
-				if(Payload_Fields.get("docName") instanceof String Doctor_Text && Doctor_Text.isBlank() == false){
+				Object Payload_Doctor_Value = Payload_Fields.get("docName");
+				if(Payload_Doctor_Value instanceof String Doctor_Text && Doctor_Text.isBlank() == false){
 
 					Assert.assertTrue(Payload_Doctor_Name.isBlank() || Payload_Doctor_Name.equals(Doctor_Text), "Webhook payload contains different doctor names.");
 					Payload_Doctor_Name = Doctor_Text;
 
 				}
 
-				Payload_Items.addAll(Payload_Fields.values());
+				Collection<Object> Payload_Field_Values = Payload_Fields.values();
+				Payload_Items.addAll(Payload_Field_Values);
 
 			}
 			else if(Payload_Item instanceof List<?> Payload_Array){
@@ -350,7 +356,7 @@ public class Doctor_network extends Frontend_Store_Front{
 
 		if(Network.equalsIgnoreCase("Beluga Health") && Event.equalsIgnoreCase("Prescription written") && Override_Doctor == true){
 
-			Assert.assertEquals(Payload_Doctor_Name, Doctor_Name.trim(), "Generated Prescription written payload is missing docName.");
+			Assert.assertEquals(Payload_Doctor_Name, Trimmed_Doctor_Name, "Generated Prescription written payload is missing docName.");
 
 		}
 
@@ -363,7 +369,8 @@ public class Doctor_network extends Frontend_Store_Front{
 
 		}
 
-		Object Actual_Payload = Payload_Json.toType(Payload_TextArea.getDomProperty("value"), Json.OBJECT_TYPE);
+		String Payload_TextArea_Value = Payload_TextArea.getDomProperty("value");
+		Object Actual_Payload = Payload_Json.toType(Payload_TextArea_Value, Json.OBJECT_TYPE);
 		Assert.assertTrue(Payload_Data.equals(Actual_Payload), "The webhook textarea did not retain the verified payload.");
 
 		System.out.println("Webhook Payload | Case ID: " + Payload_Case_ID + " | docName: " + Payload_Doctor_Name);
