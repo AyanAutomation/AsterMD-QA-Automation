@@ -213,6 +213,10 @@ public class Dr_Network_locaters extends Repeat {
 		WebElement Visit_Patient_Cell = Row.findElement(By.xpath(".//td[3]"));
 		wait_for_theElement(Visit_Patient_Cell);
 		return Visit_Patient_Cell;}
+		public List<WebElement> Visit_Table_Rows(WebElement Visit_Table){
+		
+		List<WebElement> Visit_Table_Rows = Visit_Table.findElements(By.xpath(".//tr[@class='bl-row-link' and not(contains(@style, 'display: none;'))]"));
+		return Visit_Table_Rows;}
 		public WebElement Visit_Master_ID(){
 		wait_for_theElement(Visit_Master_ID);
 		return Visit_Master_ID;}

@@ -255,7 +255,6 @@ public class Treatment_Module extends Product_Module{
         Repeat rp = new Repeat(d);
         Product_Module_Locaters p = new Product_Module_Locaters(d);
         Treatment_Module_Locaters pp = new Treatment_Module_Locaters(d);
-        Dr_Network_locaters dp = new Dr_Network_locaters(d);
         Doctor_network Dr_Network = new Doctor_network();
 
         String First_Name = Patient_Data.get("First Name");
@@ -264,8 +263,6 @@ public class Treatment_Module extends Product_Module{
         String Product_Name = Product_Data.get("Product Name");
         String Swap_Desired_Product = Product_Data.get("Swap Desired Product");
         String Doctor_Name = Patient_Data.get("Doctor Name");
-        String Network = "Beluga Health";
-        String Target_Endpoint = "My Beluga ( Ayan )";
         String Swap_Pending_Status = "Swap Pending";
 
         System.out.println();
@@ -377,51 +374,7 @@ public class Treatment_Module extends Product_Module{
         Report_Listen.log_print_in_report().info("Swap Treatment Approval | Order status before approval: " + Status_Before_Approval + " | Patient: " + Patient_Name);
         Assert.assertEquals(Status_Before_Approval, Swap_Pending_Status, "No pending swap on this order | Patient: " + Patient_Name);
 
-        Dr_Network.Dr_network_Accessor(Network, "Visits", d);
-        dp.Visit_Table();
-
-        WebElement Search_Input = dp.Search();
-        rp.movetoelement(Search_Input);
-        Search_Input.clear();
-        Search_Input.sendKeys(Patient_Name);
-        Thread.sleep(800);
-
-        List<WebElement> Visit_Rows = dp.Visit_Rows();
-        Boolean Visit_Rows_Visible = rp.check_element_visibility(Visit_Rows, 3);
-        Assert.assertTrue(Visit_Rows_Visible == true, "Beluga visit rows did not become visible | Patient: " + Patient_Name);
-        int Visit_Rows_Count = Visit_Rows.size();
-        Assert.assertTrue(Visit_Rows_Count >= 2, "Swap case not found: the patient has only " + Visit_Rows_Count + " Beluga visit | Patient: " + Patient_Name);
-
-        WebElement Swap_Visit_Row = Visit_Rows.get(0);
-        Boolean Swap_Visit_Row_Visibility = rp.check_element_visibility(Swap_Visit_Row, 5);
-        Assert.assertTrue(Swap_Visit_Row_Visibility == true, "Newest Beluga visit row is not visible | Patient: " + Patient_Name);
-        WebElement Swap_Visit_ID_Link = dp.Visit_ID_Cell(Swap_Visit_Row);
-        Boolean Swap_Visit_ID_Link_Visibility = rp.check_element_visibility(Swap_Visit_ID_Link, 5);
-        Assert.assertTrue(Swap_Visit_ID_Link_Visibility == true, "Swap visit ID is not visible | Patient: " + Patient_Name);
-        String Swap_Case_ID = Swap_Visit_ID_Link.getText().trim();
-
-        if(Swap_Case_ID.contains("..") || Swap_Case_ID.contains("…")){
-
-            Swap_Case_ID = Swap_Visit_ID_Link.getDomAttribute("title");
-
-        }
-
-        WebElement Swap_Visit_Patient_Cell = dp.Visit_Patient_Cell(Swap_Visit_Row);
-        Boolean Swap_Visit_Patient_Cell_Visibility = rp.check_element_visibility(Swap_Visit_Patient_Cell, 5);
-        Assert.assertTrue(Swap_Visit_Patient_Cell_Visibility == true, "Swap visit patient cell is not visible | Patient: " + Patient_Name);
-        String Swap_Visit_Patient_Name = Swap_Visit_Patient_Cell.getText().trim().split("\\R", 2)[0].trim();
-        Assert.assertTrue(Swap_Visit_Patient_Name.equalsIgnoreCase(Patient_Name), "Newest Beluga visit belongs to another patient | Expected: " + Patient_Name + " | Actual: " + Swap_Visit_Patient_Name);
-
-        System.out.println();
-        System.out.println("Swap Case ID (newest Beluga visit) : " + Swap_Case_ID);
-        Report_Listen.log_print_in_report().info("Swap Treatment Approval | Swap case found | Patient: " + Patient_Name + " | Case ID: " + Swap_Case_ID);
-
-        String Payload_Doctor_Name = Dr_Network.Webhook_Event_Trigger(Network, "Prescription written", Target_Endpoint, Swap_Case_ID, Patient_Name, Doctor_Name, d);
-        Dr_Network.Webhook_Event_Trigger(Network, "Consult concluded", Target_Endpoint, Swap_Case_ID, Patient_Name, Doctor_Name, d);
-
-        System.out.println();
-        System.out.println("Action : Prescription written and Consult concluded sent for the swap case | docName: " + Payload_Doctor_Name);
-        Report_Listen.log_print_in_report().info("Swap Treatment Approval | Prescription written and Consult concluded sent | Case ID: " + Swap_Case_ID + " | docName: " + Payload_Doctor_Name);
+        String Swap_Case_ID = Dr_Network.beluga_swap_visit_check_and_Authorize(Patient_Data, Doctor_Name, d);
 
         d.navigate().to(Treatment_Details_URL);
 
@@ -633,10 +586,52 @@ public class Treatment_Module extends Product_Module{
 		if(Patient_Details_Text.contains("Master ID") == false){
 
 			System.out.println();
-			System.out.println("Action : Master ID not shown yet. Waiting for the 5-minute Case Creation Delay, then reloading the treatment details.");
-			Report_Listen.log_print_in_report().info("Case not created yet | Waiting 5 minutes (Case Creation Delay) | Patient: " + Patient_Name);
-			Thread.sleep(300000);
-			d.navigate().refresh();
+			System.out.println("Action : Master ID not shown yet. Watching the Beluga Visits list every 10 seconds (up to the 5-minute Case Creation Delay) for the patient's case.");
+			Report_Listen.log_print_in_report().info("Case not created yet | Watching Beluga Visits every 10 seconds, up to 5 minutes (Case Creation Delay) | Patient: " + Patient_Name);
+
+			Dr_Network_locaters dp = new Dr_Network_locaters(d);
+			Dr_Network.Dr_network_Accessor("Beluga Health", "Visits", d);
+
+			Case_Watch_Loop:
+			for(int Watch_Count = 1; Watch_Count <= 30; Watch_Count++){
+
+				d.navigate().refresh();
+				WebElement Visit_Table = dp.Visit_Table();
+				Boolean Visit_Table_Visibility = rp.check_element_visibility(Visit_Table, 10);
+				Assert.assertTrue(Visit_Table_Visibility == true, "Beluga Visits table is not visible.");
+				WebElement Search_Input = dp.Search();
+				Boolean Search_Input_Visibility = rp.check_element_visibility(Search_Input, 10);
+				Assert.assertTrue(Search_Input_Visibility == true, "Beluga Visits search field is not visible.");
+				rp.movetoelement(Search_Input);
+				Search_Input.clear();
+				Search_Input.sendKeys(Patient_Name);
+				Thread.sleep(800);
+
+				List<WebElement> Visit_Table_Rows = dp.Visit_Table_Rows(Visit_Table);
+
+				for(WebElement Visit_Table_Row : Visit_Table_Rows){
+
+					WebElement Visit_Patient_Cell = dp.Visit_Patient_Cell(Visit_Table_Row);
+					Boolean Visit_Patient_Cell_Visibility = rp.check_element_visibility(Visit_Patient_Cell, 5);
+					Assert.assertTrue(Visit_Patient_Cell_Visibility == true, "Beluga visit patient cell is not visible.");
+					String Visit_Patient_Name = Visit_Patient_Cell.getText().trim().split("\\R", 2)[0].trim();
+
+					if(Visit_Patient_Name.equalsIgnoreCase(Patient_Name)){
+
+						System.out.println("Result : Case found in the Beluga Visits list on check " + Watch_Count + " of 30. Resuming without waiting the full 5 minutes.");
+						Report_Listen.log_print_in_report().pass("Case created | Found in Beluga Visits on check " + Watch_Count + " of 30 | Patient: " + Patient_Name);
+						break Case_Watch_Loop;
+
+					}
+
+				}
+
+				System.out.println("Action : Case not in the Beluga Visits list yet (check " + Watch_Count + " of 30). Checking again in 10 seconds.");
+				Thread.sleep(10000);
+
+			}
+
+			d.navigate().to(Treatment_Details_URL);
 			Loaded_Patient_Details_Rows = p.Admin_Patient_Details_Rows();
 			Patient_Details_Rows_Visibilty = rp.check_element_visibility(Loaded_Patient_Details_Rows, 10);
 			Assert.assertTrue(Patient_Details_Rows_Visibilty == true, "Patient Details rows did not load.");

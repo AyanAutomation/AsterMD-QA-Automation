@@ -200,6 +200,64 @@ public class Doctor_network extends Frontend_Store_Front{
 
 	}
 
+	public String beluga_swap_visit_check_and_Authorize(TreeMap<String,String> Patient_Data, String Doctor_Name, WebDriver d) throws IOException, InterruptedException{
+
+		Dr_Network_locaters p = new Dr_Network_locaters(d);
+		Repeat rp = new Repeat(d);
+
+		String Patient_Name = Patient_Data.get("First Name") + " " + Patient_Data.get("Last Name");
+		String Network = "Beluga Health";
+		String Event = "Consult concluded";
+		String Target_Endpoint = "My Beluga ( Ayan )";
+
+		System.out.println();
+		System.out.println("---------------- BELUGA SWAP VISIT ----------------");
+		System.out.println("Patient: " + Patient_Name);
+		Report_Listen.log_print_in_report().info("Searching the Beluga swap visit | Patient: " + Patient_Name);
+
+		Dr_network_Accessor(Network, "Visits", d);
+		p.Visit_Table();
+
+		WebElement Search_Input = p.Search();
+		rp.movetoelement(Search_Input);
+		Search_Input.clear();
+		Search_Input.sendKeys(Patient_Name);
+		Thread.sleep(800);
+
+		List<WebElement> Rows = p.Visit_Rows();
+		Boolean Visit_Rows_Visible = rp.check_element_visibility(Rows, 3);
+		Assert.assertTrue(Visit_Rows_Visible == true, "Beluga visit rows did not become visible | Patient: " + Patient_Name);
+		int Rows_Count = Rows.size();
+		Assert.assertTrue(Rows_Count >= 2, "Swap case not found: the patient has only " + Rows_Count + " Beluga visit | Patient: " + Patient_Name);
+
+		WebElement Swap_Visit_Row = Rows.get(0);
+		Boolean Swap_Visit_Row_Visibility = rp.check_element_visibility(Swap_Visit_Row, 5);
+		Assert.assertTrue(Swap_Visit_Row_Visibility == true, "Newest Beluga visit row is not visible | Patient: " + Patient_Name);
+		WebElement Swap_Visit_ID_Link = p.Visit_ID_Cell(Swap_Visit_Row);
+		Boolean Swap_Visit_ID_Link_Visibility = rp.check_element_visibility(Swap_Visit_ID_Link, 5);
+		Assert.assertTrue(Swap_Visit_ID_Link_Visibility == true, "Swap visit ID is not visible | Patient: " + Patient_Name);
+		String Swap_Case_ID = Swap_Visit_ID_Link.getText().trim();
+
+		if(Swap_Case_ID.contains("..") || Swap_Case_ID.contains("…")){
+
+			Swap_Case_ID = Swap_Visit_ID_Link.getDomAttribute("title");
+
+		}
+
+		System.out.println("Swap Case ID (newest Beluga visit) : " + Swap_Case_ID);
+		Report_Listen.log_print_in_report().info("Beluga swap visit found | Patient: " + Patient_Name + " | Case ID: " + Swap_Case_ID);
+
+		String Payload_Doctor_Name = beluga_visit_check_and_Authorize(Patient_Data, Swap_Case_ID, Doctor_Name, d);
+		Webhook_Event_Trigger(Network, Event, Target_Endpoint, Swap_Case_ID, Patient_Name, Doctor_Name, d);
+
+		System.out.println();
+		System.out.println("Action : Prescription written and Consult concluded sent for the swap case | docName: " + Payload_Doctor_Name);
+		Report_Listen.log_print_in_report().info("Beluga swap visit authorized | Prescription written and Consult concluded sent | Case ID: " + Swap_Case_ID + " | docName: " + Payload_Doctor_Name);
+
+		return Swap_Case_ID;
+
+	}
+
 	public void Beluga_Visit_Edited_Patient_Check(TreeMap<String,String> Patient_Data, TreeMap<String,String> Edit_Patient_Data, WebDriver d) throws IOException, InterruptedException{
 
 		Dr_Network_locaters p = new Dr_Network_locaters(d);
