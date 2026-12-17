@@ -354,6 +354,57 @@ public class Treatment_Module extends Product_Module{
         Boolean Patient_Details_Rows_Visibility = rp.check_element_visibility(Patient_Details_Rows, 10);
         Assert.assertTrue(Patient_Details_Rows_Visibility == true, "Patient Details card rows did not load.");
 
+        String Patient_Details_Text = Patient_Details_Card.getText();
+
+        if(Patient_Details_Text.contains(Swap_Pending_Status) == false){
+
+            System.out.println();
+            System.out.println("Action : Swap Pending not shown yet. Refreshing the order every 10 seconds until it shows, so the Master ID read is the swap case.");
+            Report_Listen.log_print_in_report().info("Swap not shown yet | Refreshing the order every 10 seconds, up to 30 checks | Patient: " + Patient_Name);
+
+            Swap_Status_Watch_Loop:
+            for(int Watch_Count = 1; Watch_Count <= 30; Watch_Count++){
+
+                Thread.sleep(10000);
+                d.navigate().refresh();
+                List<WebElement> Watch_Patient_Details_Rows = pp.Admin_Patient_Details_Rows();
+                Boolean Watch_Patient_Details_Rows_Visibility = rp.check_element_visibility(Watch_Patient_Details_Rows, 10);
+                Assert.assertTrue(Watch_Patient_Details_Rows_Visibility == true, "Patient Details rows did not load.");
+                List<WebElement> Watch_Treatment_Details_Cards = pp.Treatment_Details_cards();
+                Boolean Watch_Treatment_Details_Cards_Visibility = rp.check_element_visibility(Watch_Treatment_Details_Cards, 10);
+                Assert.assertTrue(Watch_Treatment_Details_Cards_Visibility == true, "Treatment details cards did not load.");
+                WebElement Watch_Patient_Details_Card = Watch_Treatment_Details_Cards.get(0);
+                Boolean Watch_Patient_Details_Card_Visibility = rp.check_element_visibility(Watch_Patient_Details_Card, 10);
+                Assert.assertTrue(Watch_Patient_Details_Card_Visibility == true, "Patient Details card is not visible.");
+                String Watch_Patient_Details_Text = Watch_Patient_Details_Card.getText();
+
+                if(Watch_Patient_Details_Text.contains(Swap_Pending_Status) == true){
+
+                    System.out.println("Result : Swap Pending shown on check " + Watch_Count + " of 30.");
+                    Report_Listen.log_print_in_report().pass("Swap shown | Swap Pending on check " + Watch_Count + " of 30 | Patient: " + Patient_Name);
+                    break Swap_Status_Watch_Loop;
+
+                }
+
+                System.out.println("Action : Swap Pending not shown yet (check " + Watch_Count + " of 30). Checking again in 10 seconds.");
+
+            }
+
+            Loaded_Patient_Details_Rows = pp.Admin_Patient_Details_Rows();
+            Loaded_Patient_Details_Rows_Visibility = rp.check_element_visibility(Loaded_Patient_Details_Rows, 10);
+            Assert.assertTrue(Loaded_Patient_Details_Rows_Visibility == true, "Patient Details rows did not load.");
+            Treatment_Details_Cards = pp.Treatment_Details_cards();
+            Treatment_Details_Cards_Visibility = rp.check_element_visibility(Treatment_Details_Cards, 10);
+            Assert.assertTrue(Treatment_Details_Cards_Visibility == true, "Treatment details cards did not load.");
+            Patient_Details_Card = Treatment_Details_Cards.get(0);
+            Patient_Details_Card_Visibility = rp.check_element_visibility(Patient_Details_Card, 10);
+            Assert.assertTrue(Patient_Details_Card_Visibility == true, "Patient Details card is not visible.");
+            Patient_Details_Rows = pp.Admin_Patient_Details_Rows(Patient_Details_Card);
+            Patient_Details_Rows_Visibility = rp.check_element_visibility(Patient_Details_Rows, 10);
+            Assert.assertTrue(Patient_Details_Rows_Visibility == true, "Patient Details card rows did not load.");
+
+        }
+
         String Status_Before_Approval = "";
         String Order_Case_ID = "";
 
