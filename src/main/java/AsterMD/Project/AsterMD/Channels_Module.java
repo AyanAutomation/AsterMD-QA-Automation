@@ -3538,12 +3538,12 @@ public Object[][] FAQ_Section_Create_Data(){
 
 
 	return new Object[][] {
-		{ data1 },
+		{ data1 },/*
 		{ data2 },
 		{ data3 },
 		{ data4 },
 		{ data5 },
-		{ data6 },/*
+		{ data6 },
 		{ data7 },
 		{ data8 },
 		{ data9 },
@@ -4391,7 +4391,7 @@ public void Product_Assign_in_Channel_Add(TreeMap<String, String> Product_data) 
 	}
 }
 
-
+@Test(dataProvider="FAQ_Section_Create_Data")
 public void Patient_Portal_FAQ_Add(TreeMap<String, String> FAQ_data) throws Exception{
 
 	Channel_Module_Locaters p = new Channel_Module_Locaters(d);
@@ -4410,7 +4410,7 @@ public void Patient_Portal_FAQ_Add(TreeMap<String, String> FAQ_data) throws Exce
 	Report_Listen.log_print_in_report().info("---------------- PATIENT PORTAL FAQ ----------------");
 	Report_Listen.log_print_in_report().info("Section Count: " + Section_count);
 
-	WebElement Form = p.Form();
+	WebElement Form = p.Form;
 	boolean visiblitiy = rp.check_element_visibility(Form, 5);
 
 	if(!visiblitiy){

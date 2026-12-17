@@ -18,7 +18,7 @@ public class Channel_Module_Locaters extends Repeat{
 	@FindBy(xpath="//*[text()='New Channel']/..")
 	private WebElement Channel_Add_Button;
 	@FindBy(xpath="//form")
-	private WebElement Form;
+	public WebElement Form;
 	@FindBy(xpath="//*[contains(@class,'ant-btn-color-primary ant-btn-variant-solid')]")
 	private WebElement Submit_Button;
     @FindBy(xpath="//*[contains(@class,'apiFooter ant-flex')]//button")
