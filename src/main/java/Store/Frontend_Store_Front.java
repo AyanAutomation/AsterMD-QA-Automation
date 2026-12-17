@@ -1249,9 +1249,9 @@ public class Frontend_Store_Front extends Patient_Module {
 		{ Patient_41 },    
 		{ Patient_42 },   
 		{ Patient_43 },  
-		{ Patient_44 },   */
-		{ Patient_45 },  /*
-		{ Patient_46 }, 
+		{ Patient_44 },   
+		{ Patient_45 },  */
+		{ Patient_46 }, /*
 		{ Patient_47 },
 		{ Patient_48 },
 		{ Patient_49 }, 
@@ -1694,8 +1694,8 @@ public class Frontend_Store_Front extends Patient_Module {
 		{ Product_1 },
 		{ Product_2 },
 		{ Product_3 },
-		{ Product_4 },  */
-		{ Product_5 }, /*
+		{ Product_4 },  
+		{ Product_5 }, 
 		{ Product_6 },  
 		{ Product_7 }, 
 		{ Product_8 },
@@ -1707,9 +1707,9 @@ public class Frontend_Store_Front extends Patient_Module {
 		{ Product_14 },  
 		{ Product_15 }, 
 
-		{ Product_21 },   
+		{ Product_21 },   */
 
-		{ Product_22 }, 
+		{ Product_22 }, /*
 		{ Product_23 },  
 		{ Product_24 },    
 		

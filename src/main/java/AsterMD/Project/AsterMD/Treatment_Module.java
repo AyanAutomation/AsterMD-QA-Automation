@@ -341,6 +341,9 @@ public class Treatment_Module extends Product_Module{
         Assert.assertEquals(Actual_Details_Title, "Patient Details", "Admin order of the swapped treatment not opened | Patient: " + Patient_Name + " | Product: " + Product_Name);
         String Treatment_Details_URL = d.getCurrentUrl();
 
+        List<WebElement> Loaded_Patient_Details_Rows = pp.Admin_Patient_Details_Rows();
+        Boolean Loaded_Patient_Details_Rows_Visibility = rp.check_element_visibility(Loaded_Patient_Details_Rows, 10);
+        Assert.assertTrue(Loaded_Patient_Details_Rows_Visibility == true, "Patient Details rows did not load.");
         List<WebElement> Treatment_Details_Cards = pp.Treatment_Details_cards();
         Boolean Treatment_Details_Cards_Visibility = rp.check_element_visibility(Treatment_Details_Cards, 10);
         Assert.assertTrue(Treatment_Details_Cards_Visibility == true, "Treatment details cards did not load.");
@@ -388,6 +391,9 @@ public class Treatment_Module extends Product_Module{
         Details_Title = pp.Admin_Patient_Details_Title();
         Actual_Details_Title = Details_Title.getText().trim();
         Assert.assertEquals(Actual_Details_Title, "Patient Details", "Admin Patient Details section not found after the swap approval.");
+        Loaded_Patient_Details_Rows = pp.Admin_Patient_Details_Rows();
+        Loaded_Patient_Details_Rows_Visibility = rp.check_element_visibility(Loaded_Patient_Details_Rows, 10);
+        Assert.assertTrue(Loaded_Patient_Details_Rows_Visibility == true, "Patient Details rows did not load after the swap approval.");
         Treatment_Details_Cards = pp.Treatment_Details_cards();
         Treatment_Details_Cards_Visibility = rp.check_element_visibility(Treatment_Details_Cards, 10);
         Assert.assertTrue(Treatment_Details_Cards_Visibility == true, "Treatment details cards did not load after the swap approval.");
@@ -422,6 +428,9 @@ public class Treatment_Module extends Product_Module{
             Report_Listen.log_print_in_report().info("Swap still pending | Waiting 2 minutes | Patient: " + Patient_Name);
             Thread.sleep(120000);
             d.navigate().refresh();
+            Loaded_Patient_Details_Rows = pp.Admin_Patient_Details_Rows();
+            Loaded_Patient_Details_Rows_Visibility = rp.check_element_visibility(Loaded_Patient_Details_Rows, 10);
+            Assert.assertTrue(Loaded_Patient_Details_Rows_Visibility == true, "Patient Details rows did not load.");
             Treatment_Details_Cards = pp.Treatment_Details_cards();
             Treatment_Details_Cards_Visibility = rp.check_element_visibility(Treatment_Details_Cards, 10);
             Assert.assertTrue(Treatment_Details_Cards_Visibility == true, "Treatment details cards did not load.");
