@@ -205,11 +205,11 @@ public class Patient_Portal_Locaters extends Repeat {
     @FindBy(xpath="//label[contains(text(),'height')]/..//input")
 	public WebElement Teleform_Height;
     @FindBy(xpath="//label[contains(text(),'weight')]/..//input")
-	private WebElement Teleform_Weight; /*
-    @FindBy(xpath="")
-	private WebElement ;
-    @FindBy(xpath="")
-	private WebElement ;
+	private WebElement Teleform_Weight;
+    @FindBy(xpath="//*[text()='Incomplete Treatments']")
+	public WebElement Incomplete_Treatments_Header;
+    @FindBy(xpath="//div[contains(@class,'desktopIncomplete')]")
+	public List<WebElement> Incomplete_Treatment_Desktop_Sections; /*
     @FindBy(xpath="")
 	private WebElement ;
     @FindBy(xpath="")
@@ -525,10 +525,10 @@ public class Patient_Portal_Locaters extends Repeat {
 	return Teleform_Height;}
 	public WebElement Teleform_Weight(){
 	wait_for_theElement_to_be_clickable(Teleform_Weight);
-	return Teleform_Weight;}/*
-	public WebElement (){
-	wait_for_theElement();
-	return ;}
+	return Teleform_Weight;}
+	public WebElement Incomplete_Treatments_Header(){
+	wait_for_theElement(Incomplete_Treatments_Header);
+	return Incomplete_Treatments_Header;}/*
 	public WebElement (){
 	wait_for_theElement();
 	return ;}

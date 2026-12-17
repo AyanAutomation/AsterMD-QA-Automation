@@ -330,7 +330,7 @@ public class Branding_Frontend_Site extends Base_Single_Session{
 			    	
 			    	rp.wait_for_invisibilty_of_theElement(Email_Checking_Spinner);
 			    	WebElement Mail_Flag_Icon = p.Mail_flag();
-			    	main_flag = rp.check_element_visibility(Mail_Flag_Icon, 3);
+			    	main_flag = rp.check_element_visibility(Mail_Flag_Icon, 1);
 			    	
 			    	System.out.println("Retry " + Email_Retry_Count + "  : Email re-entered and Submit clicked | Verification flag still shown: " + main_flag);
 			    	Report_Listen.log_print_in_report().info("Email re-entry " + Email_Retry_Count + " of " + Email_Retry_Limit + " | Email: " + Email + " | Verification flag still shown: " + main_flag);
@@ -338,7 +338,7 @@ public class Branding_Frontend_Site extends Base_Single_Session{
 		    	}
 		    	
 		    	WebElement Mail_Flag_After_Retries = p.Mail_flag();
-		    	Boolean Email_Flag_After_Retries = rp.check_element_visibility(Mail_Flag_After_Retries, 2);
+		    	Boolean Email_Flag_After_Retries = rp.check_element_visibility(Mail_Flag_After_Retries, 1);
 		    	
 		    	if(Email_Flag_After_Retries == true){
 		    		System.out.println();

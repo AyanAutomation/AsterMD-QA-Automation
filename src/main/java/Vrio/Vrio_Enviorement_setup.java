@@ -39,7 +39,7 @@ public class Vrio_Enviorement_setup extends Vrio_Login{
 	System.out.println("Action : Checking whether user is already logged in.");
 	
 	WebElement check_login = p.login_confirmation;
-	Boolean visibilty = rp.check_element_visibility(check_login, 2);
+	Boolean visibilty = rp.check_element_visibility(check_login, 1);
 	
 	if(visibilty==false){
 		

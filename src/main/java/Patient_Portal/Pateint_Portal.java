@@ -370,7 +370,7 @@ public class Pateint_Portal extends Frontend_Store_Front{
        System.out.println();
        System.out.println("Action : Treatments page opened. Completed Treatments section in view.");
        Report_Listen.log_print_in_report().info("Swap Treatment | Treatments page opened | Patient: " + Patient_Name);
-       Boolean Loader_visilibility = rp.check_element_visibility(p.Loaders(), 4);
+       Boolean Loader_visilibility = rp.check_element_visibility(p.Loaders(), 2);
        
        if(Loader_visilibility==true){
     	   
@@ -738,14 +738,29 @@ public class Pateint_Portal extends Frontend_Store_Front{
 
         try{
 
-            WebElement Active_Section = p.Active_Tab();
-            rp.movetoelement(Active_Section);
+            Boolean Treatments_Page_Visibility = rp.check_element_visibility(p.Incomplete_Treatments_Header, 30);
+            Assert.assertTrue(Treatments_Page_Visibility == true, "Patient Portal Treatments page did not load | Patient: " + Patient_Name);
+            WebElement Incomplete_Treatments_Section = p.Incomplete_Treatments_Header();
+            rp.movetoelement(Incomplete_Treatments_Section);
             p.Treatment_Summary_Loader();
-            List<WebElement> Loaded_Treatment_Cards = p.Incomplete_Treatment_Cards();
-            rp.wait_for_text_in_elements(Loaded_Treatment_Cards, "Progress:");
-            List<WebElement> Refreshed_Treatment_Cards = p.Incomplete_Treatment_Cards();
-            for(WebElement Refreshed_Treatment_Card : Refreshed_Treatment_Cards){
-                Treatment_Cards.add(Refreshed_Treatment_Card);
+            Boolean Incomplete_Treatment_Visibility = rp.check_element_visibility(p.Incomplete_Treatment_Desktop_Sections, 5);
+
+            if(Incomplete_Treatment_Visibility == true){
+
+                List<WebElement> Loaded_Treatment_Cards = p.Incomplete_Treatment_Cards();
+                rp.wait_for_text_in_elements(Loaded_Treatment_Cards, "Progress:");
+                List<WebElement> Refreshed_Treatment_Cards = p.Incomplete_Treatment_Cards();
+                for(WebElement Refreshed_Treatment_Card : Refreshed_Treatment_Cards){
+                    Treatment_Cards.add(Refreshed_Treatment_Card);
+                }
+
+            }
+            else{
+
+                System.out.println();
+                System.out.println("Result : NOT PERFORMED | Reason: Incomplete treatments are unavailable.");
+                Report_Listen.log_print_in_report().info("Patient Intake NOT PERFORMED | Product: " + Product_Name + " | Variant: " + Treatment_Variant + " | Reason: Incomplete treatments are unavailable.");
+
             }
 
         }
@@ -944,7 +959,7 @@ public class Pateint_Portal extends Frontend_Store_Front{
 	Teleform_Date_Of_Birth_Selector(Date_Of_Birth, d);
 
 	// Height and weight appear only on some intake forms (e.g. the storefront AsterMigraNova assessment).
-	Boolean Height_Field_Visibility = rp.check_element_visibility(p.Teleform_Height, 2);
+	Boolean Height_Field_Visibility = rp.check_element_visibility(p.Teleform_Height, 1);
 
 	if(Height_Field_Visibility == true){
 

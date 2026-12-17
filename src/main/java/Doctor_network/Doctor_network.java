@@ -46,12 +46,23 @@ public class Doctor_network extends Frontend_Store_Front{
 		Report_Listen.log_print_in_report().info("<b>Step 1:</b> Open the Doctor Network Simulator URL: " + url);
 
 		WebElement Simulator_Logout_Button = p.simulator_logout_button();
-		Boolean check_for_already_present_in_simulator = rp.check_element_visibility(Simulator_Logout_Button, 2);
+		Boolean check_for_already_present_in_simulator = rp.check_element_visibility(Simulator_Logout_Button, 1);
 		
 		if(check_for_already_present_in_simulator==false) {
 			
 		d.navigate().to(url);
 		Thread.sleep(800);
+		Boolean Simulator_Session_Active = rp.check_element_visibility(Simulator_Logout_Button, 2);
+
+		if(Simulator_Session_Active == true){
+
+			System.out.println();
+			System.out.println("Result : Simulator session is already signed in. Google sign-in skipped.");
+			Report_Listen.log_print_in_report().info("Simulator session is already signed in | Google sign-in skipped.");
+
+		}
+		else{
+
         WebElement Sign_in_Google_Button = p.Signin_with_Google_Button();
 
         System.out.println();
@@ -76,7 +87,9 @@ public class Doctor_network extends Frontend_Store_Front{
 		System.out.println("Landed in Simulator");
 		System.out.println("Result : PASS");
 		Report_Listen.log_print_in_report().pass("Signed in with Google and landed on the Doctor Network Simulator dashboard.");}
-		
+
+		}
+
 		}
 	
 	
@@ -200,7 +213,7 @@ public class Doctor_network extends Frontend_Store_Front{
 
 	}
 
-	public String beluga_swap_visit_check_and_Authorize(TreeMap<String,String> Patient_Data, String Doctor_Name, WebDriver d) throws IOException, InterruptedException{
+	public String beluga_swap_visit_check_and_Authorize(TreeMap<String,String> Patient_Data, String Doctor_Name, String Order_Case_ID, WebDriver d) throws IOException, InterruptedException{
 
 		Dr_Network_locaters p = new Dr_Network_locaters(d);
 		Repeat rp = new Repeat(d);
@@ -212,10 +225,56 @@ public class Doctor_network extends Frontend_Store_Front{
 
 		System.out.println();
 		System.out.println("---------------- BELUGA SWAP VISIT ----------------");
-		System.out.println("Patient: " + Patient_Name);
-		Report_Listen.log_print_in_report().info("Searching the Beluga swap visit | Patient: " + Patient_Name);
+		System.out.println("Patient: " + Patient_Name + " | Order Master ID: " + Order_Case_ID);
+		Report_Listen.log_print_in_report().info("Searching the Beluga swap visit | Patient: " + Patient_Name + " | Order Master ID: " + Order_Case_ID);
 
 		Dr_network_Accessor(Network, "Visits", d);
+
+		Swap_Case_Watch_Loop:
+		for(int Watch_Count = 1; Watch_Count <= 30; Watch_Count++){
+
+			WebElement Watch_Visit_Table = p.Visit_Table();
+			Boolean Watch_Visit_Table_Visibility = rp.check_element_visibility(Watch_Visit_Table, 10);
+			Assert.assertTrue(Watch_Visit_Table_Visibility == true, "Beluga Visits table is not visible.");
+			WebElement Watch_Search_Input = p.Search();
+			Boolean Watch_Search_Input_Visibility = rp.check_element_visibility(Watch_Search_Input, 10);
+			Assert.assertTrue(Watch_Search_Input_Visibility == true, "Beluga Visits search field is not visible.");
+			rp.movetoelement(Watch_Search_Input);
+			Watch_Search_Input.clear();
+			Watch_Search_Input.sendKeys(Patient_Name);
+			Thread.sleep(800);
+
+			List<WebElement> Watch_Visit_Rows = p.Visit_Table_Rows(Watch_Visit_Table);
+			Boolean Watch_Visit_Rows_Visibility = rp.check_element_visibility(Watch_Visit_Rows, 3);
+
+			if(Watch_Visit_Rows_Visibility == true){
+
+				WebElement Newest_Visit_Row = Watch_Visit_Rows.get(0);
+				WebElement Newest_Visit_ID_Link = p.Visit_ID_Cell(Newest_Visit_Row);
+				String Newest_Visit_ID = Newest_Visit_ID_Link.getText().trim();
+
+				if(Newest_Visit_ID.contains("..") || Newest_Visit_ID.contains("…")){
+
+					Newest_Visit_ID = Newest_Visit_ID_Link.getDomAttribute("title");
+
+				}
+
+				if(Newest_Visit_ID.equals(Order_Case_ID) == false){
+
+					System.out.println("Result : Swap case found in the Beluga Visits list on check " + Watch_Count + " of 30 | Newest visit: " + Newest_Visit_ID + " | Order Master ID: " + Order_Case_ID);
+					Report_Listen.log_print_in_report().pass("Swap case created | Found in Beluga Visits on check " + Watch_Count + " of 30 | Newest visit: " + Newest_Visit_ID + " | Order Master ID: " + Order_Case_ID + " | Patient: " + Patient_Name);
+					break Swap_Case_Watch_Loop;
+
+				}
+
+			}
+
+			System.out.println("Action : Swap case not in the Beluga Visits list yet (check " + Watch_Count + " of 30). Checking again in 10 seconds.");
+			Thread.sleep(10000);
+			d.navigate().refresh();
+
+		}
+
 		p.Visit_Table();
 
 		WebElement Search_Input = p.Search();
@@ -243,6 +302,8 @@ public class Doctor_network extends Frontend_Store_Front{
 			Swap_Case_ID = Swap_Visit_ID_Link.getDomAttribute("title");
 
 		}
+
+		Assert.assertTrue(Swap_Case_ID.equals(Order_Case_ID) == false, "Swap case not found: the newest Beluga visit is still the order's own case " + Order_Case_ID + " | Patient: " + Patient_Name);
 
 		System.out.println("Swap Case ID (newest Beluga visit) : " + Swap_Case_ID);
 		Report_Listen.log_print_in_report().info("Beluga swap visit found | Patient: " + Patient_Name + " | Case ID: " + Swap_Case_ID);

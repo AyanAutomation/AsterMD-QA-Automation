@@ -1,6 +1,9 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <suite name="AsterMD Complete Order and Patient Verification Flow" parallel="false" preserve-order="true">
 
+    <!-- One browser for all six steps: Base.Suite_Session_setup() launches it once, Base.Suite_Session_Kill() quits it after the last step. Remove this parameter to get a new browser per test method again. -->
+    <parameter name="Suite_Single_Session" value="true"/>
+
     <!-- Step 1 - Storefront product selection and checkout -->
     <test name="Step 1 - Storefront Product Selection and Checkout" preserve-order="true">
         <classes>

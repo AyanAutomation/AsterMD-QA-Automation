@@ -4119,7 +4119,7 @@ public void Channel_Add(TreeMap<String, String> Channel_data) throws Exception{
 
 	String Auth_Option_XPath = ".//span[contains(@class,'ant-select-selection-item-content')]";
 	List<WebElement> Auth_Options = Auth_feild.findElements(By.xpath(Auth_Option_XPath));
-	Boolean Auth_Option_visibilty = rp.check_element_visibility(Auth_Options, 6);
+	Boolean Auth_Option_visibilty = rp.check_element_visibility(Auth_Options, 1);
 
 	System.out.println();
 	System.out.println("---------- TWO-FACTOR AUTHENTICATION ----------");
