@@ -1,5 +1,12 @@
 # Aster MD automation project
 
+## Before you touch this repo
+
+- Read the skills `selenium-java-code-style` and `astermd-automation-framework` in `C:/Users/CODECLOUDS-AYAN/.codex/skills/` before writing, fixing or reviewing any code here, and follow them exactly (Ayan's own style: change only what is asked, locators only in `Locaters`, one step per line, Boolean visibility check plus assert per locate step, his logging and naming).
+- Never commit or push; when he asks, give the two-block commands from the `git-manual-push-commands` skill.
+- Never run the suite XMLs, TestNG classes or live data providers to verify a change; they create real staging orders. Compile-check into a temp folder instead, and run a single method only when he asks.
+- Never change the active data rows in `Store/Frontend_Store_Front.java` unless he asks; they are his.
+
 Read and follow the shared AsterMD instructions in `C:/Users/CODECLOUDS-AYAN/eclipse-workspace/AGENTS.md` when working from this project, including in sessions opened directly at this Git root. That file defines the local Registry PRD reference protocol and the NothingLeft bug-reporting workflow. The Registry is a separate repository and is read-only by default.
 
 ## AsterMD Registry PRD reference protocol

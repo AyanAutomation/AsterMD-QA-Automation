@@ -16,6 +16,7 @@ import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.FluentWait;
+import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 import org.testng.asserts.Assertion;
@@ -3971,32 +3972,6 @@ public void Channel_Add(TreeMap<String, String> Channel_data) throws Exception{
 						Beluga_Verified = true;
 					}
 				}
-
-				for(String Current_Dr_Network_Selected : Selected_Dr_Network_Names){
-
-					if(Current_Dr_Network_Selected.equalsIgnoreCase("My Beluga") == false){
-
-						List<WebElement> Current_Dr_Network_Options = Dr_Network_List.findElements(By.xpath(".//div[@title='" + Current_Dr_Network_Selected + "' and contains(@class,'ant-select-item-option')]"));
-
-						for(WebElement Current_Dr_Network_Option : Current_Dr_Network_Options){
-
-							WebElement Current_Dr_Network_Checkbox = Current_Dr_Network_Option.findElement(By.xpath(".//input[@type='checkbox']"));
-							Boolean Current_Dr_Network_Checked = Current_Dr_Network_Checkbox.isSelected();
-
-							if(Current_Dr_Network_Checked == true){
-
-								rp.movetoelement(Current_Dr_Network_Option);
-								Current_Dr_Network_Option.click();
-
-								System.out.println();
-								System.out.println("Selected Network : " + Current_Dr_Network_Selected);
-								System.out.println("Action           : " + Current_Dr_Network_Selected + " deselected.");
-
-								Report_Listen.log_print_in_report().info("Doctor network: " + Current_Dr_Network_Selected + " | Action: Deselected.");
-							}
-						}
-					}
-				}
 			}
 
 			WebElement DrNet_Input = DrNet_Field.findElement(By.xpath(".//input[@role='combobox']"));
@@ -4006,6 +3981,23 @@ public void Channel_Add(TreeMap<String, String> Channel_data) throws Exception{
 			System.out.println("Action : Doctor network dropdown closed.");
 
 			Report_Listen.log_print_in_report().info("Doctor network dropdown closed after updating the selection.");
+
+			for(String Current_Dr_Network_Selected : Selected_Dr_Network_Names){
+
+				if(!Current_Dr_Network_Selected.equalsIgnoreCase("My Beluga")){
+
+					WebElement Dr_Network_Remove_Button = p.Dr_Network_Remove_Button(Provider_Section, Current_Dr_Network_Selected);
+					Boolean Dr_Network_Remove_Button_Visibility = rp.check_element_visibility(Dr_Network_Remove_Button, 10);
+					Assert.assertTrue(Dr_Network_Remove_Button_Visibility == true, "Remove button is not visible for " + Current_Dr_Network_Selected);
+					rp.movetoelement(Dr_Network_Remove_Button);
+					Dr_Network_Remove_Button.click();
+
+					System.out.println();
+					System.out.println("Selected Network : " + Current_Dr_Network_Selected);
+					System.out.println("Action           : " + Current_Dr_Network_Selected + " deselected.");
+					Report_Listen.log_print_in_report().info("Doctor network: " + Current_Dr_Network_Selected + " | Action: Deselected.");
+				}
+			}
 
 			List<WebElement> Selected_Dr_Networks = p.Dr_Network_Chips(Provider_Section);
 

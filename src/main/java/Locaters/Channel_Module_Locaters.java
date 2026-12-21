@@ -434,10 +434,11 @@ public class Channel_Module_Locaters extends Repeat{
 	wait_for_presence_of_theElement(By.xpath(".//div[contains(@class,'ant-select-multiple') and .//input[@id='doctors_network']]//span[contains(@class,'ant-select-selection-item') and @title]/span[contains(@class,'ant-select-selection-item-content')]"));
 	List<WebElement> Dr_Network_Chips = Provider_Section.findElements(By.xpath(".//div[contains(@class,'ant-select-multiple') and .//input[@id='doctors_network']]//span[contains(@class,'ant-select-selection-item') and @title]/span[contains(@class,'ant-select-selection-item-content')]"));
 	wait_for_theElement(Dr_Network_Chips);
-	return Dr_Network_Chips;} /*
+	return Dr_Network_Chips;}
+	public WebElement Dr_Network_Remove_Button(WebElement Provider_Section, String Current_Dr_Network_Selected){
+	WebElement Dr_Network_Remove_Button = Provider_Section.findElement(By.xpath(".//div[contains(@class,'ant-select-multiple') and .//input[@id='doctors_network']]//span[@title=\"" + Current_Dr_Network_Selected + "\"]//span[contains(@class,'ant-select-selection-item-remove')]"));
+	return Dr_Network_Remove_Button;} /*
 	public WebElement (){
-	wait_for_theElement();
-	return ;} public WebElement (){
 	wait_for_theElement();
 	return ;}
 	public WebElement (){
