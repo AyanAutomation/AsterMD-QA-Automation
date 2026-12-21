@@ -32,10 +32,13 @@ import org.testng.annotations.Test;
 import org.testng.asserts.Assertion;
 
 import AsterMD.Project.AsterMD.Patient_Module;
+import AsterMD.Project.AsterMD.Treatment_Module;
 import Doctor_network.Doctor_network;
 import Listerners.Report_Listen;
 import Locaters.Patient_Module_Locaters;
 import Locaters.Patient_Portal_Locaters;
+import Locaters.Product_Module_Locaters;
+import Locaters.Treatment_Module_Locaters;
 import Repeatative_codes.Repeat;
 import Store.Frontend_Store_Front;
 
@@ -519,6 +522,335 @@ public class Pateint_Portal extends Frontend_Store_Front{
        }
 
    
+   @Test(dataProvider="Storefront_Product_Data", dataProviderClass=Frontend_Store_Front.class)
+   public void Video_Visit_Check(TreeMap<String,String> Patient_Data, TreeMap<String,String> Product_Data) throws Exception{
+
+    String Checkout_Only_Value = Product_Data.get("Checkout Only");
+    Boolean Checkout_Only = Boolean.parseBoolean(Checkout_Only_Value);
+
+    if(Checkout_Only == true){
+
+        String Skipped_Product_Name = Product_Data.get("Product Name");
+        String Skip_Message = "Video Visit Check | Product: " + Skipped_Product_Name + " | Result: SKIPPED | Reason: Checkout-only product";
+
+        System.out.println();
+        System.out.println(Skip_Message);
+        Report_Listen.log_print_in_report().info(Skip_Message);
+
+        }
+    else{
+
+        Patient_Portal_Locaters p = new Patient_Portal_Locaters(d);
+        Treatment_Module_Locaters pp = new Treatment_Module_Locaters(d);
+        Product_Module_Locaters Product_p = new Product_Module_Locaters(d);
+        Repeat rp = new Repeat(d);
+        Doctor_network Dr_Network = new Doctor_network();
+        Treatment_Module Treatment = new Treatment_Module();
+        Treatment.d = d;
+        Treatment.Target_url = Target_url;
+
+        String First_Name = Patient_Data.get("First Name");
+        String Last_Name = Patient_Data.get("Last Name");
+        String Patient_Name = First_Name + " " + Last_Name;
+        String Residential_State = Patient_Data.get("Residential State");
+        String Product_Name = Product_Data.get("Product Name");
+        String Treatment_Variant = Product_Data.get("Treatment Variant");
+        String Doctor_Name = Patient_Data.get("Doctor Name");
+        String Network = "Beluga Health";
+        String Event = "Patient schedules video visit";
+        String Target_Endpoint = "My Beluga ( Ayan )";
+
+        System.out.println();
+        System.out.println("============================================================");
+        System.out.println("                     VIDEO VISIT CHECK");
+        System.out.println("============================================================");
+        System.out.println("Patient          : " + Patient_Name);
+        System.out.println("State            : " + Residential_State);
+        System.out.println("Product          : " + Product_Name + " | Variant: " + Treatment_Variant);
+        System.out.println("Doctor           : " + Doctor_Name);
+
+        Report_Listen.log_print_in_report().info("Starting Video Visit Check | Patient: " + Patient_Name + " | State: " + Residential_State + " | Product: " + Product_Name + " | Variant: " + Treatment_Variant);
+
+        List<WebElement> Rows = Treatment.Treatment_Module_Accessor();
+
+        Main_row_loop:
+        for(WebElement Row : Rows){
+
+            List<WebElement> Text_Cells = pp.Treatment_Row_Text_Cells(Row);
+            String Row_Text = Row.getText().replaceAll("\\s+", " ").trim();
+
+            for(WebElement Text_Cell : Text_Cells){
+
+                String Cell_Text = Text_Cell.getText().replaceAll("\\s+", " ").trim();
+
+                if(Cell_Text.equalsIgnoreCase(Patient_Name) && Row_Text.contains(Product_Name)){
+
+                    WebElement View_Button = pp.Row_View_Button(Row);
+                    rp.movetoelement(View_Button);
+                    View_Button.click();
+
+                    break Main_row_loop;
+
+                }
+                else{
+
+                    WebElement Patient_Search = Product_p.Search();
+                    Patient_Search.clear();
+                    Patient_Search.sendKeys(Patient_Name);
+                    Thread.sleep(1990);
+
+                    List<WebElement> Filtered_Rows = pp.Rows();
+
+                    for(WebElement Filtered_Row : Filtered_Rows){
+
+                        List<WebElement> Filtered_Text_Cells = pp.Treatment_Row_Text_Cells(Filtered_Row);
+                        String Filtered_Row_Text = Filtered_Row.getText().replaceAll("\\s+", " ").trim();
+
+                        for(WebElement Filtered_Text_Cell : Filtered_Text_Cells){
+
+                            String Filtered_Cell_Text = Filtered_Text_Cell.getText().replaceAll("\\s+", " ").trim();
+
+                            if(Filtered_Cell_Text.equalsIgnoreCase(Patient_Name) && Filtered_Row_Text.contains(Product_Name)){
+
+                                WebElement View_Button = pp.Row_View_Button(Filtered_Row);
+                                rp.movetoelement(View_Button);
+                                View_Button.click();
+
+                                break Main_row_loop;
+
+                            }
+
+                        }
+
+                    }
+
+                    break Main_row_loop;
+
+                }
+
+            }
+
+        }
+
+        WebElement Details_Title = pp.Admin_Patient_Details_Title();
+        String Actual_Details_Title = Details_Title.getText().trim();
+        Assert.assertEquals(Actual_Details_Title, "Patient Details", "Admin order of the video visit treatment not opened | Patient: " + Patient_Name + " | Product: " + Product_Name);
+
+        List<WebElement> Loaded_Patient_Details_Rows = pp.Admin_Patient_Details_Rows();
+        Boolean Loaded_Patient_Details_Rows_Visibility = rp.check_element_visibility(Loaded_Patient_Details_Rows, 10);
+        Assert.assertTrue(Loaded_Patient_Details_Rows_Visibility == true, "Patient Details rows did not load.");
+        List<WebElement> Treatment_Details_Cards = pp.Treatment_Details_cards();
+        Boolean Treatment_Details_Cards_Visibility = rp.check_element_visibility(Treatment_Details_Cards, 10);
+        Assert.assertTrue(Treatment_Details_Cards_Visibility == true, "Treatment details cards did not load.");
+        WebElement Patient_Details_Card = Treatment_Details_Cards.get(0);
+        Boolean Patient_Details_Card_Visibility = rp.check_element_visibility(Patient_Details_Card, 10);
+        Assert.assertTrue(Patient_Details_Card_Visibility == true, "Patient Details card is not visible.");
+        List<WebElement> Patient_Details_Rows = pp.Admin_Patient_Details_Rows(Patient_Details_Card);
+        Boolean Patient_Details_Rows_Visibility = rp.check_element_visibility(Patient_Details_Rows, 10);
+        Assert.assertTrue(Patient_Details_Rows_Visibility == true, "Patient Details card rows did not load.");
+
+        String Patient_Details_Text = Patient_Details_Card.getText();
+
+        if(Patient_Details_Text.contains("Master ID") == false){
+
+            System.out.println();
+            System.out.println("Action : Master ID not shown yet. Refreshing the order every 10 seconds (up to the 5-minute Case Creation Delay) until the case appears.");
+            Report_Listen.log_print_in_report().info("Case not created yet | Refreshing the order every 10 seconds, up to 5 minutes (Case Creation Delay) | Patient: " + Patient_Name);
+
+            Case_Watch_Loop:
+            for(int Watch_Count = 1; Watch_Count <= 30; Watch_Count++){
+
+                Thread.sleep(10000);
+                d.navigate().refresh();
+                List<WebElement> Watch_Patient_Details_Rows = pp.Admin_Patient_Details_Rows();
+                Boolean Watch_Patient_Details_Rows_Visibility = rp.check_element_visibility(Watch_Patient_Details_Rows, 10);
+                Assert.assertTrue(Watch_Patient_Details_Rows_Visibility == true, "Patient Details rows did not load.");
+                List<WebElement> Watch_Treatment_Details_Cards = pp.Treatment_Details_cards();
+                Boolean Watch_Treatment_Details_Cards_Visibility = rp.check_element_visibility(Watch_Treatment_Details_Cards, 10);
+                Assert.assertTrue(Watch_Treatment_Details_Cards_Visibility == true, "Treatment details cards did not load.");
+                WebElement Watch_Patient_Details_Card = Watch_Treatment_Details_Cards.get(0);
+                Boolean Watch_Patient_Details_Card_Visibility = rp.check_element_visibility(Watch_Patient_Details_Card, 10);
+                Assert.assertTrue(Watch_Patient_Details_Card_Visibility == true, "Patient Details card is not visible.");
+                String Watch_Patient_Details_Text = Watch_Patient_Details_Card.getText();
+
+                if(Watch_Patient_Details_Text.contains("Master ID") == true){
+
+                    System.out.println("Result : Master ID shown on check " + Watch_Count + " of 30.");
+                    Report_Listen.log_print_in_report().pass("Case created | Master ID shown on check " + Watch_Count + " of 30 | Patient: " + Patient_Name);
+                    break Case_Watch_Loop;
+
+                }
+
+                System.out.println("Action : Master ID not shown yet (check " + Watch_Count + " of 30). Checking again in 10 seconds.");
+
+            }
+
+            Loaded_Patient_Details_Rows = pp.Admin_Patient_Details_Rows();
+            Loaded_Patient_Details_Rows_Visibility = rp.check_element_visibility(Loaded_Patient_Details_Rows, 10);
+            Assert.assertTrue(Loaded_Patient_Details_Rows_Visibility == true, "Patient Details rows did not load.");
+            Treatment_Details_Cards = pp.Treatment_Details_cards();
+            Treatment_Details_Cards_Visibility = rp.check_element_visibility(Treatment_Details_Cards, 10);
+            Assert.assertTrue(Treatment_Details_Cards_Visibility == true, "Treatment details cards did not load.");
+            Patient_Details_Card = Treatment_Details_Cards.get(0);
+            Patient_Details_Card_Visibility = rp.check_element_visibility(Patient_Details_Card, 10);
+            Assert.assertTrue(Patient_Details_Card_Visibility == true, "Patient Details card is not visible.");
+            Patient_Details_Rows = pp.Admin_Patient_Details_Rows(Patient_Details_Card);
+            Patient_Details_Rows_Visibility = rp.check_element_visibility(Patient_Details_Rows, 10);
+            Assert.assertTrue(Patient_Details_Rows_Visibility == true, "Patient Details card rows did not load.");
+
+        }
+
+        String Order_Status = "";
+        String Master_ID = "";
+
+        for(WebElement Patient_Details_Row : Patient_Details_Rows){
+
+            WebElement Patient_Details_Label = pp.Admin_Patient_Details_Label(Patient_Details_Row);
+            String Label_text = Patient_Details_Label.getText().trim();
+
+            if(Label_text.equals("Status")){
+
+                WebElement Value = pp.Admin_Patient_Details_Value(Patient_Details_Row);
+                Order_Status = Value.getText().trim();
+
+            }
+
+            if(Label_text.equals("Master ID")){
+
+                WebElement Case_Value = pp.Admin_Patient_Details_Value(Patient_Details_Row);
+                Master_ID = Case_Value.getText().trim();
+
+            }
+
+        }
+
+        System.out.println();
+        System.out.println("Order Status : " + Order_Status);
+        System.out.println("Master ID    : " + Master_ID);
+        Report_Listen.log_print_in_report().info("Video Visit Check | Order status: " + Order_Status + " | Master ID: " + Master_ID + " | Patient: " + Patient_Name);
+
+        Patient_portal_header_menu_navigator("Treatments", Patient_Data, Product_Data);
+        String Portal_Treatments_URL = d.getCurrentUrl();
+
+        System.out.println();
+        System.out.println("---------- VIDEO VISIT BEFORE BOOKING ----------");
+        System.out.println("Expected : Schedule Visit on the incomplete treatment card");
+
+        Boolean Treatments_Page_Visibility = rp.check_element_visibility(p.Incomplete_Treatments_Header, 30);
+        Assert.assertTrue(Treatments_Page_Visibility == true, "Patient Portal Treatments page did not load | Patient: " + Patient_Name);
+        WebElement Incomplete_Treatments_Section = p.Incomplete_Treatments_Header();
+        rp.movetoelement(Incomplete_Treatments_Section);
+        p.Treatment_Summary_Loader();
+        Boolean Incomplete_Treatment_Visibility = rp.check_element_visibility(p.Incomplete_Treatment_Desktop_Sections, 5);
+        Assert.assertTrue(Incomplete_Treatment_Visibility == true, "No incomplete treatment shown, so no video visit | Patient: " + Patient_Name + " | Product: " + Product_Name);
+        List<WebElement> Incomplete_Treatment_Cards = p.Incomplete_Treatment_Cards();
+        Boolean Incomplete_Treatment_Cards_Visibility = rp.check_element_visibility(Incomplete_Treatment_Cards, 10);
+        Assert.assertTrue(Incomplete_Treatment_Cards_Visibility == true, "Incomplete treatment cards did not load | Patient: " + Patient_Name);
+
+        Schedule_Visit_Card:{
+
+            for(WebElement Incomplete_Treatment_Card : Incomplete_Treatment_Cards){
+
+                String Card_Text = Incomplete_Treatment_Card.getText().trim();
+
+                if(Card_Text.contains(Product_Name) && Card_Text.contains(Treatment_Variant)){
+
+                    String Card_Summary = Card_Text.replaceAll("\\s+", " ");
+
+                    if(Card_Text.contains("Schedule Visit") == true){
+
+                        System.out.println("Actual   : Schedule Visit shown | Card: " + Card_Summary);
+                        System.out.println("Result   : PASS");
+                        Report_Listen.log_print_in_report().pass("Video visit before booking | Schedule Visit shown | Patient: " + Patient_Name + " | Product: " + Product_Name + " | Result: PASS");
+                        break Schedule_Visit_Card;
+
+                    }
+                    else{
+
+                        System.out.println("Actual   : " + Card_Summary);
+                        System.out.println("Result   : FAIL");
+                        Report_Listen.log_print_in_report().fail("Video visit before booking | Patient: " + Patient_Name + " | Product: " + Product_Name + " | Reason: Schedule Visit not shown | Card: " + Card_Summary);
+                        Assert.fail("Schedule Visit not shown on the incomplete treatment card | Patient: " + Patient_Name + " | Product: " + Product_Name + " | Card: " + Card_Summary);
+
+                    }
+
+                }
+
+            }
+
+            System.out.println("Result   : FAIL | Reason: No incomplete treatment card for the product.");
+            Report_Listen.log_print_in_report().fail("Video visit before booking | Patient: " + Patient_Name + " | Product: " + Product_Name + " | Variant: " + Treatment_Variant + " | Reason: No incomplete treatment card for the product");
+            Assert.fail("No incomplete treatment card for the video visit product | Patient: " + Patient_Name + " | Product: " + Product_Name + " | Variant: " + Treatment_Variant);
+
+        }
+
+        String Payload_Doctor_Name = Dr_Network.Webhook_Event_Trigger(Network, Event, Target_Endpoint, Master_ID, Patient_Name, Doctor_Name, d);
+
+        System.out.println();
+        System.out.println("Action : Patient schedules video visit (BOOKING_CREATED) sent | Master ID: " + Master_ID + " | docName: " + Payload_Doctor_Name);
+        Report_Listen.log_print_in_report().info("Video visit booked from the simulator | Event: " + Event + " | Master ID: " + Master_ID + " | docName: " + Payload_Doctor_Name + " | Patient: " + Patient_Name);
+
+        d.navigate().to(Portal_Treatments_URL);
+
+        System.out.println();
+        System.out.println("---------- VIDEO VISIT AFTER BOOKING ----------");
+        System.out.println("Expected : Join Visit and Reschedule on the incomplete treatment card");
+
+        Booked_Visit_Check:{
+
+            for(int Watch_Count = 1; Watch_Count <= 6; Watch_Count++){
+
+                Boolean Booked_Treatments_Page_Visibility = rp.check_element_visibility(p.Incomplete_Treatments_Header, 30);
+                Assert.assertTrue(Booked_Treatments_Page_Visibility == true, "Patient Portal Treatments page did not load after the booking | Patient: " + Patient_Name);
+                WebElement Booked_Treatments_Section = p.Incomplete_Treatments_Header();
+                rp.movetoelement(Booked_Treatments_Section);
+                p.Treatment_Summary_Loader();
+                Boolean Booked_Treatment_Visibility = rp.check_element_visibility(p.Incomplete_Treatment_Desktop_Sections, 5);
+                Assert.assertTrue(Booked_Treatment_Visibility == true, "No incomplete treatment shown after the booking | Patient: " + Patient_Name + " | Product: " + Product_Name);
+                List<WebElement> Booked_Treatment_Cards = p.Incomplete_Treatment_Cards();
+                Boolean Booked_Treatment_Cards_Visibility = rp.check_element_visibility(Booked_Treatment_Cards, 10);
+                Assert.assertTrue(Booked_Treatment_Cards_Visibility == true, "Incomplete treatment cards did not load after the booking | Patient: " + Patient_Name);
+
+                for(WebElement Booked_Treatment_Card : Booked_Treatment_Cards){
+
+                    String Booked_Card_Text = Booked_Treatment_Card.getText().trim();
+
+                    if(Booked_Card_Text.contains(Product_Name) && Booked_Card_Text.contains(Treatment_Variant)){
+
+                        String Booked_Card_Summary = Booked_Card_Text.replaceAll("\\s+", " ");
+
+                        if(Booked_Card_Text.contains("Join Visit") && Booked_Card_Text.contains("Reschedule")){
+
+                            System.out.println("Actual   : Join Visit and Reschedule shown on check " + Watch_Count + " of 6 | Card: " + Booked_Card_Summary);
+                            System.out.println("Result   : PASS");
+                            Report_Listen.log_print_in_report().pass("Video visit after booking | Join Visit and Reschedule shown | Patient: " + Patient_Name + " | Product: " + Product_Name + " | Master ID: " + Master_ID + " | Result: PASS");
+                            break Booked_Visit_Check;
+
+                        }
+
+                        System.out.println("Action : Booking not shown yet (check " + Watch_Count + " of 6) | Card: " + Booked_Card_Summary);
+
+                    }
+
+                }
+
+                Thread.sleep(10000);
+                d.navigate().refresh();
+
+            }
+
+            System.out.println("Actual   : Join Visit and Reschedule not shown after 6 checks.");
+            System.out.println("Result   : FAIL");
+            Report_Listen.log_print_in_report().fail("Video visit after booking | Patient: " + Patient_Name + " | Product: " + Product_Name + " | Master ID: " + Master_ID + " | Reason: Join Visit and Reschedule not shown after 6 checks");
+            Assert.fail("Join Visit and Reschedule not shown after the booking | Patient: " + Patient_Name + " | Product: " + Product_Name + " | Master ID: " + Master_ID);
+
+        }
+
+    }
+
+}
+
+
    @Test(dataProvider="Patient_Profile_Edit_Data", dataProviderClass=Frontend_Store_Front.class)
    public void Patient_Profile_details_Edit(TreeMap<String,String> Patient_Data, TreeMap<String,String> Edit_Patient_Data) throws Exception{
 

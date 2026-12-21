@@ -1206,11 +1206,11 @@ public class Frontend_Store_Front extends Patient_Module {
 	Patient_50.put("ID Verification Image", "ID_Verification_data16.png");
 
 	return new Object[][] {  /*
-		{ Patient_1 }, */
-		{ Patient_2 },  /*
-		{ Patient_3 },
-		{ Patient_4 },    
-		{ Patient_5 },   
+		{ Patient_1 }, 
+		{ Patient_2 }, 
+		{ Patient_3 },  
+		{ Patient_4 },    */
+		{ Patient_5 },    /*
 		{ Patient_6 },   
 		{ Patient_7 },
 		{ Patient_8 },
@@ -1618,7 +1618,7 @@ public class Frontend_Store_Front extends Patient_Module {
 	Product_21.put(MigraNova_Previous_Treatment_Key, "Resting in a dark room helps with the light sensitivity. Naproxen gave partial pain relief on three headache days last month.");
 
 	TreeMap<String,String> Product_22 = new TreeMap<String,String>(AsterMigraNova_Shared_Data);
-	Product_22.put("Proceed to Checkout Directly", "true");
+	Product_22.put("Proceed to Checkout Directly", "false");
 	Product_22.put("Treatment Variant", "AsterMigraNova - 30 Tablets");
 	Product_22.put("Expected Price", "29.99");
 	Product_22.put("Notes", "Headaches often follow long stretches of screen work. I would like to discuss how to track that pattern.");
@@ -1707,10 +1707,10 @@ public class Frontend_Store_Front extends Patient_Module {
 		{ Product_14 },  
 		{ Product_15 }, 
 
-		{ Product_21 },   */
+		{ Product_21 },   
 
-		{ Product_22 }, /*
-		{ Product_23 },  
+		{ Product_22 }, */
+		{ Product_23 },  /*
 		{ Product_24 },    
 		
 		{ Product_25 },  */
