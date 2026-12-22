@@ -299,6 +299,7 @@ public class StoreFront_Locaters extends Repeat {
 	wait_for_theElement(Assesment_Button);
 	return Assesment_Button;} 
 	public WebElement Checkout_Email(){
+	check_element_visibility(Checkout_Email, 10);
 	wait_for_theElement(Checkout_Email);
 	return Checkout_Email;}
 	public WebElement Checkout_Phone(){

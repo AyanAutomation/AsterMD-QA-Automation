@@ -1209,14 +1209,14 @@ public class Frontend_Store_Front extends Patient_Module {
 		{ Patient_1 }, 
 		{ Patient_2 }, 
 		{ Patient_3 },  
-		{ Patient_4 },    */
-		{ Patient_5 },    /*
-		{ Patient_6 },   
-		{ Patient_7 },
-		{ Patient_8 },
-		{ Patient_9 },      
-		{ Patient_10 },
-		{ Patient_11 },    
+		{ Patient_4 },    
+		{ Patient_5 },    
+		{ Patient_6 },    
+		{ Patient_7 },       
+		{ Patient_8 },      
+		{ Patient_9 },
+		{ Patient_10 },   */
+		{ Patient_11 },   /*
 		{ Patient_12 },   
 		{ Patient_13 },
 		{ Patient_14 },  
@@ -1639,7 +1639,7 @@ public class Frontend_Store_Front extends Patient_Module {
 	Product_22.put(MigraNova_Previous_Treatment_Key, "Taking a screen break and drinking water helped a little. I used ibuprofen on six headache days this month and usually felt partial relief.");
 
 	TreeMap<String,String> Product_23 = new TreeMap<String,String>(AsterMigraNova_Shared_Data);
-	Product_23.put("Proceed to Checkout Directly", "true");
+	Product_23.put("Proceed to Checkout Directly", "false");
 	Product_23.put("Treatment Variant", "AsterMigraNova - 60 Tablets");
 	Product_23.put("Expected Price", "49.99");
 	Product_23.put("Notes", "Poor sleep sometimes precedes a longer attack. I would like the clinician to review my recent headache diary.");
@@ -1660,7 +1660,7 @@ public class Frontend_Store_Front extends Patient_Module {
 	Product_23.put(MigraNova_Previous_Treatment_Key, "Sumatriptan gave partial relief on four days this month. Rest in a quiet, dark room helped me get through longer attacks.");
 
 	TreeMap<String,String> Product_24 = new TreeMap<String,String>(AsterMigraNova_Shared_Data);
-	Product_24.put("Proceed to Checkout Directly", "true");
+	Product_24.put("Proceed to Checkout Directly", "false");
 	Product_24.put("Treatment Variant", "AsterMigraNova - 90 Tablets");
 	Product_24.put("Expected Price", "69.99");
 	Product_24.put("Notes", "I would like the clinician to review the headache frequency since I started the current preventive medicine.");
@@ -1689,9 +1689,9 @@ public class Frontend_Store_Front extends Patient_Module {
 	Product_25.put("Proceed to Checkout Directly", "true");
 	Product_25.put("Checkout Only", "true");
 
-	return new Object[][] { /*
+	return new Object[][] {
 		
-		{ Product_1 },
+		{ Product_1 }, /*
 		{ Product_2 },
 		{ Product_3 },
 		{ Product_4 },  
@@ -1704,13 +1704,13 @@ public class Frontend_Store_Front extends Patient_Module {
 		{ Product_11 },
 		{ Product_12 },
 		{ Product_13 }, 
-		{ Product_14 },  
-		{ Product_15 }, 
+		{ Product_14 }, */
+		{ Product_15 }, /*
 
 		{ Product_21 },   
 
 		{ Product_22 }, */
-		{ Product_23 },  /*
+		{ Product_23 }, /* 
 		{ Product_24 },    
 		
 		{ Product_25 },  */
@@ -1761,7 +1761,7 @@ public Object[][] Storefront_Multiple_Product_Data(){
     int Patient_Count = Patient_Datas.length;
     int Product_Count = Product_Intake_Datas.length;
     Object[][] combined_data = new Object[Patient_Count][2];
-    int Products_Per_Patient = 2;
+    int Products_Per_Patient = 3;
     int Next_Product = 0;
     int i = 0;
 

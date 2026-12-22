@@ -106,6 +106,8 @@ public class Base {
 		d.manage().window().maximize();
 	}
 
+	
+	
 	@AfterMethod(alwaysRun = true) // Runs after every TestNG test method even when the test fails.
 	public void Kill() {
 		if(Suite_Single_Session == true){ // Suite single session: the browser stays open for the next step; Suite_Session_Kill() quits it after the suite.
