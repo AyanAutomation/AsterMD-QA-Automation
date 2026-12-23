@@ -3,7 +3,8 @@
 
     <!-- Multiple product flow, one test per patient: all products in one cart and one checkout,
          then for each product: patient portal intake and ID verification, admin intake check,
-         then one admin patient details check per patient (one Beluga case per patient: every product shares the same Case ID) -->
+         then one admin patient details check per patient (one Beluga case per patient: every product shares the same Case ID),
+         then a Master ID and status check on every product's row (same Master ID as the first product, Approved for Treatment) -->
     <test name="Multiple Product Order and Patient Verification" preserve-order="true">
         <classes>
             <class name="Store.Frontend_Store_Front">

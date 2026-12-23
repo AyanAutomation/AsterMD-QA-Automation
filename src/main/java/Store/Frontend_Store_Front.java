@@ -1222,11 +1222,11 @@ public class Frontend_Store_Front extends Patient_Module {
 		{ Patient_14 },   
 		{ Patient_15 },
 		{ Patient_16 },
-		{ Patient_17 },  */
-		{ Patient_18 },  /*
+		{ Patient_17 },
+		{ Patient_18 },
 		{ Patient_19 },
-		{ Patient_20 },  
-		{ Patient_21 },  
+		{ Patient_20 },  */
+		{ Patient_21 },  /*
 		{ Patient_22 },   
 		{ Patient_23 },     
 		{ Patient_24 },   
@@ -1680,14 +1680,14 @@ public class Frontend_Store_Front extends Patient_Module {
 	Product_24.put(MigraNova_Impact_Key, "I have to pause or reduce activities");
 	Product_24.put(MigraNova_Previous_Treatment_Key, "Daily topiramate as prescribed reduced how often the headaches occur. A brief rest in a dark room helps during episodes.");
 
-	TreeMap<String,String> Product_25 = new TreeMap<String,String>();
+	TreeMap<String,String> Product_25 = new TreeMap<String,String>(Product_23);
 	Product_25.put("Product Name", "AsterRosaCalm Facial Serum");
-	Product_25.put("Product Type", "Standard");
+	Product_25.put("Product Type", "Prescription");
 	Product_25.put("Subscription Type", "One-Time Sale");
 	Product_25.put("Treatment Variant", "");
 	Product_25.put("Expected Price", "29.45");
 	Product_25.put("Proceed to Checkout Directly", "true");
-	Product_25.put("Checkout Only", "true");
+	Product_25.put("Checkout Only", "false");
 
 	TreeMap<String,String> Product_26 = new TreeMap<String,String>(Product_23);
 	Product_26.put("Proceed to Checkout Directly", "true");
@@ -1717,9 +1717,9 @@ public class Frontend_Store_Front extends Patient_Module {
 
 		{ Product_22 }, */
 		{ Product_23 }, /* 
-		{ Product_24 },    
+		{ Product_24 },    */
 		
-		{ Product_25 },  */
+		{ Product_25 },
 		{ Product_26 },
 	};
 
@@ -1768,7 +1768,7 @@ public Object[][] Storefront_Multiple_Product_Data(){
     int Patient_Count = Patient_Datas.length;
     int Product_Count = Product_Intake_Datas.length;
     Object[][] combined_data = new Object[Patient_Count][2];
-    int Products_Per_Patient = 3;
+    int Products_Per_Patient = 4;
     int Next_Product = 0;
     int i = 0;
 
@@ -2463,8 +2463,10 @@ public Object[][] Patient_Profile_Edit_Data(){
 	String Dashboard_Greeting_After_Patient_Details_Check = Dashboard_After_Patient_Details_Check.getText().trim();
 
 	System.out.println();
-	System.out.println("Admin Dashboard : " + Dashboard_Greeting_After_Patient_Details_Check + " | Next: end of the flow");
-	Report_Listen.log_print_in_report().info("Back on the admin dashboard | Next: end of the flow | Patient case checked: " + Patient_Name);
+	System.out.println("Admin Dashboard : " + Dashboard_Greeting_After_Patient_Details_Check + " | Next: Master ID and status check on every product");
+	Report_Listen.log_print_in_report().info("Back on the admin dashboard | Next: Master ID and status check on every product | Patient case checked: " + Patient_Name);
+
+	Treatment.Patient_Case_ID_Check(Patient_Data, Product_Datas);
 
 	System.out.println();
 	System.out.println("============================================================");

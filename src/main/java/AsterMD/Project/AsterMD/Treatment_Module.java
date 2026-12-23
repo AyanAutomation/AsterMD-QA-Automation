@@ -233,6 +233,220 @@ public class Treatment_Module extends Product_Module{
 }
 
 
+   public void Patient_Case_ID_Check(TreeMap<String,String> Patient_Data, List<TreeMap<String,String>> Product_Datas) throws Exception{
+
+    Repeat rp = new Repeat(d);
+    Product_Module_Locaters p = new Product_Module_Locaters(d);
+    Treatment_Module_Locaters pp = new Treatment_Module_Locaters(d);
+    List<String> Mismatches = new ArrayList<String>();
+    List<String> Master_IDs = new ArrayList<String>();
+
+    String First_Name = Patient_Data.get("First Name");
+    String Last_Name = Patient_Data.get("Last Name");
+    String Patient_Name = First_Name + " " + Last_Name;
+    String Expected_Status = "Approved for Treatment";
+    int Product_Count = Product_Datas.size();
+    String Scenario = "Patient Case ID Check | Patient: " + Patient_Name + " | Products: " + Product_Count;
+
+    System.out.println();
+    System.out.println("============================================================");
+    System.out.println("                  PATIENT CASE ID CHECK");
+    System.out.println("============================================================");
+    System.out.println("Patient  : " + Patient_Name);
+    System.out.println("Expected : one Beluga case for every product (same Master ID) and status " + Expected_Status);
+
+    Report_Listen.log_print_in_report().info(Scenario + " | Expected: same Master ID on every product and status " + Expected_Status);
+
+    for(TreeMap<String,String> Product_Data : Product_Datas){
+
+        String Product_Name = Product_Data.get("Product Name");
+        String Checkout_Only_Value = Product_Data.get("Checkout Only");
+        Boolean Checkout_Only = Boolean.parseBoolean(Checkout_Only_Value);
+
+        if(Checkout_Only == true){
+
+            String Skip_Message = "Patient Case ID Check | Product: " + Product_Name + " | Result: SKIPPED | Reason: Checkout-only product (not an Rx product, so it is not part of the doctor-network case)";
+
+            System.out.println();
+            System.out.println(Skip_Message);
+            Report_Listen.log_print_in_report().info(Skip_Message);
+
+        }
+        else{
+
+            String Actual_Master_ID = "";
+            String Actual_Status = "";
+
+            d.navigate().to(Target_url);
+            List<WebElement> Rows = Treatment_Module_Accessor();
+            int Rows_Count = Rows.size();
+
+            System.out.println();
+            System.out.println("---------- PRODUCT CASE CHECK ----------");
+            System.out.println("Product    : " + Product_Name);
+            System.out.println("Total Rows : " + Rows_Count);
+
+            WebElement Patient_Search = p.Search();
+            Patient_Search.clear();
+            Patient_Search.sendKeys(Patient_Name);
+            Thread.sleep(1990);
+
+            List<WebElement> Filtered_Rows = pp.Rows();
+            Boolean Filtered_Rows_Visibility = rp.check_element_visibility(Filtered_Rows, 10);
+            Assert.assertTrue(Filtered_Rows_Visibility == true, "Treatment rows did not load after the patient search | Patient: " + Patient_Name);
+
+            Product_Row_Loop:{
+
+                for(WebElement Filtered_Row : Filtered_Rows){
+
+                    List<WebElement> Filtered_Text_Cells = pp.Treatment_Row_Text_Cells(Filtered_Row);
+                    String Filtered_Row_Text = Filtered_Row.getText().replaceAll("\\s+", " ").trim();
+
+                    for(WebElement Filtered_Text_Cell : Filtered_Text_Cells){
+
+                        String Filtered_Cell_Text = Filtered_Text_Cell.getText().replaceAll("\\s+", " ").trim();
+
+                        if(Filtered_Cell_Text.equalsIgnoreCase(Patient_Name) && Filtered_Row_Text.contains(Product_Name)){
+
+                            WebElement View_Button = pp.Row_View_Button(Filtered_Row);
+                            rp.movetoelement(View_Button);
+                            View_Button.click();
+
+                            WebElement Details_Title = pp.Admin_Patient_Details_Title();
+                            String Actual_Details_Title = Details_Title.getText().trim();
+                            Assert.assertEquals(Actual_Details_Title, "Patient Details", "Admin Patient Details section not found | Product: " + Product_Name);
+
+                            List<WebElement> Loaded_Patient_Details_Rows = pp.Admin_Patient_Details_Rows();
+                            Boolean Loaded_Patient_Details_Rows_Visibility = rp.check_element_visibility(Loaded_Patient_Details_Rows, 10);
+                            Assert.assertTrue(Loaded_Patient_Details_Rows_Visibility == true, "Patient Details rows did not load | Product: " + Product_Name);
+
+                            List<WebElement> Treatment_Details_Cards = pp.Treatment_Details_cards();
+                            Boolean Treatment_Details_Cards_Visibility = rp.check_element_visibility(Treatment_Details_Cards, 10);
+                            Assert.assertTrue(Treatment_Details_Cards_Visibility == true, "Treatment details cards did not load | Product: " + Product_Name);
+
+                            WebElement Patient_Details_Card = Treatment_Details_Cards.get(0);
+                            Boolean Patient_Details_Card_Visibility = rp.check_element_visibility(Patient_Details_Card, 10);
+
+                            if(Patient_Details_Card_Visibility == true){
+
+                                List<WebElement> Patient_Details_Rows = pp.Admin_Patient_Details_Rows(Patient_Details_Card);
+                                Boolean Patient_Details_Card_Rows_Visibility = rp.check_element_visibility(Patient_Details_Rows, 10);
+                                Assert.assertTrue(Patient_Details_Card_Rows_Visibility == true, "Patient Details card rows did not load | Product: " + Product_Name);
+
+                                for(WebElement Patient_Details_Row : Patient_Details_Rows){
+
+                                    WebElement Patient_Details_Label = pp.Admin_Patient_Details_Label(Patient_Details_Row);
+                                    String Label_text = Patient_Details_Label.getText().trim();
+                                    WebElement Patient_Details_Value = pp.Admin_Patient_Details_Value(Patient_Details_Row);
+                                    String Value_text = Patient_Details_Value.getText().trim();
+
+                                    if(Label_text.equals("Master ID") || Label_text.equals("Case ID")){
+
+                                        Actual_Master_ID = Value_text;
+
+                                        if(Value_text.endsWith("...") || Value_text.endsWith("…")){
+
+                                            String Case_ID_Prefix = Value_text.replaceFirst("(?:\\.{3}|…)$", "").trim();
+                                            rp.movetoelement(Patient_Details_Value);
+                                            WebElement Case_ID_Tooltip = pp.Admin_Case_ID_Tooltip();
+                                            String Full_Case_ID = Case_ID_Tooltip.getDomProperty("textContent").trim();
+
+                                            if(Full_Case_ID.startsWith(Case_ID_Prefix) == false){
+
+                                                Assert.fail("Admin Master ID tooltip does not complete the displayed Master ID | Product: " + Product_Name + " | Displayed: " + Value_text + " | Tooltip: " + Full_Case_ID);
+
+                                            }
+
+                                            Actual_Master_ID = Full_Case_ID;
+
+                                        }
+
+                                    }
+
+                                    if(Label_text.equals("Status")){
+
+                                        Actual_Status = Value_text;
+
+                                    }
+
+                                }
+
+                            }
+                            else{
+
+                                System.out.println();
+                                System.out.println("Expected : Patient Details card displayed | Product: " + Product_Name);
+                                System.out.println("Actual   : Patient Details card is not visible.");
+                                System.out.println("Result   : FAIL");
+
+                                Report_Listen.log_print_in_report().fail("Patient Case ID Check | Product: " + Product_Name + " | Reason: Patient Details card is not visible.");
+
+                                Assert.fail("Patient Details card is not visible | Product: " + Product_Name);
+
+                            }
+
+                            break Product_Row_Loop;
+
+                        }
+
+                    }
+
+                }
+
+                Assert.fail("Treatment row not found | Patient: " + Patient_Name + " | Product: " + Product_Name);
+
+            }
+
+            Master_IDs.add(Actual_Master_ID);
+            String First_Master_ID = Master_IDs.get(0);
+            String Master_ID_Comparison = "Product: " + Product_Name + " | Label: Master ID | Expected (first product): " + First_Master_ID + " | Actual: " + Actual_Master_ID;
+            String Status_Comparison = "Product: " + Product_Name + " | Label: Status | Expected: " + Expected_Status + " | Actual: " + Actual_Status;
+
+            if(Actual_Master_ID.equals(First_Master_ID) == true){
+
+                System.out.println("PASS | " + Master_ID_Comparison);
+                Report_Listen.log_print_in_report().pass(Master_ID_Comparison);
+
+            }
+            else{
+
+                System.out.println("FAIL | " + Master_ID_Comparison);
+                Report_Listen.log_print_in_report().fail(Master_ID_Comparison);
+                Mismatches.add(Master_ID_Comparison);
+
+            }
+
+            if(Actual_Status.equals(Expected_Status) == true){
+
+                System.out.println("PASS | " + Status_Comparison);
+                Report_Listen.log_print_in_report().pass(Status_Comparison);
+
+            }
+            else{
+
+                System.out.println("FAIL | " + Status_Comparison);
+                Report_Listen.log_print_in_report().fail(Status_Comparison);
+                Mismatches.add(Status_Comparison);
+
+            }
+
+        }
+
+    }
+
+    int Mismatches_Count = Mismatches.size();
+    String Mismatch_Details = String.join("\n", Mismatches);
+    Assert.assertTrue(Mismatches_Count == 0, Scenario + "\n" + Mismatch_Details);
+
+    String Shared_Master_ID = Master_IDs.get(0);
+
+    System.out.println();
+    System.out.println("Patient Case ID Check : PASS | Every product shares Master ID " + Shared_Master_ID + " | Status: " + Expected_Status);
+    Report_Listen.log_print_in_report().pass(Scenario + " | Result: PASS | Shared Master ID: " + Shared_Master_ID);
+
+   }
+
+
    @Test(dataProvider="Storefront_Product_Data", dataProviderClass=Frontend_Store_Front.class)
    public void Swap_Treatment_Approval(TreeMap<String,String> Patient_Data, TreeMap<String,String> Product_Data) throws Exception{
 
