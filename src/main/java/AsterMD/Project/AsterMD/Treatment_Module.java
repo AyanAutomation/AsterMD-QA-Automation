@@ -144,7 +144,7 @@ public class Treatment_Module extends Product_Module{
         String Patient_Name = First_Name + " " + Last_Name;
         String Product_Name = Product_Data.get("Product Name");
         String Doctor_Name = Patient_Data.get("Doctor Name");
-        String Expected_Status = "Prescription Issued";
+        String Expected_Status = "Approved for Treatment";
 
         System.out.println();
         System.out.println("============================================================");
@@ -755,6 +755,7 @@ public class Treatment_Module extends Product_Module{
 		Assert.assertTrue(Case_ID.isBlank() == false, "Admin Case ID is required before sending the webhook | Patient: " + Patient_Name);
 
 		String Payload_Doctor_Name = Dr_Network.beluga_visit_check_and_Authorize(Patient_Data, Case_ID, Doctor_Name, d);
+		Dr_Network.Webhook_Event_Trigger("Beluga Health", "Consult concluded", "My Beluga ( Ayan )", Case_ID, Patient_Name, Doctor_Name, d);
 
 		d.navigate().to(Treatment_Details_URL);
 

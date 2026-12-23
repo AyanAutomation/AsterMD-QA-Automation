@@ -68,6 +68,18 @@ public void Side_Menu_Navigation(String menu_option) throws Exception {
 
 				Google_Login(Target_url, Sign_in_Google_Button, Login_id, Pass, d);
 
+				p.Greetings_text_Heading();
+				WebElement Dropped_Sign_In_Button = lg.Sign_in_with_Google_Button;
+				Boolean Session_Dropped = rp.check_element_visibility(Dropped_Sign_In_Button, 6);
+
+				if(Session_Dropped == true){
+
+					System.out.println("Admin session dropped to the sign-in page right after the Google login. Logging in once more.");
+					Report_Listen.log_print_in_report().warning("Admin login | Session dropped to the sign-in page right after the Google login | Action: logging in once more");
+
+					Google_Login(Target_url, Dropped_Sign_In_Button, Login_id, Pass, d);
+				}
+
 			}
 			else{
 

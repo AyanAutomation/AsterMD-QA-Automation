@@ -1215,15 +1215,15 @@ public class Frontend_Store_Front extends Patient_Module {
 		{ Patient_7 },       
 		{ Patient_8 },      
 		{ Patient_9 },
-		{ Patient_10 },   */
-		{ Patient_11 },   /*
-		{ Patient_12 },   
-		{ Patient_13 },
-		{ Patient_14 },  
+		{ Patient_10 },
+		{ Patient_11 },
+		{ Patient_12 },
+		{ Patient_13 },   
+		{ Patient_14 },   
 		{ Patient_15 },
 		{ Patient_16 },
-		{ Patient_17 },
-		{ Patient_18 },
+		{ Patient_17 },  */
+		{ Patient_18 },  /*
 		{ Patient_19 },
 		{ Patient_20 },  
 		{ Patient_21 },  
@@ -1689,6 +1689,12 @@ public class Frontend_Store_Front extends Patient_Module {
 	Product_25.put("Proceed to Checkout Directly", "true");
 	Product_25.put("Checkout Only", "true");
 
+	TreeMap<String,String> Product_26 = new TreeMap<String,String>(Product_23);
+	Product_26.put("Proceed to Checkout Directly", "true");
+	Product_26.put("Product Name", "AsterMigraEase Headache Support Tablets");
+	Product_26.put("Treatment Variant", "AsterMigraEase Headache Support Tablets");
+	Product_26.put("Expected Price", "47.90");
+
 	return new Object[][] {
 		
 		{ Product_1 }, /*
@@ -1704,8 +1710,8 @@ public class Frontend_Store_Front extends Patient_Module {
 		{ Product_11 },
 		{ Product_12 },
 		{ Product_13 }, 
-		{ Product_14 }, */
-		{ Product_15 }, /*
+		{ Product_14 },  
+		{ Product_15 }, 
 
 		{ Product_21 },   
 
@@ -1714,6 +1720,7 @@ public class Frontend_Store_Front extends Patient_Module {
 		{ Product_24 },    
 		
 		{ Product_25 },  */
+		{ Product_26 },
 	};
 
 }
@@ -2429,25 +2436,35 @@ public Object[][] Patient_Profile_Edit_Data(){
 		String Dashboard_Greeting_Before_Patient_Details_Check = Dashboard_Before_Patient_Details_Check.getText().trim();
 
 		System.out.println();
-		System.out.println("Admin Dashboard : " + Dashboard_Greeting_Before_Patient_Details_Check + " | Next: Admin patient details check");
-		Report_Listen.log_print_in_report().info("Back on the admin dashboard | Next: Admin patient details check | Product: " + Product_Name);
-
-		Treatment.Treatment_Patient_Details_Check(Patient_Data, Product_Data);
-
-		d.navigate().to(Target_url);
-		WebElement Dashboard_After_Patient_Details_Check = Admin_Menu.Greetings_text_Heading();
-		String Dashboard_Greeting_After_Patient_Details_Check = Dashboard_After_Patient_Details_Check.getText().trim();
+		System.out.println("Admin Dashboard : " + Dashboard_Greeting_Before_Patient_Details_Check + " | Next: next product's intake or the patient's case check");
+		Report_Listen.log_print_in_report().info("Back on the admin dashboard | Next: next product's intake or the patient's case check | Product: " + Product_Name);
 
 		System.out.println();
-		System.out.println("Admin Dashboard : " + Dashboard_Greeting_After_Patient_Details_Check + " | Next: next product or end of the flow");
-		Report_Listen.log_print_in_report().info("Back on the admin dashboard | Next: next product or end of the flow | Product done: " + Product_Name);
+		System.out.println("Result  : Patient portal intake and admin intake check passed for " + Product_Name);
 
-		System.out.println();
-		System.out.println("Result  : Patient portal and admin checks passed for " + Product_Name);
-
-		Report_Listen.log_print_in_report().pass("Product checks passed | Patient: " + Patient_Name + " | Product: " + Product_Name);
+		Report_Listen.log_print_in_report().pass("Product intake checks passed | Patient: " + Patient_Name + " | Product: " + Product_Name);
 
 	}
+
+	TreeMap<String,String> Case_Product_Data = Product_Datas.get(0);
+	String Case_Product_Name = Case_Product_Data.get("Product Name");
+
+	System.out.println();
+	System.out.println("---------------- PATIENT CASE CHECK ----------------");
+	System.out.println("Patient : " + Patient_Name);
+	System.out.println("Product : " + Case_Product_Name + " | One Beluga case per patient: every product shares the same Case ID, so the Master ID and webhooks are checked once.");
+
+	Report_Listen.log_print_in_report().info("Patient case check | Patient: " + Patient_Name + " | Product row: " + Case_Product_Name + " | One Beluga case per patient (same Case ID for every product)");
+
+	Treatment.Treatment_Patient_Details_Check(Patient_Data, Case_Product_Data);
+
+	d.navigate().to(Target_url);
+	WebElement Dashboard_After_Patient_Details_Check = Admin_Menu.Greetings_text_Heading();
+	String Dashboard_Greeting_After_Patient_Details_Check = Dashboard_After_Patient_Details_Check.getText().trim();
+
+	System.out.println();
+	System.out.println("Admin Dashboard : " + Dashboard_Greeting_After_Patient_Details_Check + " | Next: end of the flow");
+	Report_Listen.log_print_in_report().info("Back on the admin dashboard | Next: end of the flow | Patient case checked: " + Patient_Name);
 
 	System.out.println();
 	System.out.println("============================================================");
