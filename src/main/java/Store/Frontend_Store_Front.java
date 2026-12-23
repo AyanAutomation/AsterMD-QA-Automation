@@ -565,20 +565,20 @@ public class Frontend_Store_Front extends Patient_Module {
 	Patient_23.put("First Name", "Pierina");
 	Patient_23.put("Last Name", "Dimmock");
 	Patient_23.put("Email", "pierina.ayan23@yopmail.com");
-	Patient_23.put("Phone", "7855550483");
+	Patient_23.put("Phone", "6175550483");
 	Patient_23.put("Date of Birth", "08/27/1994");
 	Patient_23.put("Biological Sex at Birth", "Female");
-	Patient_23.put("State", "Kansas");
-	Patient_23.put("Residential State", "KS");
-	Patient_23.put("Current Location State", "KS");
+	Patient_23.put("State", "Massachusetts");
+	Patient_23.put("Residential State", "MA");
+	Patient_23.put("Current Location State", "MA");
 	Patient_23.put("Unit System", "Imperial (lbs/inches)");
 	Patient_23.put("Height", "68");
 	Patient_23.put("Weight", "149");
-	Patient_23.put("Address", "1423 QA Massachusetts Street");
-	Patient_23.put("City", "Lawrence");
-	Patient_23.put("Delivery State", "Kansas");
-	Patient_23.put("Zipcode", "66044");
-	Patient_23.put("ZIP Code", "66044");
+	Patient_23.put("Address", "1423 QA Tremont Street");
+	Patient_23.put("City", "Boston");
+	Patient_23.put("Delivery State", "Massachusetts");
+	Patient_23.put("Zipcode", "02108");
+	Patient_23.put("ZIP Code", "02108");
 	Patient_23.put("Cardholder Name", "Pierina Dimmock");
 	Patient_23.put("Doctor Name", "Dr. Paraschiva Urrutia");
 	Patient_23.put("SSN", "1234");
@@ -1225,10 +1225,10 @@ public class Frontend_Store_Front extends Patient_Module {
 		{ Patient_17 },
 		{ Patient_18 },
 		{ Patient_19 },
-		{ Patient_20 },  */
-		{ Patient_21 },  /*
-		{ Patient_22 },   
-		{ Patient_23 },     
+		{ Patient_20 },
+		{ Patient_21 },
+		{ Patient_22 },  */
+		{ Patient_23 },  /*
 		{ Patient_24 },   
 		{ Patient_25 },     
 		{ Patient_26 },     
@@ -1695,9 +1695,9 @@ public class Frontend_Store_Front extends Patient_Module {
 	Product_26.put("Treatment Variant", "AsterMigraEase Headache Support Tablets");
 	Product_26.put("Expected Price", "47.90");
 
-	return new Object[][] {
+	return new Object[][] {/*
 		
-		{ Product_1 }, /*
+		{ Product_1 }, 
 		{ Product_2 },
 		{ Product_3 },
 		{ Product_4 },  
